@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.4.0 (2026-11-28)
+
+- **Security findings log**: a new doc, one for all the user's projects, where the user writes an entry for each security finding they proved with a test and fixed (date, project, stack, project type, category, what failed and where, how it could be exploited, the test, the fix, and the **Rule I'll follow**). Repeated rules are promoted to a stack doc row or the project's Security section; entries go to the review queue.
+- Lessons no longer live in the stack's **Security rules** doc, which now holds only the stack's rules; project-specific rules move to the project doc's **Security section** (formerly the Security line).
+- `sensei` (session close, security check, spinoff template), `examples/dojo-deskly`, `interview` (mines the log for stories), `security-rules/README.md` and `stacks/rails.md` updated.
+- Docs: README and GUIDE (coding-session diagram, shared docs, section 6, 5.4, UC23, signs it's working, FAQ).
+
 ## 2.3.1 (2026-11-28)
 
 - `sensei spinoff`: new step 1b. Before writing a project mentor, it checks the plan's **Security** line (writing it if missing) and makes sure a **Security rules: <stack>** doc exists for each stack, creating any that's missing from the seed or official sources, and says which it found and which it created.

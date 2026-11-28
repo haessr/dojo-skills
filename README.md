@@ -137,7 +137,7 @@ Every command is listed in [Commands](#commands), with sample sessions in [Examp
 
   test list ─► Red ─► Green ─► Refactor ─► next test … ─► close
                └── silent ──┘     │                          ├─ Refactor backlog: ≤ 3 structural refactors, each with its why
-          no refactor talk;       ├─ "What bothers you?"     ├─ Lessons: you write them in Security rules: <stack>
+          no refactor talk;       ├─ "What bothers you?"     ├─ Security findings log: if you fixed a finding, you write its entry
           ⚠ one-line security     └─ ≤ 2 small refactors     └─ ticks, decisions, the next first test
             alerts only              by name, with their why
 
@@ -241,7 +241,7 @@ Self-ratings stay **[claimed]** until verified. **Rusty** marks a verified skill
 
 ### Project mentors: `/dojo-<project>`
 
-Created with `/dojo:sensei spinoff <project>` as a separate skill (see [`examples/dojo-deskly`](examples/dojo-deskly/SKILL.md)). It knows the project's milestones, acceptance criteria, resources and rules by heart. For technical projects, `spinoff` first makes sure the plan has a **Security** line and that a **Security rules: <stack>** doc exists for each stack (creating any that's missing), and the mentor keeps them current when the project adds a stack or a type.
+Created with `/dojo:sensei spinoff <project>` as a separate skill (see [`examples/dojo-deskly`](examples/dojo-deskly/SKILL.md)). It knows the project's milestones, acceptance criteria, resources and rules by heart. For technical projects, `spinoff` first makes sure the plan has a **Security** section and that a **Security rules: <stack>** doc exists for each stack (creating any that's missing), and the mentor keeps them current when the project adds a stack or a type.
 
 | Command | What it does |
 |---|---|
@@ -423,9 +423,9 @@ It won't write the fix: you do, in a new TDD cycle.
 
 The skills carry no security checklist of their own. Each project's check comes from two layers in [`security-rules/`](security-rules/README.md):
 - **Project types** decide *what can go wrong*. A project can have several. Seeds: [web app](security-rules/types/web-app.md) (OWASP Top 10), [API](security-rules/types/api.md) (OWASP API Security Top 10), [mobile app](security-rules/types/mobile-app.md) (OWASP Mobile Top 10 and MASVS), [LLM features](security-rules/types/llm-features.md) and [AI agents](security-rules/types/ai-agents.md) (OWASP GenAI). Other types (a CLI, a gem, a desktop app, a data pipeline…) are built from the matching OWASP project or the platform's own guidance.
-- **Your stack** decides *how each risk looks, is proved and is fixed*. That's a **Security rules: <stack>** doc in your Dojo index, shared by every project on that stack, seeded from [`security-rules/stacks/`](security-rules/stacks/) (today: [Rails](security-rules/stacks/rails.md)) or built from the official security docs, with every link opened. You write its Lessons after real findings.
+- **Your stack** decides *how each risk looks, is proved and is fixed*. That's a **Security rules: <stack>** doc in your Dojo index, shared by every project on that stack, seeded from [`security-rules/stacks/`](security-rules/stacks/) (today: [Rails](security-rules/stacks/rails.md)) or built from the official security docs, with every link opened. It holds only the stack's rules.
 
-Each project doc gets a **Security** line, e.g. *web app + API + LLM features · Security rules: Rails*. An exploitable finding blocks the review.
+Each project doc gets a **Security** section: its types and stack docs (e.g. *web app + API + LLM features · Security rules: Rails*) and the project's own rules. And every finding you prove and fix gets an entry, written by you, in your **Security findings log**, one doc for all your projects: what failed, how it could be exploited, the test, the fix, and the **Rule I'll follow**. A rule that repeats is promoted to the stack doc or the project's Security section. An exploitable finding blocks the review.
 
 ### Refactors at the right moment
 ```

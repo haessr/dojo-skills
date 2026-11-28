@@ -79,7 +79,7 @@ Then ask the user to answer again, better. The retry is where the learning happe
 
 ## Story bank (the foundation)
 `stories` builds and maintains a **Story bank** doc (registered in the Dojo index):
-- Mine the user's material: project docs, `docs/decisions.md`, bug journals, postmortems, posts, past jobs. Ask questions to dig out the details; the user writes each story.
+- Mine the user's material: project docs, `docs/decisions.md`, bug journals, the Security findings log, postmortems, posts, past jobs. Ask questions to dig out the details; the user writes each story.
 - Aim for **8 to 10 stories** in **STAR** form (Situation, Task, Action, Result) plus a **Reflection** line, each tagged with the competencies it proves: ownership, conflict, failure, ambiguity, impact, technical depth, trade-off, mentoring, speed vs quality, working remotely across time zones.
 - Each story fits in about 2 minutes spoken. Keep a one-line version for quick recall.
 - Spaced review: stories go into a review queue so the user can tell them without notes.
