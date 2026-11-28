@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.3 (2026-11-28)
+
+- Docs: project mentors (`/dojo-<project>`) get their own command table in the README, and both README and GUIDE explain where to see a project's progress (`status` in the mentor, `sensei list`, `hub status`).
+
 ## 2.1.2 (2026-11-28)
 
 - Docs synced with the current options: idea and learning stages in the flow diagrams, shared docs (Profile, Skill map, stages), project mentor progress tracking, resume examples, `park` in the quick start and routines, new FAQ entries (where things stand, continuing a session, per-project stack), consistent `/dojo:<name>` notation.

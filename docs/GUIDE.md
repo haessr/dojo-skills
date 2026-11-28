@@ -252,6 +252,16 @@ Every session ends with up to 3 language corrections (if coaching is on), a comm
 
 **Progress tracking:** each mentor keeps its project's row in the Dojo index current (▶ Active, 🐢 Stalled after 14 days without a session, ✅ Done when the deliverable meets its criteria), so it shows up in `/dojo:sensei list` and `/dojo:hub status`. When it's done, it marks the original idea 🚀 Shipped once you confirm.
 
+**Where to see a project's progress:**
+
+| Command | What it shows about the project |
+|---|---|
+| `/dojo-<project> status` | The detail: progress by milestone (or month) and lane, ticked items, what's next |
+| `/dojo:sensei list` | The project as one row among your plans and `learn` requests, with its stage and progress |
+| `/dojo:hub status` | The same row, in the "Learning and projects" table, next to your ideas and other docs |
+
+A project mentor has no `list` of its own because it mentors a single project: `status` is its progress view, and `sensei list` and `hub status` are the views across everything.
+
 ### 5.4b `refresh`: do I still remember it?
 
 **Use it when:** you learned something a while ago (inside or outside the Dojo) and want to know what's still there, before an interview, a milestone that builds on it, or just to keep it alive. It works for big topics (SQL, Docker, system design) and specific concepts (Facade, isolation levels, a grammar rule).

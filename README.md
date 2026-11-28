@@ -215,6 +215,29 @@ Self-ratings stay **[claimed]** until verified. **Rusty** marks a verified skill
 | `perf` | Performance check: what fails, why at scale, how to prove it, how to optimize, how to confirm |
 | `tradeoffs` | Justify your decisions, with stress questions |
 
+### Project mentors: `/dojo-<project>`
+
+Created with `/dojo:sensei spinoff <project>` as a separate skill (see [`examples/dojo-deskly`](examples/dojo-deskly/SKILL.md)). It knows the project's milestones, acceptance criteria, resources and rules by heart.
+
+| Command | What it does |
+|---|---|
+| `next` | The next session of the project |
+| `status` | Progress by milestone (or month) and lane, and what's next |
+| `check` | Senior review of your `git diff` |
+| `hint` / `tests` | Next hint level, or guided test design |
+| `exam` / `interview` | Questions on what's done, or a quick senior mock on the project |
+| `incident` | Break-and-diagnose exercise on what's built |
+| `resources <topic>` | Best resources, with the exact chapter |
+| `simplify` / `patterns` / `yours` / `perf` / `tradeoffs` | The same senior criteria as `sensei` |
+
+| Command | What it shows about the project |
+|---|---|
+| `/dojo-<project> status` | The detail: progress by milestone (or month) and lane, ticked items, what's next |
+| `/dojo:sensei list` | The project as one row among your plans and `learn` requests, with its stage and progress |
+| `/dojo:hub status` | The same row, in the "Learning and projects" table, next to your ideas and other docs |
+
+A project mentor has no `list` of its own because it mentors a single project: `status` is its progress view, and `sensei list` and `hub status` are the views across everything.
+
 ### `refresh`: do I still remember it?
 
 | Command | What it does |
