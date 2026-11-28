@@ -24,6 +24,8 @@ This skill's examples default to English as the learning language and Ruby on Ra
 - Translate Ruby and Rails examples, tools and built-ins into the closest equivalents in their stack, keeping the same principles: built-ins first, the simplicity ladder, TDD, and verified references.
 - Aim career advice (interviews, CV, negotiation) at their goal and market.
 - For non-technical topics, ignore the stack defaults.
+- **Per-project stack:** the stack named in the request, or in the current plan, brief or project doc (its **Stack** line), wins over the Profile's stack for that work only. Write it at the top of any doc you create (e.g. "Stack: Go 1.23, chi, sqlc, PostgreSQL"). The Profile's stack stays the default for everything else.
+- **Learning a stack the user doesn't know yet:** treat it as new (white belt in the Skill map unless verified otherwise), and use the Profile's stack as a bridge: compare each new idea with its closest equivalent in what the user already knows (e.g. Go interfaces vs Ruby duck typing), and point out false friends, where the similarity misleads.
 
 ## Stack equivalents
 
@@ -85,6 +87,7 @@ Restate the idea in one sentence. Then ask up to 5 questions in one message:
 - Why you? (experience, access to users, skills, unfair advantage)
 - What's the MVP for: a real business, a portfolio piece for job applications, learning a domain, or all three? (Rank them.)
 - Constraints: hours per week, deadline, budget, solo or team.
+- Which stack for this MVP? (Default: the Profile's stack. A new stack is fine; it becomes a learning goal, and the brief records it in its **Stack** line.)
 
 ### 1. Frame the problem
 - **Problem statement:** "[Specific user] struggles to [job] when [situation] because [cause], which costs them [time/money/risk]."
@@ -162,7 +165,7 @@ Create a doc with the Docs tools (load its guide first), in English, with these 
     - Deadline and hours per week.
     - What the user already knows and what's new.
     - Deliverable and acceptance criteria (link to sections 5 and 7).
-    - Stack and preferences.
+    - Stack and preferences (if it's new to the user, say so: the mentor will plan it as a learning goal).
     - Learning goals (from the learning map) and their priority.
     - Validation tasks that must happen in parallel with the build.
 

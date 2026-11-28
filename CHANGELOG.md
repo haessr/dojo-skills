@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 (2026-11-28)
+
+- Per-project stack: the stack in the request or in a plan, brief or project doc (its **Stack** line) wins over the Profile for that work only.
+- Learning a new stack: treated as new (white belt unless verified), with the Profile's stack as a bridge for comparisons and false friends.
+- `dojo-spark` asks which stack each MVP uses and records it in the brief.
+
 ## 1.2.1 (2026-11-28)
 
 - Global wording: removed author-specific language and location references from the skills, README and guide; defaults are now described as defaults, and the Profile sets languages, stack and market.

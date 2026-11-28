@@ -20,6 +20,8 @@ This skill's examples default to English as the learning language and Ruby on Ra
 - Translate Ruby and Rails examples, tools and built-ins into the closest equivalents in their stack, keeping the same principles: built-ins first, the simplicity ladder, TDD, and verified references.
 - Aim career advice (interviews, CV, negotiation) at their goal and market.
 - For non-technical topics, ignore the stack defaults.
+- **Per-project stack:** the stack named in the request, or in the current plan, brief or project doc (its **Stack** line), wins over the Profile's stack for that work only. Write it at the top of any doc you create (e.g. "Stack: Go 1.23, chi, sqlc, PostgreSQL"). The Profile's stack stays the default for everything else.
+- **Learning a stack the user doesn't know yet:** treat it as new (white belt in the Skill map unless verified otherwise), and use the Profile's stack as a bridge: compare each new idea with its closest equivalent in what the user already knows (e.g. Go interfaces vs Ruby duck typing), and point out false friends, where the similarity misleads.
 
 ## Stack equivalents
 

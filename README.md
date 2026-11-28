@@ -116,6 +116,7 @@ Out of the box, the examples use **English as the learning language** and **Ruby
 
 - **Languages:** sessions run in the language you want to learn and work in, with short clarifications in your native language when you're stuck, and optional language coaching at the end.
 - **Stack:** every skill includes a **Stack equivalents** table for Rails, Django, Laravel, Node, Spring Boot, Go and .NET, so the translation is consistent instead of improvised. For other stacks, it builds the same table from the official docs.
+- **Per project:** a different stack for one MVP or plan ("build this in Go", "teach me Python") wins over the profile for that work only. A stack you don't know yet is taught as new, using what you already know as a bridge.
 - **Goals and market:** interview prep, CV review and negotiation follow your target role and market, local, remote or abroad.
 - **Non-technical topics** ignore the stack entirely.
 
