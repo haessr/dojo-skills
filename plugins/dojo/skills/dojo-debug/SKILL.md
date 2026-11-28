@@ -17,7 +17,7 @@ Before anything else, read the **Profile** section of the user's **Dojo index** 
 - Experience level and career goal (e.g. "senior backend role at a remote company by 2027").
 - Target market or region, and hours per week.
 
-This skill's text uses its author's profile in its examples: English as the learning language, Spanish as the native language, Ruby on Rails with built-ins, and software jobs abroad from Latin America. **The user's Profile always wins:**
+This skill's examples default to English as the learning language and Ruby on Rails with built-ins. **The user's Profile always wins:**
 - Use their learning language wherever this skill says English, and their native language for the short clarifications.
 - Translate Ruby and Rails examples, tools and built-ins into the closest equivalents in their stack, keeping the same principles: built-ins first, the simplicity ladder, TDD, and verified references.
 - Aim career advice (interviews, CV, negotiation) at their goal and market.
@@ -61,7 +61,7 @@ Hand off when the work needs another dojo: say in one line which one and the exa
 - `/dojo-read`: guided reading of a real codebase.
 - `/dojo-design`: design doc, ADR or system design practice before a big build.
 - `/dojo-teach`: turn what was learned into a post, README or talk.
-- `/dojo-interview`: interview practice, CV and LinkedIn for jobs abroad.
+- `/dojo-interview`: interview practice, CV and LinkedIn for the user's target role and market.
 - Project mentors (`/dojo-deskly` and spin-offs `/dojo-<project>`) follow the same rules.
 
 ## Exception: real production incidents

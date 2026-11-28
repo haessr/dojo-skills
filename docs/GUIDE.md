@@ -24,7 +24,7 @@ A personal ecosystem of skills for learning and building projects **by doing, wi
    - 5.7 `dojo-read`: code reading
    - 5.8 `dojo-design`: design docs and system design
    - 5.9 `dojo-teach`: learn by teaching
-   - 5.10 `dojo-interview`: jobs abroad
+   - 5.10 `dojo-interview`: interviews and job search
 6. Shared concepts for technical work
 7. Use cases, step by step
 8. What to expect (and what not to)
@@ -98,7 +98,7 @@ Every dojo skill follows the same rules:
 | `dojo-read` | Code-reading coach | You want to learn from a real codebase |
 | `dojo-design` | Design coach | You're about to build something big, or practicing system design |
 | `dojo-teach` | Learn-by-teaching coach | You want to write a post, README or talk about what you learned |
-| `dojo-interview` | Interview coach | You're preparing for interviews, a CV or a negotiation abroad |
+| `dojo-interview` | Interview coach | You're preparing for interviews, a CV or a negotiation |
 
 `dojo-spark` is the only skill that **contributes ideas** freely (brainstorming). Every other skill suggests, asks and hints, but you decide and you do.
 
@@ -363,7 +363,7 @@ If most of the map is Forgotten, it tells you honestly and suggests `/dojo-sense
 | `outline` / `review` / `english` / `reader` / `title` / `publish` | Single steps |
 | `talk <topic>` | Talk outline, timing, rehearsal and Q&A |
 
-### 5.10 `dojo-interview`: jobs abroad
+### 5.10 `dojo-interview`: interviews and job search
 
 **Honesty rule:** no invented experience, metrics or stories, ever.
 
@@ -380,7 +380,7 @@ If most of the map is Forgotten, it tells you honestly and suggests `/dojo-sense
 | `cv <job post>` | Critique of the CV **you** write (impact, metrics, keywords, regional norms) |
 | `linkedin` | Same for your profile |
 | `take-home <brief>` | Plan the approach without it writing anything |
-| `negotiate` | Verified salary ranges, employment setups for working abroad from your country, and a role-play. Not legal or tax advice. |
+| `negotiate` | Verified salary ranges, employment setups when the target market is in another country, and a role-play. Not legal or tax advice. |
 | `mock` | Full interview loop and written debrief |
 | `debrief <notes>` | After a real interview |
 | `questions` | Your questions for the interviewer |
@@ -500,7 +500,7 @@ After the interviews:
 ```
 **Expect:** you write the takeaway, outline and draft; it comments in passes (accuracy, structure, clarity, English, voice), plays a confused reader, and gives you a publish checklist. It never rewrites paragraphs.
 
-### UC12. Preparing for interviews abroad
+### UC12. Preparing for interviews
 ```
 /dojo-interview plan Senior Rails engineer, remote for a US or EU company, March 2027
 /dojo-interview stories

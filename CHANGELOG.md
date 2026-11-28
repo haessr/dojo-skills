@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 (2026-11-28)
+
+- Global wording: removed author-specific language and location references from the skills, README and guide; defaults are now described as defaults, and the Profile sets languages, stack and market.
+
 ## 1.2.0 (2026-11-28)
 
 - Stack-neutral: every skill now has a **Stack equivalents** table (Rails, Django, Laravel, Node, Spring Boot, Go, .NET) for tests, eager loading, query counts, jobs, caching, realtime, debugging, the standard library for build-your-own-X, source code to read, and deploy.

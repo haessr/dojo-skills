@@ -112,7 +112,12 @@ idea ─► /dojo-spark ─► MVP brief ─► /dojo-sensei plan ─► /dojo-s
 
 ## Defaults and the profile
 
-The skills were written by a Ruby on Rails developer, a native Spanish speaker learning to work in English for jobs abroad. So the examples use **Ruby on Rails with built-ins before gems** and **English as the learning language**. With a profile set, each skill adapts its examples, tools, languages and career advice to yours. Every skill includes a **Stack equivalents** table for Rails, Django, Laravel, Node, Spring Boot, Go and .NET, so the translation is consistent instead of improvised; for other stacks, it builds the same table from the official docs. Non-technical topics ignore the stack entirely.
+Out of the box, the examples use **English as the learning language** and **Ruby on Rails with built-ins before gems**. Nothing is locked to them: set your profile with `/dojo profile` and every skill adapts its language, examples, tools and career advice to you.
+
+- **Languages:** sessions run in the language you want to learn and work in, with short clarifications in your native language when you're stuck, and optional language coaching at the end.
+- **Stack:** every skill includes a **Stack equivalents** table for Rails, Django, Laravel, Node, Spring Boot, Go and .NET, so the translation is consistent instead of improvised. For other stacks, it builds the same table from the official docs.
+- **Goals and market:** interview prep, CV review and negotiation follow your target role and market, local, remote or abroad.
+- **Non-technical topics** ignore the stack entirely.
 
 ## Requirements
 
