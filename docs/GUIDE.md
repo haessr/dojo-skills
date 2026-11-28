@@ -141,9 +141,10 @@ The core path is **spark → sensei → project mentor**. `refresh` keeps what y
 
 | Command | What it does | Time |
 |---|---|---|
+| `profile` | Create or edit your profile: languages, language coaching, stack, experience, goal, market, hours, time zone. `profile edit <field>` changes one field | 2 min |
 | `today` | Asks your time and energy, then recommends **one** thing plus one alternative, with the exact command | 2 min |
 | `status` | Table of all plans: progress, last session, next step, due reviews, plus 2 or 3 honest lines | 2 min |
-| `retro` | Weekly retro: evidence, 3 questions, interleaved review across plans, English check, keep/change/stop, top 3 for next week | 20 to 30 min |
+| `retro` | Weekly retro: evidence, 3 questions, interleaved review across plans, language check, keep/change/stop, top 3 for next week | 20 to 30 min |
 | `route <need>` | Tells you which dojo and command fit a need in plain words | 1 min |
 | `index` | Shows and fixes the Dojo index | 5 min |
 | `catchup` | After a break: short status, 5 key review items, a small restart task per plan | 10 min |
@@ -226,7 +227,7 @@ Self-ratings stay **[claimed]** until verified. **Rusty** marks a verified skill
 | 2. Sessions | `session` / `next` | 60 to 120 min | Progress in the plan doc |
 | 3. Spin-off | `spinoff <project>` | Once | A dedicated `dojo-<project>` skill |
 
-**Session loop:** locate → spaced review → prior attempt → concept → practice with fading → apply to the project → expert review → break it on purpose → close (Feynman explanation in English, interview question, English coaching, ticks, next step).
+**Session loop:** locate → spaced review → prior attempt → concept → practice with fading → apply to the project → expert review → break it on purpose → close (Feynman explanation in your learning language, interview question, language coaching, ticks, next step).
 
 **Other commands:** `review`, `exam`, `hint`, `check`, `resources <concept>`, `status`, `adjust`, `interview` (quick mock), `tests`, `simplify`, `patterns`, `yours`, `perf`, `tradeoffs`.
 
@@ -251,7 +252,7 @@ They know the project's milestone map, acceptance criteria, resource library and
 | `tests` | Guided test design |
 | `simplify` / `patterns` / `yours` / `perf` / `tradeoffs` | Senior criteria (see section 6) |
 
-Every session ends with up to 3 English corrections, a commit message suggestion, doc ticks only for what's done, tested and explained, an entry in `docs/decisions.md`, and the first test for next time.
+Every session ends with up to 3 language corrections (if coaching is on), a commit message suggestion, doc ticks only for what's done, tested and explained, an entry in `docs/decisions.md`, and the first test for next time.
 
 ### 5.4b `refresh`: do I still remember it?
 
@@ -266,7 +267,7 @@ Every session ends with up to 3 English corrections, a commit message suggestion
 4. **Retention map:** each subtopic marked Solid, Shaky or Forgotten, with **high-confidence errors in bold** (the most dangerous gaps).
 5. **Refresh only the weak points:** a new angle, a worked example with gaps, a fresh exercise, and a re-test until you get it right without help.
 6. **Schedule:** refreshed points come back in 1, 3 and 7 days; solid ones in 30 days.
-7. **Close:** you explain the weakest point in English, from memory.
+7. **Close:** you explain the weakest point in your learning language, from memory.
 
 If most of the map is Forgotten, it tells you honestly and suggests `/dojo:sensei plan` or `learn` instead.
 
@@ -306,9 +307,9 @@ If most of the map is Forgotten, it tells you honestly and suggests `/dojo:sense
 
 **Start:** `/dojo:fundamentals menu`, then `/dojo:fundamentals start <project>`
 
-**Rules:** Ruby standard library only (a database driver is the one exception), TDD with Minitest, 4 to 6 milestones, real specs instead of tutorials.
+**Rules:** your language's standard library only (a database driver is the one exception), TDD with your stack's test runner, 4 to 6 milestones, real specs instead of tutorials.
 
-**Menu highlights:** HTTP server on `TCPSocket` (Puma, Rack) · middleware and router (Rails routing) · mini test framework (Minitest) · template engine (Action View) · signed cookies with HMAC (`MessageVerifier`) · mini ORM (Active Record) · job queue with `SKIP LOCKED` (Solid Queue) · LRU cache (Solid Cache) · rate limiter (`rate_limit`) · RESP-like key-value server (Redis) · server-sent events (Turbo Streams) · Git object store · RAG from scratch · LLM agent loop.
+**Menu highlights** (Ruby and Rails names; for other stacks, each build maps to its equivalents): HTTP server on `TCPSocket` (Puma, Rack) · middleware and router (Rails routing) · mini test framework (Minitest) · template engine (Action View) · signed cookies with HMAC (`MessageVerifier`) · mini ORM (Active Record) · job queue with `SKIP LOCKED` (Solid Queue) · LRU cache (Solid Cache) · rate limiter (`rate_limit`) · RESP-like key-value server (Redis) · server-sent events (Turbo Streams) · Git object store · RAG from scratch · LLM agent loop.
 
 **Flow:** predict how the real thing works → spec and milestones → TDD loop per milestone → break it on purpose → compare with the real implementation (with `read`) → explain it again and compare with your prediction.
 
@@ -325,7 +326,7 @@ If most of the map is Forgotten, it tells you honestly and suggests `/dojo:sense
 
 **Start:** `/dojo:read read How does Solid Queue avoid two workers taking the same job?`
 
-**Flow:** predict → map the repo (README, structure, entry points, **tests**) → trace one path, hop by hop, narrating while it asks What / How / Why / What-if questions → archaeology (`git blame`, the commit, the pull request) → experiment in a local clone → compare with your prediction and your code, and extract 1 or 2 idioms → explain the flow in English.
+**Flow:** predict → map the repo (README, structure, entry points, **tests**) → trace one path, hop by hop, narrating while it asks What / How / Why / What-if questions → archaeology (`git blame`, the commit, the pull request) → experiment in a local clone → compare with your prediction and your code, and extract 1 or 2 idioms → explain the flow in your learning language.
 
 | Command | What it does |
 |---|---|
@@ -333,7 +334,7 @@ If most of the map is Forgotten, it tells you honestly and suggests `/dojo:sense
 | `suggest` | 3 reading targets matched to your plans |
 | `trace <feature>` | Only the tracing step |
 | `why <permalink>` | Archaeology on one line |
-| `idioms` | Ruby and Rails idioms found, to reuse in your code |
+| `idioms` | Idioms of the language or framework found, to reuse in your code |
 | `compare` | The read code vs your implementation |
 
 ### 5.8 `design`: design docs and system design
@@ -354,7 +355,7 @@ If most of the map is Forgotten, it tells you honestly and suggests `/dojo:sense
 
 **Formats:** TIL, blog post, README, LinkedIn post, talk, internal doc or runbook.
 
-**Flow:** pick an idea from your logs → **you** write the one-sentence takeaway → outline shaped by questions → fast first draft → feedback passes (accuracy → structure → clarity → English → voice) as comments, never rewrites → confused-reader test → publish checklist → log it (and add it to the Story bank if it's strong).
+**Flow:** pick an idea from your logs → **you** write the one-sentence takeaway → outline shaped by questions → fast first draft → feedback passes (accuracy → structure → clarity → language → voice) as comments, never rewrites → confused-reader test → publish checklist → log it (and add it to the Story bank if it's strong).
 
 | Command | What it does |
 |---|---|
@@ -367,7 +368,7 @@ If most of the map is Forgotten, it tells you honestly and suggests `/dojo:sense
 
 **Honesty rule:** no invented experience, metrics or stories, ever.
 
-**Feedback rubric after every answer:** content, seniority signals, communication and English, each scored 1 to 4 with one improvement. Then you **retry**.
+**Feedback rubric after every answer:** content, seniority signals, communication and language, each scored 1 to 4 with one improvement. Then you **retry**.
 
 | Command | What it does |
 |---|---|
@@ -391,9 +392,16 @@ If most of the map is Forgotten, it tells you honestly and suggests `/dojo:sense
 
 These work the same in `sensei`, project mentors (spin-offs) and `fundamentals`.
 
+### Profile, per-project stack and Stack equivalents
+- **Profile** (`/dojo:hub profile`): your languages, stack, goal, market and hours. Every skill reads it first.
+- **Per-project stack:** a stack named in the request or in a plan, brief or project doc (its **Stack** line) wins over the profile for that work only, e.g. `/dojo:spark idea ... built in Go` or `/dojo:sensei plan Learn Python`.
+- **New stacks:** taught as new (white belt unless verified), with your profile's stack as a bridge for comparisons and false friends.
+- **Stack equivalents:** every skill carries a table for Rails, Django, Laravel, Node, Spring Boot, Go and .NET (test runner, eager loading, query counts, jobs, caching, realtime, debugger, standard library, source to read, deploy), so translations are consistent. For other stacks, it builds the same table from the official docs.
+- **Skill map** (`/dojo:belt`): every skill reads your belts to skip what's solid and aim at gaps, and logs evidence of progress.
+
 ### Simplicity ladder (Ponytail / YAGNI)
 1. Is it needed at all?
-2. Does Ruby's standard library cover it?
+2. Does the language's standard library cover it?
 3. Does a Rails or platform built-in cover it?
 4. Does an already-installed dependency cover it?
 5. Can it be solved in one clear line?
@@ -458,13 +466,13 @@ After the interviews:
 ```
 /dojo:sensei plan logistics fundamentals for a software engineer
 ```
-**Expect:** a pretest, a map of the core 20% (OTIF, lead time, inventory turnover...), an English glossary, two project options, and a plan doc.
+**Expect:** a pretest, a map of the core 20% (OTIF, lead time, inventory turnover...), a glossary in your learning language, two project options, and a plan doc.
 
 ### UC6. A regular project session (example: Deskly)
 ```
 /dojo-deskly next
 ```
-**Expect:** tests run first, a small slice, a test list built together, guided test questions, the ladder question before code, a senior review, up to 3 English corrections, doc ticks and a decisions log entry.
+**Expect:** tests run first, a small slice, a test list built together, guided test questions, the ladder question before code, a senior review, up to 3 language corrections, doc ticks and a decisions log entry.
 
 ### UC7. A bug you can't crack
 ```
@@ -491,14 +499,14 @@ After the interviews:
 ```
 /dojo:design practice Design a helpdesk with AI-suggested replies for 10,000 companies
 ```
-**Expect:** a 45-minute mock with realistic interviewer answers, checked math, 1 or 2 deep dives, and a scored rubric including your English.
+**Expect:** a 45-minute mock with realistic interviewer answers, checked math, 1 or 2 deep dives, and a scored rubric including your language.
 
 ### UC11. Writing about what you learned
 ```
 /dojo:teach ideas
 /dojo:teach write Blog post: building a job queue on Postgres from scratch
 ```
-**Expect:** you write the takeaway, outline and draft; it comments in passes (accuracy, structure, clarity, English, voice), plays a confused reader, and gives you a publish checklist. It never rewrites paragraphs.
+**Expect:** you write the takeaway, outline and draft; it comments in passes (accuracy, structure, clarity, language, voice), plays a confused reader, and gives you a publish checklist. It never rewrites paragraphs.
 
 ### UC12. Preparing for interviews
 ```
@@ -524,7 +532,7 @@ After the interviews:
 ```
 /dojo:hub retro
 ```
-**Expect:** the week's evidence, 3 questions, 5 interleaved review questions from different plans, your English trend, keep/change/stop, the top 3 for next week with commands, and suggestions for `teach` or `interview`.
+**Expect:** the week's evidence, 3 questions, 5 interleaved review questions from different plans, your language trend, keep/change/stop, the top 3 for next week with commands, and suggestions for `teach` or `interview`.
 
 ### UC16. Back after two weeks off
 ```
@@ -565,7 +573,7 @@ After the interviews:
 ## 8. What to expect (and what not to)
 
 ### It will
-- **Speak English** all the time, with up to 3 corrections at the end of each session.
+- **Speak your learning language** all the time (English by default), with up to 3 corrections at the end of each session.
 - **Ask before explaining.** You'll try first, and failing first is part of the method.
 - **Ask one question at a time** when guiding tests, debugging, designs and interviews.
 - **Verify every link**, so resources can take a little longer.
@@ -584,7 +592,7 @@ After the interviews:
 ### Signs it's working
 - Review questions get easier week by week.
 - You need fewer hints and fewer guided test questions.
-- You explain the day's concept in English without notes.
+- You explain the day's concept in your learning language without notes.
 - Your decisions log, Bug journal and Story bank keep growing, and you can defend each entry.
 - You start predicting how frameworks work before reading their code, and getting it right.
 

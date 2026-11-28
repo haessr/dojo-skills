@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.2 (2026-11-28)
+
+- GUIDE: added `profile` to the hub commands, a section on profile, per-project stack, Stack equivalents and Skill map, and neutral wording for languages and stacks.
+
 ## 2.0.1 (2026-11-28)
 
 - README: full command reference for every skill, sample sessions, what to expect and a typical week.
