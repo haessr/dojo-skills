@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 (2026-11-28)
+
+- Stack-neutral: every skill now has a **Stack equivalents** table (Rails, Django, Laravel, Node, Spring Boot, Go, .NET) for tests, eager loading, query counts, jobs, caching, realtime, debugging, the standard library for build-your-own-X, source code to read, and deploy.
+- `dojo-fundamentals` builds with the user's language standard library (Ruby stays as the example); `dojo-sensei`, `dojo-debug` and `dojo-read` point to the table for other stacks.
+
 ## 1.1.0 (2026-11-28)
 
 - New skill `dojo-belt`: an intake exam that maps domains and technologies with belts per area, checks self-assessment against evidence, ranks gaps versus the target role, promotes only with evidence, and compares the Baseline with now.

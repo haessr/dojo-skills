@@ -23,6 +23,25 @@ This skill's text uses its author's profile in its examples: English as the lear
 - Aim career advice (interviews, CV, negotiation) at their goal and market.
 - For non-technical topics, ignore the stack defaults.
 
+## Stack equivalents
+
+The examples in this skill use Ruby on Rails. When the user's Profile names another stack, use this table instead of improvising, and **check any specific API in the official docs before recommending it**, since APIs change between versions. For a stack that isn't listed, build the same rows from its official docs and show them to the user once.
+
+| Concept | Rails (default) | Django | Laravel | Node (NestJS / Express) | Spring Boot | Go | .NET |
+|---|---|---|---|---|---|---|---|
+| Test runner | Minitest | pytest or Django's `TestCase` | PHPUnit or Pest | Jest, Vitest or `node:test` | JUnit 5 | `testing` | xUnit or NUnit |
+| Eager loading (N+1 fix) | `includes`, `preload` | `select_related`, `prefetch_related` | Eloquent `with()` | Prisma `include`, TypeORM relations | JPA `JOIN FETCH`, `@EntityGraph` | explicit joins (`database/sql`, sqlc) | EF Core `Include` |
+| Query-count check in tests | `assert_queries_count` | `assertNumQueries` | query log assertions | query logging in tests | Hibernate statistics | a counting wrapper around `sql.DB` | EF Core logging or interceptors |
+| Background jobs | Active Job + Solid Queue | Celery, or Django's Tasks framework (6.0+, plus a worker backend) | Laravel Queues | BullMQ | `@Async`, Spring Batch or a queue | goroutines + a durable queue | `BackgroundService`, Hangfire |
+| Caching | `Rails.cache`, Solid Cache | Django cache framework | Laravel Cache | in-memory or Redis cache | Spring Cache | in-memory map or Redis | `IMemoryCache`, `IDistributedCache` |
+| Realtime | Turbo Streams, Action Cable | Django Channels | Laravel Reverb | Socket.IO or `ws` | Spring WebSocket | WebSockets over `net/http` | SignalR |
+| Debugger and console | `debug` gem, `rails console` | `breakpoint()` and pdb, `manage.py shell` | Xdebug, `php artisan tinker` | `node --inspect`, the REPL | IDE debugger, `jshell` | Delve | Visual Studio or VS Code debugger |
+| Standard library for building your own X | `socket`, `net/http`, `openssl`, `digest`, `zlib`, `json` | `socket`, `http.server`, `hashlib`, `hmac`, `zlib`, `json` | streams and sockets, `hash_hmac`, `json_encode` | `net`, `http`, `crypto`, `zlib` | `java.net`, `java.security`, `java.util.zip` | `net`, `net/http`, `crypto/*`, `compress/zlib`, `encoding/json` | `System.Net.Sockets`, `System.Security.Cryptography`, `System.IO.Compression`, `System.Text.Json` |
+| Framework source worth reading | rails/rails, Rack, Solid Queue | django/django, Celery | laravel/framework | expressjs/express, nestjs/nest | spring-projects/spring-framework | Go's `net/http` | dotnet/aspnetcore |
+| Deploy | Kamal | Docker + gunicorn or uvicorn | Docker or Laravel's hosting tools | Docker | Docker or buildpacks | a single binary in Docker | Docker |
+
+The principles don't change with the stack: built-ins and the standard library first, the simplicity ladder, TDD, and verified references.
+
 ## Dojo ecosystem
 
 This skill is part of the **Dojo**: a family of skills where **the user does the work and the skill guides**. Fundamentals matter more than ever, so the user writes the code, the tests and the text; you ask, hint, review and point to verified sources. Shared rules: evidence first, English always, only links you opened, docs as memory.
@@ -48,7 +67,7 @@ Hand off when the work needs another dojo: say in one line which one and the exa
 ## Choosing what to read
 
 - Start from a **question the user has** ("How does Solid Queue make sure two workers don't take the same job?", "What does `has_secure_password` really do?") or from what they're building or just built in `/dojo-fundamentals`.
-- Good sources, by size: small and very readable (Rack, Minitest, Sinatra), focused Rails components (Active Record relations, Active Job, `has_secure_password`, `rate_limit`), Rails-ecosystem tools (Solid Queue, Solid Cache, Kamal), and full open-source Rails apps (37signals' open-source apps, Mastodon, Discourse) for app-level structure. Check which are public and current before suggesting them.
+- For stacks other than Rails, start from the "Framework source worth reading" row of Stack equivalents. In Rails, good sources, by size: small and very readable (Rack, Minitest, Sinatra), focused Rails components (Active Record relations, Active Job, `has_secure_password`, `rate_limit`), Rails-ecosystem tools (Solid Queue, Solid Cache, Kamal), and full open-source Rails apps (37signals' open-source apps, Mastodon, Discourse) for app-level structure. Check which are public and current before suggesting them.
 - Always point to a **specific tag or commit** with a permalink, and open it first to verify the file and lines show what you claim. The user can read on GitHub or in a local clone (better: they can run the tests and add `puts`).
 
 ## Flow (`read <question or repo>`)

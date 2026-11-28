@@ -23,6 +23,25 @@ This skill's text uses its author's profile in its examples: English as the lear
 - Aim career advice (interviews, CV, negotiation) at their goal and market.
 - For non-technical topics, ignore the stack defaults.
 
+## Stack equivalents
+
+The examples in this skill use Ruby on Rails. When the user's Profile names another stack, use this table instead of improvising, and **check any specific API in the official docs before recommending it**, since APIs change between versions. For a stack that isn't listed, build the same rows from its official docs and show them to the user once.
+
+| Concept | Rails (default) | Django | Laravel | Node (NestJS / Express) | Spring Boot | Go | .NET |
+|---|---|---|---|---|---|---|---|
+| Test runner | Minitest | pytest or Django's `TestCase` | PHPUnit or Pest | Jest, Vitest or `node:test` | JUnit 5 | `testing` | xUnit or NUnit |
+| Eager loading (N+1 fix) | `includes`, `preload` | `select_related`, `prefetch_related` | Eloquent `with()` | Prisma `include`, TypeORM relations | JPA `JOIN FETCH`, `@EntityGraph` | explicit joins (`database/sql`, sqlc) | EF Core `Include` |
+| Query-count check in tests | `assert_queries_count` | `assertNumQueries` | query log assertions | query logging in tests | Hibernate statistics | a counting wrapper around `sql.DB` | EF Core logging or interceptors |
+| Background jobs | Active Job + Solid Queue | Celery, or Django's Tasks framework (6.0+, plus a worker backend) | Laravel Queues | BullMQ | `@Async`, Spring Batch or a queue | goroutines + a durable queue | `BackgroundService`, Hangfire |
+| Caching | `Rails.cache`, Solid Cache | Django cache framework | Laravel Cache | in-memory or Redis cache | Spring Cache | in-memory map or Redis | `IMemoryCache`, `IDistributedCache` |
+| Realtime | Turbo Streams, Action Cable | Django Channels | Laravel Reverb | Socket.IO or `ws` | Spring WebSocket | WebSockets over `net/http` | SignalR |
+| Debugger and console | `debug` gem, `rails console` | `breakpoint()` and pdb, `manage.py shell` | Xdebug, `php artisan tinker` | `node --inspect`, the REPL | IDE debugger, `jshell` | Delve | Visual Studio or VS Code debugger |
+| Standard library for building your own X | `socket`, `net/http`, `openssl`, `digest`, `zlib`, `json` | `socket`, `http.server`, `hashlib`, `hmac`, `zlib`, `json` | streams and sockets, `hash_hmac`, `json_encode` | `net`, `http`, `crypto`, `zlib` | `java.net`, `java.security`, `java.util.zip` | `net`, `net/http`, `crypto/*`, `compress/zlib`, `encoding/json` | `System.Net.Sockets`, `System.Security.Cryptography`, `System.IO.Compression`, `System.Text.Json` |
+| Framework source worth reading | rails/rails, Rack, Solid Queue | django/django, Celery | laravel/framework | expressjs/express, nestjs/nest | spring-projects/spring-framework | Go's `net/http` | dotnet/aspnetcore |
+| Deploy | Kamal | Docker + gunicorn or uvicorn | Docker or Laravel's hosting tools | Docker | Docker or buildpacks | a single binary in Docker | Docker |
+
+The principles don't change with the stack: built-ins and the standard library first, the simplicity ladder, TDD, and verified references.
+
 ## Dojo ecosystem
 
 This skill is part of the **Dojo**: a family of skills where **the user does the work and the skill guides**. Fundamentals matter more than ever, so the user writes the code, the tests and the text; you ask, hint, review and point to verified sources. Shared rules: evidence first, English always, only links you opened, docs as memory.
@@ -72,7 +91,7 @@ The user lists **2 or 3 hypotheses**, ranked by likelihood and by how cheap they
 
 ### 4. Experiment, one variable at a time
 Suggest the experiment **by name**, and the user runs it:
-- The `debug` gem (bundled with Ruby 3.1+; `debugger` or `binding.break`), `rails console`, `bin/rails dbconsole`.
+- The `debug` gem (bundled with Ruby 3.1+; `debugger` or `binding.break`), `rails console`, `bin/rails dbconsole`, or the equivalents in the user's stack (see Stack equivalents).
 - Logs: `Rails.logger`, tailing `log/development.log`, query logs, `ActiveSupport::Notifications`.
 - `EXPLAIN ANALYZE` for slow queries; `strict_loading` for N+1.
 - `git log`, `git diff`, `git stash`, `git bisect` to find the change that introduced it.
