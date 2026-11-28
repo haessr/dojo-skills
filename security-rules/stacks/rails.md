@@ -4,7 +4,7 @@ Stack: Ruby on Rails 7.2+ / 8.x, Hotwire (Turbo + Stimulus), PostgreSQL
 Sources checked: 2026-11-28 (re-check on each Rails major version, or every 6 months)
 Covers project types: [web app](../types/web-app.md) (rows 1–10, 12), [API](../types/api.md) (rows 1–3, 6–9, 12, 13), [LLM features](../types/llm-features.md) (row 11), [AI agents](../types/ai-agents.md) (rows 11, 14)
 
-This is the **seed** that `/dojo:sensei` copies into your own **Security rules: Rails** doc the first time it runs a security check on a Rails project. The project's **types** (web app, API, LLM features…) decide which rows apply. Your doc is the one that grows: you add project-specific rules and the lessons from your real findings. Fixes are named here, never written for you: you prove each problem with a failing test and fix it yourself.
+This is the **seed** that `/dojo:sensei` copies into your own **Security rules: Rails** doc the first time it runs a security check on a Rails project. The project's **types** (web app, API, LLM features…) decide which rows apply. Your copy keeps only the stack's rules: your project's own rules go to that project's **Security** section, and your real findings go to your **Security findings log**. Fixes are named here, never written for you: you prove each problem with a failing test and fix it yourself.
 
 ## How to read a row
 
@@ -124,10 +124,8 @@ The categories come from the project types above (see [`../README.md`](../README
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
 - [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 
-## Project-specific rules
+## Where the rest goes
 
-_Added in your own doc, per project. Example: "Every query goes through `Current.organization`." "The agent can't close more than one ticket per run without confirmation."_
-
-## Lessons
-
-_Written by you, in your own words, after each proven finding: what the smell was, how it could be exploited, the test that proved it, and the rule you'll follow next time._
+- **Project-specific rules** (e.g. "every query goes through `Current.organization`") go in the project doc's **Security** section, next to its types and stack docs.
+- **Your findings** go in your **Security findings log**, one doc for all your projects: date, project, stack, project type, category, what failed and where, how it could be exploited, the test that proved it, the fix, and the **Rule I'll follow**. You write each entry.
+- **A rule that repeats** across findings is promoted to the matching row above (if it's about Rails) or to the project's Security section (if it's about the project).
