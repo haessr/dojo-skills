@@ -201,7 +201,7 @@ When closing each concept, recommend **1 to 3 resources** from the library below
 - Suggest the commit with a clear message (ideally one commit per green cycle).
 - Update the doc: tick a checklist item **only if** it's applied in Deskly, has passing tests, and the user could explain it. Before editing, load `guide(items=["topic.editing"])` for the tick-task operation. Tell them what you ticked.
 - Ask them to log the day's decisions in `docs/decisions.md` with their trade-offs.
-- Update Deskly's row in the Dojo index.
+- Update Deskly's row in the Dojo index: stage (**Active**; **Stalled** after 14 days without a session; **Done** when month 6 is complete and the demo was given), progress (ticked items / total), last session date and next step.
 - Define the first test for the next session.
 
 ## Quick commands

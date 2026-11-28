@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.2 (2026-11-28)
+
+- Docs synced with the current options: idea and learning stages in the flow diagrams, shared docs (Profile, Skill map, stages), project mentor progress tracking, resume examples, `park` in the quick start and routines, new FAQ entries (where things stand, continuing a session, per-project stack), consistent `/dojo:<name>` notation.
+- `examples/dojo-deskly` keeps its Dojo index row current.
+
 ## 2.1.1 (2026-11-28)
 
 - `sensei session [topic or #]`: continue a specific request; right after `list`, reply with a row number (or `resume`/`pause`/`drop <#>`). Resuming a stalled or paused request opens with a recap and warm-up questions; re-running `learn` on an open concept resumes it.

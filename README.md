@@ -34,7 +34,7 @@ Plus an example of a project mentor in [`examples/dojo-deskly`](examples/dojo-de
 - **Evidence first.** A test, a question or a criterion before the work; you try before you're taught.
 - **Tiered hints.** Concept → concrete → fragment with gaps → full solution only after you've tried and asked.
 - **Verified links only.** Every resource is opened before it's recommended.
-- **Docs are memory.** Plans, briefs and logs live in docs, indexed in a **Dojo index**, so every session can start in a new chat.
+- **Docs are memory.** Plans, briefs and logs live in docs, indexed in a **Dojo index** with each item's stage and progress, so every session can start in a new chat and you can always see what's moving.
 - **Your profile and Skill map adapt everything.** Learning language, stack, career goal, market, and what you already know.
 
 ---
@@ -100,10 +100,16 @@ This README writes commands the Claude Code way (`/dojo:sensei`); on claude.ai, 
    /dojo:sensei learn Facade pattern
    /dojo:sensei plan logistics fundamentals for a software engineer
    ```
-5. **Or start from an idea:**
+5. **Or start from an idea** (or just save it for later with `park`):
    ```
    /dojo:spark idea A tool that helps small restaurants predict ingredient orders
+   /dojo:spark park A CLI that explains slow SQL queries
    ```
+6. **Next time, pick up where you left off:**
+   ```
+   /dojo:sensei list
+   ```
+   Reply with a row number to continue it.
 
 Every command is listed in [Commands](#commands), with sample sessions in [Examples](#examples). The full guide, with the shared concepts and 22 use cases, is in **[docs/GUIDE.md](docs/GUIDE.md)**.
 
@@ -112,12 +118,18 @@ Every command is listed in [Commands](#commands), with sample sessions in [Examp
 ## How a project flows
 
 ```
-idea ─► /dojo:spark ─► MVP brief ─► /dojo:sensei plan ─► /dojo:sensei spinoff ─► /dojo-<project> next
-                                                                                       │
-             side dojos when the work calls for them:  design · debug · fundamentals · read · refresh
-                                                                                       │
-                                                            /dojo:teach ─► /dojo:interview
+  first time:  /dojo:hub profile ─► /dojo:belt intake (Baseline)
+  every day:   /dojo:hub ─ today · status · retro
+
+  idea ─► /dojo:spark ─► MVP brief ─► /dojo:sensei plan ─► /dojo:sensei spinoff ─► /dojo-<project> next
+  (💡 Parked → 🔍 Framing → 🧪 Validating → 📄 Brief ready → 📋 Planned → 🔨 Building → 🚀 Shipped)
+
+  side dojos:  design · debug · fundamentals · read · sensei learn · refresh
+  tell it:     /dojo:teach ─► /dojo:interview
+  progress:    /dojo:sensei list · /dojo:spark ideas · /dojo:belt compare
 ```
+
+Ideas and learning requests move through **stages** kept in the Dojo index, and they update on their own as you go, so you can always see what you asked for and what happened to it.
 
 ---
 
@@ -379,6 +391,26 @@ It won't write the fix: you do, in a new TDD cycle.
 ```
 **Expect:** two tables. Ideas by stage (e.g. "📄 Brief ready since Nov 3, never handed off: next `/dojo:sensei plan ..., using the brief at <link>`"), and learning requests by stage with progress (e.g. "🐢 Stalled 16 days: Learn Go, 4/12, resume with `/dojo:sensei session`"). Stages update on their own as you go: planning a brief marks the idea Planned, a spin-off marks it Building, a kill criterion marks it Killed. `/dojo:hub status` shows both at once, and the weekly retro asks you to resume, pause or drop anything stalled. To continue one, reply to `list` with its number (e.g. `1`), or run `/dojo:sensei session <topic or #>`; it opens with a short recap and warm-up questions.
 
+### Picking up where you left off
+```
+/dojo:sensei list
+```
+```
+> | # | Request | Type | Stage | Progress | Last session | Next step |
+> |---|---|---|---|---|---|---|
+> | 1 | Learn Go for backend services | plan | 🐢 Stalled | 4/12 | 16 days ago | Week 3: goroutines and channels |
+> | 2 | Postgres row locking | learn | ▶ Active | 5/8 | 2 days ago | Break it on purpose |
+```
+```
+1
+```
+```
+> Resuming "Learn Go for backend services" (back to ▶ Active).
+> Where you stopped: week 3, after the worker pool exercise. Next: goroutines and channels.
+> Warm-up, no notes: what does `go func()` return, and how would you wait for 10 goroutines?
+```
+Or go straight there: `/dojo:sensei session 1` or `/dojo:sensei session Learn Go`.
+
 ### Seeing your progress
 ```
 /dojo:belt grading
@@ -413,7 +445,7 @@ It won't write the fix: you do, in a new TDD cycle.
 
 | Day | Activity | Time |
 |---|---|---|
-| Mon | `/dojo:hub` → project session (`/dojo-<project> next` or `/dojo:sensei session`) | 90 min |
+| Mon | `/dojo:hub` → project session (`/dojo-<project> next`, or `/dojo:sensei list` and pick one by number) | 90 min |
 | Tue | `/dojo:refresh due` or `/dojo:fundamentals next` | 15 to 60 min |
 | Wed | Project session | 90 min |
 | Thu | `/dojo:read` or `/dojo:sensei learn` on something that came up | 45 min |
@@ -421,7 +453,7 @@ It won't write the fix: you do, in a new TDD cycle.
 | Sat | `/dojo:teach` (a TIL) or `/dojo:interview behavioral` | 30 to 45 min |
 | Sun | `/dojo:hub retro` | 20 to 30 min |
 
-Bugs and designs happen when needed: `/dojo:debug` after about 15 minutes stuck, `/dojo:design doc` before any big feature, and `/dojo:belt update` once a month.
+Bugs and designs happen when needed: `/dojo:debug` after about 15 minutes stuck, `/dojo:design doc` before any big feature. Once a month: `/dojo:belt update`, and a look at `/dojo:spark ideas` to promote, pause or kill parked ideas. New idea mid-week? `/dojo:spark park <idea>`.
 
 ---
 

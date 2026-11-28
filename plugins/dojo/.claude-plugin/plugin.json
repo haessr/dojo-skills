@@ -1,7 +1,7 @@
 {
   "name": "dojo",
   "description": "The Dojo: 11 skills for learning and building by doing. You write the code, tests and text; the skills ask, hint, review and point to verified sources.",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "author": {
     "name": "haessr"
   },
