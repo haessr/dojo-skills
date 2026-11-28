@@ -2,7 +2,7 @@
 
 **Skills for learning and building by doing, with a guide at your side instead of someone who does it for you.**
 
-AI can write the code for you. That's exactly why fundamentals matter more than ever. The Dojo is a set of 11 skills for Claude where **you** write the code, the tests, the designs and the posts, and Claude acts like a sensei: it asks, hints, reviews, and points you to verified sources. It never hands you the answer before you've tried.
+AI can write the code for you. That's exactly why fundamentals matter more than ever. The Dojo is a set of skills for Claude where **you** write the code, the tests, the designs and the posts, and Claude acts like a sensei: it asks, hints, reviews, and points you to verified sources. It never hands you the answer before you've tried.
 
 It works for technical topics (software, system design, DevOps, AI engineering) and non-technical ones (languages, marketing, trading, a new business domain like logistics or healthcare).
 
