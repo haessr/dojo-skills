@@ -241,7 +241,7 @@ Self-ratings stay **[claimed]** until verified. **Rusty** marks a verified skill
 
 ### Project mentors: `/dojo-<project>`
 
-Created with `/dojo:sensei spinoff <project>` as a separate skill (see [`examples/dojo-deskly`](examples/dojo-deskly/SKILL.md)). It knows the project's milestones, acceptance criteria, resources and rules by heart.
+Created with `/dojo:sensei spinoff <project>` as a separate skill (see [`examples/dojo-deskly`](examples/dojo-deskly/SKILL.md)). It knows the project's milestones, acceptance criteria, resources and rules by heart. For technical projects, `spinoff` first makes sure the plan has a **Security** line and that a **Security rules: <stack>** doc exists for each stack (creating any that's missing), and the mentor keeps them current when the project adds a stack or a type.
 
 | Command | What it does |
 |---|---|
