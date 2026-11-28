@@ -105,7 +105,7 @@ This README writes commands the Claude Code way (`/dojo:sensei`); on claude.ai, 
    /dojo:spark idea A tool that helps small restaurants predict ingredient orders
    ```
 
-Every command is listed in [Commands](#commands), with sample sessions in [Examples](#examples). The full guide, with the shared concepts and 20 use cases, is in **[docs/GUIDE.md](docs/GUIDE.md)**.
+Every command is listed in [Commands](#commands), with sample sessions in [Examples](#examples). The full guide, with the shared concepts and 21 use cases, is in **[docs/GUIDE.md](docs/GUIDE.md)**.
 
 ---
 
@@ -131,8 +131,8 @@ Every command below runs as `/dojo:<skill> <command>` in Claude Code (on claude.
 |---|---|---|
 | `profile` | Create or edit your profile: languages, language coaching, stack, experience, goal, market, hours, time zone. `profile edit <field>` changes one field | 2 min |
 | `today` (default) | Asks your time and energy, then recommends **one** thing plus one alternative, with the exact command | 2 min |
-| `status` | All your plans: progress, last session, next step, reviews due, plus 2 or 3 honest lines | 2 min |
-| `retro` | Weekly retro: evidence, 3 questions, interleaved review across plans, language check, keep/change/stop, top 3 for next week. Monthly: Skill map comparison | 20 to 30 min |
+| `status` | Three tables: your ideas pipeline, your learning and projects (stage, progress, last session, next step), and other docs; stalled items flagged | 2 min |
+| `retro` | Weekly retro: evidence, 3 questions, interleaved review across plans, language check, a stalled check (resume, pause or drop), keep/change/stop, top 3 for next week. Monthly: Skill map comparison | 20 to 30 min |
 | `route <need>` | Which dojo and command fit a need described in plain words | 1 min |
 | `index` | Show and fix the Dojo index | 5 min |
 | `catchup` | After a break: short status, 5 key review items, one small restart task per plan | 10 min |
@@ -176,6 +176,8 @@ Self-ratings stay **[claimed]** until verified. **Rusty** marks a verified skill
 | `brief` | Write or update the brief doc |
 | `handoff` | The handoff block and the exact `sensei` command |
 | `update <findings>` | After interviews or tests: go, sharpen or pivot |
+| `ideas` | Your idea pipeline: each idea's stage (💡 Parked, 🔍 Framing, 🧪 Validating, 📄 Brief ready, 📋 Planned, 🔨 Building, 🚀 Shipped, ⏸ Paused, ❌ Killed, ↪ Pivoted), since when, next step and links |
+| `park <idea>` | Save an idea in one line, without running the flow |
 
 ### `sensei`: mentor for any topic
 
@@ -191,7 +193,8 @@ Self-ratings stay **[claimed]** until verified. **Rusty** marks a verified skill
 | `hint` | The next hint level |
 | `check` | Senior review of your current work |
 | `resources <concept>` | 1 to 3 verified resources, with the exact section |
-| `status` / `adjust` | Progress, or rework the plan if your time, goal or pace changed |
+| `status` / `adjust` | Progress on one plan, or rework it if your time, goal or pace changed |
+| `list` | Everything you've asked for (plans, `learn`, plans from a brief) with its stage (🆕 Requested, ▶ Active, 🐢 Stalled, ⏸ Paused, ✅ Done, 🔀 Spun off, 🗑 Dropped), progress and the command to resume it |
 | `interview` | Quick mock on what you've learned |
 | `tests` | Guided test design, one question at a time |
 | `simplify` | Run the simplicity ladder on your code or idea |
@@ -368,6 +371,13 @@ It won't write the fix: you do, in a new TDD cycle.
 /dojo:interview behavioral
 ```
 **Expect:** a weekly prep plan, STAR stories mined from your real decisions and bug journal, one question at a time, a 4-axis rubric and a retry on every weak answer.
+
+### Where do my ideas and plans stand?
+```
+/dojo:spark ideas
+/dojo:sensei list
+```
+**Expect:** two tables. Ideas by stage (e.g. "📄 Brief ready since Nov 3, never handed off: next `/dojo:sensei plan ..., using the brief at <link>`"), and learning requests by stage with progress (e.g. "🐢 Stalled 16 days: Learn Go, 4/12, resume with `/dojo:sensei session`"). Stages update on their own as you go: planning a brief marks the idea Planned, a spin-off marks it Building, a kill criterion marks it Killed. `/dojo:hub status` shows both at once, and the weekly retro asks you to resume, pause or drop anything stalled.
 
 ### Seeing your progress
 ```

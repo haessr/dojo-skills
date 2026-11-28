@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.0 (2026-11-28)
+
+- `spark ideas` and `spark park <idea>`: an idea pipeline with stages (Parked, Framing, Validating, Brief ready, Planned, Building, Shipped, Paused, Killed, Pivoted) kept in the Dojo index.
+- `sensei list`: every learning request with its stage (Requested, Active, Stalled, Paused, Done, Spun off, Dropped) and progress.
+- Stages update automatically across skills: plan from a brief → Planned, spinoff → Building, kill criterion → Killed; spin-off mentors keep their row current and mark Done/Shipped.
+- `hub status` shows ideas, learning and other docs separately; the weekly retro includes a stalled check.
+
 ## 2.0.2 (2026-11-28)
 
 - GUIDE: added `profile` to the hub commands, a section on profile, per-project stack, Stack equivalents and Skill map, and neutral wording for languages and stacks.

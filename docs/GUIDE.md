@@ -143,8 +143,8 @@ The core path is **spark → sensei → project mentor**. `refresh` keeps what y
 |---|---|---|
 | `profile` | Create or edit your profile: languages, language coaching, stack, experience, goal, market, hours, time zone. `profile edit <field>` changes one field | 2 min |
 | `today` | Asks your time and energy, then recommends **one** thing plus one alternative, with the exact command | 2 min |
-| `status` | Table of all plans: progress, last session, next step, due reviews, plus 2 or 3 honest lines | 2 min |
-| `retro` | Weekly retro: evidence, 3 questions, interleaved review across plans, language check, keep/change/stop, top 3 for next week | 20 to 30 min |
+| `status` | Ideas pipeline, learning and projects (stage, progress, next step), and other docs; stalled items flagged | 2 min |
+| `retro` | Weekly retro: evidence, 3 questions, interleaved review across plans, language check, stalled check, keep/change/stop, top 3 for next week | 20 to 30 min |
 | `route <need>` | Tells you which dojo and command fit a need in plain words | 1 min |
 | `index` | Shows and fixes the Dojo index | 5 min |
 | `catchup` | After a break: short status, 5 key review items, a small restart task per plan | 10 min |
@@ -209,6 +209,8 @@ Self-ratings stay **[claimed]** until verified. **Rusty** marks a verified skill
 | `brief` | Write or update the brief doc |
 | `handoff` | The handoff block and the exact `sensei` command |
 | `update <findings>` | After interviews: go, sharpen or pivot |
+| `ideas` | The idea pipeline by stage: Parked, Framing, Validating, Brief ready, Planned, Building, Shipped, Paused, Killed, Pivoted |
+| `park <idea>` | Save an idea in one line, without the flow |
 
 **Output:** an MVP brief doc that ends with:
 ```
@@ -229,7 +231,7 @@ Self-ratings stay **[claimed]** until verified. **Rusty** marks a verified skill
 
 **Session loop:** locate → spaced review → prior attempt → concept → practice with fading → apply to the project → expert review → break it on purpose → close (Feynman explanation in your learning language, interview question, language coaching, ticks, next step).
 
-**Other commands:** `review`, `exam`, `hint`, `check`, `resources <concept>`, `status`, `adjust`, `interview` (quick mock), `tests`, `simplify`, `patterns`, `yours`, `perf`, `tradeoffs`.
+**Other commands:** `list` (every learning request with its stage: Requested, Active, Stalled, Paused, Done, Spun off, Dropped), `review`, `exam`, `hint`, `check`, `resources <concept>`, `status`, `adjust`, `interview` (quick mock), `tests`, `simplify`, `patterns`, `yours`, `perf`, `tradeoffs`.
 
 **How it adapts:** software (TDD, senior review), languages (CEFR, output from day 1), marketing (real metrics, small experiments), trading (risk first, paper trading, no trade advice), new domains like logistics or health (glossary, metrics, regulation, practitioner talk; no medical advice).
 
@@ -567,6 +569,13 @@ After the interviews:
 /dojo:belt compare
 ```
 **Expect:** a short exam on the areas that changed, a new snapshot, and a table of baseline → now → target per area with a chart, the evidence behind each change, how your self-ratings got closer to reality, and 2 or 3 lines to reuse in interviews.
+
+### UC21. Where do my ideas and plans stand?
+```
+/dojo:spark ideas
+/dojo:sensei list
+```
+**Expect:** your ideas by stage, and your learning requests by stage with progress, stalled ones first, each with the exact command to resume. Stages change on their own: a plan from a brief marks the idea **Planned**, a spin-off marks it **Building**, a kill criterion marks it **Killed**.
 
 ---
 

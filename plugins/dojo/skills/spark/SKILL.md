@@ -83,7 +83,7 @@ Hand off when the work needs another dojo: say in one line which one and the exa
 ## Flow (`idea <text>`)
 
 ### 0. Capture
-Restate the idea in one sentence. Then ask up to 5 questions in one message:
+Add the idea to the pipeline (or move its row there from **Parked**) with stage **Framing**. Restate the idea in one sentence. Then ask up to 5 questions in one message:
 - Who has this problem? (be as specific as possible: role, context, moment)
 - What do they do today instead, and what hurts about it?
 - Why you? (experience, access to users, skills, unfair advantage)
@@ -171,11 +171,29 @@ Create a doc with the Docs tools (load its guide first), in English, with these 
     - Learning goals (from the learning map) and their priority.
     - Validation tasks that must happen in parallel with the build.
 
-Register the brief in the Dojo index, share the doc, then tell the user the next step:
+Register the brief in the Dojo index with stage **Brief ready**, share the doc, then tell the user the next step:
 
 `/dojo:sensei plan <MVP name>, using the brief at <doc link>`
 
 The mentor can skip its diagnosis questions that the brief already answers, and will likely offer `spinoff` to create a dedicated mentor skill for the project.
+
+## Idea pipeline
+
+Every idea is one row in the **Dojo index** (type `idea`, skill `spark`), whose **Status** column holds its stage. Keep it current so the user always knows what happened to each idea.
+
+| Stage | Meaning | Set by |
+|---|---|---|
+| 💡 Parked | Saved with `park`, not worked on yet | `park` |
+| 🔍 Framing | Mid-flow (steps 0 to 4) | `idea` |
+| 🧪 Validating | Interviews, landing page or concierge tests running | step 5 |
+| 📄 Brief ready | Brief done, not handed off yet | step 9 |
+| 📋 Planned | A plan was built from the brief | `/dojo:sensei plan ..., using the brief` |
+| 🔨 Building | A project mentor exists and sessions are running | `/dojo:sensei spinoff` |
+| 🚀 Shipped | The MVP hit its primary metric or was released | the user, confirmed in `update` |
+| ⏸ Paused | On hold, with the reason and a revisit date | the user |
+| ❌ Killed / ↪ Pivoted | A kill or pivot criterion fired, with the evidence | `update` |
+
+Each row also keeps: the one-line idea, the date it entered its stage, the next step, and links to the brief, the plan and the mentor. Never delete a row: killed and pivoted ideas are part of the record.
 
 ## Quick commands
 
@@ -188,6 +206,8 @@ The mentor can skip its diagnosis questions that the brief already answers, and 
 - `brief`: write or update the MVP brief doc.
 - `handoff`: produce the handoff block and the exact command for dojo:sensei.
 - `update <findings>`: after interviews or tests, update the brief, re-rank assumptions and decide go, sharpen or pivot.
+- `ideas`: the idea pipeline as a table (idea, stage, since, next step, links), grouped by stage, plus one line on what deserves attention (e.g. an idea in Validating for 3 weeks, a Brief ready never handed off). Offer the next command for each active idea.
+- `park <idea>`: save an idea in one line as **Parked**, with no flow. `/dojo:spark idea` can later pick it up from the pipeline.
 
 ## Rules
 

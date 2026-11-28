@@ -98,7 +98,7 @@ Create or edit the user's **Profile** in the Dojo index. Every dojo reads it fir
 4. Say in one line why that's the best use of today. Stop there: don't start the session yourself.
 
 ### `status`
-A table of all docs: name, skill, progress (ticked / total if available), last session, next step, due reviews. Below it, 2 or 3 honest lines: what's moving, what's stalled, what's at risk. No guilt, just facts and one suggestion.
+Three short tables from the index: **Ideas** (the `spark` pipeline: idea, stage, since, next step), **Learning and projects** (`sensei` requests and project mentors: topic, stage, progress, last session, next step) and **Other docs** (designs, logs, Skill map). Mark anything with no activity for 14+ days as stalled. Below them, 2 or 3 honest lines: what's moving, what's stalled, what's at risk. No guilt, just facts and one suggestion.
 
 ### `retro` (weekly, 20 to 30 minutes)
 1. **Evidence of the week:** what the user shipped, learned, ticked or published (from session logs). Ask what isn't logged.
@@ -106,7 +106,8 @@ A table of all docs: name, skill, progress (ticked / total if available), last s
 3. **Interleaved review:** 5 questions mixed from **different** plans (interleaving across topics), with confidence. Add misses back to each plan's review queue.
 4. **English check:** the recurring mistakes noted this week; which ones are improving and which persist. Pick one to focus on next week.
 5. **Seniority signals:** new entries in decisions logs and bug journals; one trade-off the user explains again from memory.
-6. **Adjust:** one thing to keep, one to change, one to stop. If a plan is clearly overloaded, suggest `adjust` in that plan's skill.
+6. **Stalled check:** list ideas with no change for 30+ days and learning requests stalled for 14+ days; for each, the user picks resume (with the exact command), pause or drop/kill, and you update its stage.
+6b. **Adjust:** one thing to keep, one to change, one to stop. If a plan is clearly overloaded, suggest `adjust` in that plan's skill.
 7. **Monthly (first retro of the month):** run a short `/dojo:belt update` and show the `compare` table, so progress against the Baseline stays visible.
 8. **Next week:** the top 3 goals, each with its command and the day it fits.
 9. Save the retro in the index's **Retros** section (date, evidence, keep/change/stop, top 3) and suggest: `/dojo:teach` if something learned is worth writing up, and `/dojo:interview` once a month to rehearse with the new material.

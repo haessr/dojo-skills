@@ -187,7 +187,7 @@ Schedule the brief's validation tasks (interviews, landing page, concierge tests
 Anything in the brief's "Won't (now)" stays out. Flag any part of the technical shape that looks over-engineered for an MVP and propose the simpler rung, with its trade-off, for the user to decide.
 
 ### 7. Save and recommend the spin-off
-Save the doc as in Mode 1 step 6, adding: a link to the brief, the **capability → milestone map**, and the **skill-gap map**. Then recommend `spinoff`, since an MVP build is almost always long-running, and say in one line why (a dedicated mentor that knows the milestones and rules by heart).
+Set the idea's row in the Dojo index to **Planned** and add this plan's row as **Active**. Save the doc as in Mode 1 step 6, adding: a link to the brief, the **capability → milestone map**, and the **skill-gap map**. Then recommend `spinoff`, since an MVP build is almost always long-running, and say in one line why (a dedicated mentor that knows the milestones and rules by heart).
 
 ## Mode 2 · `session`: each session's loop (60 to 120 minutes)
 
@@ -242,11 +242,28 @@ Follow this structure (the same one dojo-deskly uses), in English, and keep it *
 9. **Resource library.**
 10. **Mentor rules:** one step at a time, order between lanes, off-plan ideas go to "later", what to cut first, celebrate real progress in one line.
 11. **Dojo ecosystem:** copy this skill's Dojo ecosystem section as is, and register the project in the Dojo index.
+12. **Progress tracking:** update the project's index row at the end of every session (progress, last session, next step), mark it **Stalled** after 14 days without a session, and when the deliverable meets its criteria, mark it **Done** and the idea's row, if any, **Shipped** (after the user confirms).
 
 Name it `dojo-<project>` (kebab-case). The description is one sentence saying when to use it, e.g. "Mentor for the X project: teaches and supervises each milestone with TDD, recommends resources and tracks progress in the plan doc." Keep it under about 250 lines: the map and library go in short form.
 
 ### 3. Propose it
-Show it to the user with the `propose_skills` tool (kind `new`) so they can review and save it. Don't send a SKILL.md file. Then tell them how to start it (`/dojo-<project> next`) and add a line to the plan doc saying which skill now mentors it. To improve a spin-off later, read its current SKILL.md and propose `edits`.
+Show it to the user with the `propose_skills` tool (kind `new`) so they can review and save it. Don't send a SKILL.md file. Then set the plan's row to **Spun off** and the idea's row, if there is one, to **Building**, tell them how to start it (`/dojo-<project> next`) and add a line to the plan doc saying which skill now mentors it. To improve a spin-off later, read its current SKILL.md and propose `edits`.
+
+## Learning tracker
+
+Every request is one row in the **Dojo index** (skill `sensei`, type `learn`, `plan` or `plan-from-brief`), whose **Status** column holds its stage, so the user can see whether what they asked for is moving.
+
+| Stage | Meaning |
+|---|---|
+| 🆕 Requested | Diagnosis or pretest started, no session yet |
+| ▶ Active | Sessions running; progress = ticked items / total (for `learn`, steps done out of 8) |
+| 🐢 Stalled | No session for 14+ days (7+ for a `learn`); set automatically when you read the index |
+| ⏸ Paused | On hold by the user's choice, with the reason and a revisit date |
+| ✅ Done | Plan: every milestone ticked, the deliverable meets its acceptance criteria and the demo was given. `learn`: micro-deliverable passed, Feynman explanation done, re-tests scheduled |
+| 🔀 Spun off | Moved to a dedicated mentor (`dojo-<project>`); progress continues there |
+| 🗑 Dropped | Abandoned, with the reason (no longer needed, replaced by another plan) |
+
+Update the row at the start and end of every session: stage, progress, last session date and next step. Never delete rows: the history shows what was asked for and what happened.
 
 ## Adapting by type of topic
 
@@ -386,6 +403,7 @@ Report each finding in this format:
 - `check`: senior review of the current work (step 7 of the session; for code, the senior code review).
 - `resources <concept>`: 1 to 3 verified resources, with what to read first.
 - `status`: progress on the plan, project and review queue, and what's next.
+- `list`: every learning request as a table (topic, type, stage, progress, last session, next step), grouped by stage, with stalled items first and the exact command to resume each one. Ask whether stalled items should be resumed, paused or dropped.
 - `adjust`: rework the plan if time, goal or real pace changed.
 - `interview`: a quick mock job interview in English on what's been learned, with feedback on content and English.
 - `tests`: guide the user, question by question, to design the next test and its test list.
