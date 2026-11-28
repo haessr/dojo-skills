@@ -225,7 +225,7 @@ Self-ratings stay **[claimed]** until verified. **Rusty** marks a verified skill
 
 **Session loop:** locate → spaced review → prior attempt → concept → practice with fading → apply to the project → expert review → break it on purpose → close (Feynman explanation in your learning language, interview question, language coaching, ticks, next step).
 
-**Other commands:** `list` (every learning request with its stage: Requested, Active, Stalled, Paused, Done, Spun off, Dropped; reply with a row number to continue it, see UC22), `session [topic or #]`, `review`, `exam`, `hint`, `check`, `resources <concept>`, `status`, `adjust`, `interview` (quick mock), `tests`, `simplify`, `patterns`, `yours`, `perf`, `tradeoffs`.
+**Other commands:** `list` (every learning request with its stage: Requested, Active, Stalled, Paused, Done, Spun off, Dropped; reply with a row number to continue it, see UC22), `session [topic or #]`, `review`, `exam`, `hint`, `check`, `resources <concept>`, `status`, `adjust`, `interview` (quick mock), `tests`, `simplify`, `patterns`, `yours`, `perf`, `security`, `tradeoffs`.
 
 **How it adapts:** software (TDD, senior review), languages (CEFR, output from day 1), marketing (real metrics, small experiments), trading (risk first, paper trading, no trade advice), new domains like logistics or health (glossary, metrics, regulation, practitioner talk; no medical advice).
 
@@ -246,7 +246,7 @@ They know the project's milestone map, acceptance criteria, resource library and
 | `incident` | Break-and-diagnose exercise |
 | `resources <topic>` | Best resources with exact chapters |
 | `tests` | Guided test design |
-| `simplify` / `patterns` / `yours` / `perf` / `tradeoffs` | Senior criteria (see section 6) |
+| `simplify` / `patterns` / `yours` / `perf` / `security` / `tradeoffs` | Senior criteria (see section 6) |
 
 Every session ends with up to 3 language corrections (if coaching is on), a commit message suggestion, doc ticks only for what's done, tested and explained, an entry in `docs/decisions.md`, and the first test for next time.
 
@@ -432,6 +432,14 @@ It never writes your tests. It asks one question at a time: the behavior in one 
 
 ### Performance findings (`check`, `perf`)
 1. What fails (file and line) → 2. Why at scale (numbers) → 3. How to prove it (`EXPLAIN ANALYZE`, `strict_loading`, `assert_queries_count`, `Benchmark`) → 4. How to optimize (options by name, simplest first, with trade-offs and verified links) → 5. How to confirm (same measurement, plus a regression test).
+
+### Security findings (`check`, `security`, and while you code)
+1. What fails (file and line) → 2. How it's exploited (a concrete attack and its impact) → 3. How to prove it (a failing test you design, e.g. signed in as another organization's user expecting a 404, or `bin/brakeman`) → 4. How to fix (options by name, framework built-ins first, with trade-offs and verified links to the Rails security guide or OWASP) → 5. How to confirm (the same test green, kept as a regression test).
+
+- **Proactive:** while you code, a security smell is flagged at once in one line (⚠ Security: …), with the full finding at the end of the TDD cycle.
+- **What it scans for:** authorization and data scoped by tenant (IDOR), mass assignment, SQL injection, XSS (including Turbo Streams and Stimulus), CSRF and sessions, authentication and rate limiting, secrets and PII in logs, open redirects and SSRF, unsigned webhooks, file uploads, AI risks (prompt injection, trusting LLM output, RAG retrieval across tenants), vulnerable dependencies and config.
+- **Severity:** an exploitable finding is a blocker and is never logged as a deferred shortcut; defense-in-depth items can wait, with their trigger.
+- **Attacker's mindset:** before fixing, it asks how you would abuse the code, and lets you find the attack first.
 
 ---
 
