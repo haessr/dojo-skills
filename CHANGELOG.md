@@ -2,12 +2,12 @@
 
 ## 2.2.0 (2026-11-28)
 
-- `sensei`: a security check (section 8) with the same shape as the performance check: what fails, how it's exploited, how to prove it with a failing test, how to fix (built-ins first, verified links), how to confirm. It scans for tenant scoping (IDOR), mass assignment, injection, XSS, CSRF, authentication and rate limiting, secrets and PII, open redirects and SSRF, webhooks, uploads, AI risks and config.
-- Security rules per stack: the categories are universal (OWASP); for each stack in use, `sensei` keeps a **Security rules: <stack>** doc in the Dojo index (versions, one row per category with the safe idiom, smell, test, built-in fix and verified link, scanners, project-specific rules, and lessons the user writes), built from official sources and re-checked on each major version or every 6 months. Spin-offs link it.
-- Security smells are flagged proactively in one line while the user codes; exploitable findings are blockers and are never deferred.
-- New `security` command in `sensei` and project mentors; `check` now runs the security check; spin-offs inherit it.
-- `examples/dojo-deskly`: the security check, with Deskly's hot spots by month.
-- Docs: README (commands and a sample security finding), GUIDE (security findings in section 6), website.
+- `sensei`: a security check (section 8) with the same shape as the performance check: what fails, how it's exploited, how to prove it with a failing test, how to fix (built-ins first, verified links), how to confirm. Security smells are flagged proactively in one line while the user codes; exploitable findings are blockers and are never deferred. New `security` command; `check` runs it; spin-offs inherit it.
+- Security is stack-neutral: the skills carry no stack's rules, only universal categories (OWASP). For each stack in use, `sensei` keeps a **Security rules: <stack>** doc in the Dojo index (versions, one row per category with the safe idiom, smell, test, built-in fix and verified link, scanners, project-specific rules, and lessons the user writes), shared across projects and re-checked on each major version or every 6 months.
+- New `security-rules/rails.md`: the Rails seed for that doc. Other stacks are built from official docs and OWASP until a seed is contributed.
+- Refactor timing in `sensei` and project mentors: silent while going for green; small refactors with their why at each Refactor step (the user names the smell first, at most 2); structural refactors to a **Refactor backlog** at the close (at most 3, with their trigger). New `refactor` and `refactor backlog` commands.
+- `examples/dojo-deskly`: refactor timing with `docs/refactor-backlog.md`, the security check with Deskly's hot spots by month, and its rules read from the Security rules: Rails doc.
+- Docs: README and GUIDE (commands, a coding-session diagram, the shared Security rules doc, UC23 and UC24, FAQ), CONTRIBUTING (security seeds), website.
 
 ## 2.1.4 (2026-11-28)
 

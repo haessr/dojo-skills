@@ -53,7 +53,8 @@ Every dojo skill follows the same rules:
 | **Dojo index** | Any dojo, the first time it's needed | Your **Profile** and **Goals**; one row per idea, plan, learn, project, design doc or log (skill, type, link, **stage**, progress, last session, next step); and your weekly **Retros**. `/dojo:spark ideas`, `/dojo:sensei list` and `/dojo:hub status` read it. |
 | **Skill map** | `/dojo:belt intake` | Belts per area, targets for your role, strengths and gaps, the Evidence log, and dated snapshots starting with your **Baseline**. |
 | **Learning log** | `/dojo:sensei learn` (first time) | One-off concepts, their review queue, and the **Bug journal** when there's no project doc. |
-| **Plan docs** | `/dojo:sensei plan` | Weekly checklist, review queue, glossary, decisions log, session log. |
+| **Plan docs** | `/dojo:sensei plan` | Weekly checklist, review queue, glossary, decisions log, session log, and for technical plans a **Refactor backlog**. |
+| **Security rules: <stack>** | `/dojo:sensei`, at the first security check on a stack | One per stack, shared by every project on it: versions, one row per security category (safe idiom, smell, test that proves it, built-in fix, verified link), scanners, project-specific rules and your **Lessons**. Seeded from [`security-rules/`](../security-rules/) when the repo has a seed (today: Rails). |
 | **MVP briefs** | `spark` | Problem, competitors, validation, scope, metrics, technical shape, handoff. |
 | **Design docs** | `/dojo:design doc` | Requirements, options, chosen design, failure modes, rollout. |
 | **Story bank** | `/dojo:interview stories` | Your 8 to 10 STAR stories for interviews. |
@@ -121,6 +122,25 @@ Every dojo skill follows the same rules:
         write it up and tell the story:   /dojo:teach ─► /dojo:interview              │
                                                                                       │
         see your progress:   /dojo:sensei list · /dojo:spark ideas · /dojo:belt compare
+
+        per stack:   Security rules: <stack> doc ◄── security-rules/<stack>.md seed, shared by your projects
+```
+
+Inside each coding session, refactors and security follow the TDD rhythm:
+
+```
+  inside a coding session (sensei and project mentors)
+
+  test list ─► Red ─► Green ─► Refactor ─► next test … ─► close
+               └── silent ──┘     │                          ├─ Refactor backlog: ≤ 3 structural refactors, each with its why
+          no refactor talk;       ├─ "What bothers you?"     ├─ Lessons: you write them in Security rules: <stack>
+          ⚠ one-line security     └─ ≤ 2 small refactors     └─ ticks, decisions, the next first test
+            alerts only              by name, with their why
+
+  Security rules: <stack> doc ◄── seeded from security-rules/<stack>.md in this repo
+        │                          (or built from the official docs + OWASP, every link opened)
+        │                          one per stack, shared by every project on it
+        └─► check · security · the one-line alerts scan with its rows
 ```
 
 The core path is **spark → sensei → project mentor**. Each idea and each learning request moves through **stages** kept in the Dojo index, and they update on their own as you go (a plan from a brief marks the idea Planned, a spin-off marks it Building, a kill criterion marks it Killed). `refresh` keeps what you already learned alive, and `belt` measures it. The other skills are "side dojos" you visit when the work calls for them; their output (decisions, bug journal, posts, belt promotions) feeds your interview material.
@@ -223,9 +243,9 @@ Self-ratings stay **[claimed]** until verified. **Rusty** marks a verified skill
 | 2. Sessions | `session` / `next` | 60 to 120 min | Progress in the plan doc |
 | 3. Spin-off | `spinoff <project>` | Once | A dedicated `dojo-<project>` skill |
 
-**Session loop:** locate → spaced review → prior attempt → concept → practice with fading → apply to the project → expert review → break it on purpose → close (Feynman explanation in your learning language, interview question, language coaching, ticks, next step).
+**Session loop:** locate → spaced review → prior attempt → concept → practice with fading → apply to the project (TDD cycles: silent while going for green, small refactors with their why at each Refactor step) → expert review → break it on purpose → close (Feynman explanation in your learning language, interview question, language coaching, Refactor backlog, ticks, next step).
 
-**Other commands:** `list` (every learning request with its stage: Requested, Active, Stalled, Paused, Done, Spun off, Dropped; reply with a row number to continue it, see UC22), `session [topic or #]`, `review`, `exam`, `hint`, `check`, `resources <concept>`, `status`, `adjust`, `interview` (quick mock), `tests`, `simplify`, `patterns`, `yours`, `perf`, `security`, `tradeoffs`.
+**Other commands:** `list` (every learning request with its stage: Requested, Active, Stalled, Paused, Done, Spun off, Dropped; reply with a row number to continue it, see UC22), `session [topic or #]`, `review`, `exam`, `hint`, `check`, `resources <concept>`, `status`, `adjust`, `interview` (quick mock), `tests`, `simplify`, `patterns`, `yours`, `refactor` (and `refactor backlog`), `perf`, `security`, `tradeoffs`.
 
 **How it adapts:** software (TDD, senior review), languages (CEFR, output from day 1), marketing (real metrics, small experiments), trading (risk first, paper trading, no trade advice), new domains like logistics or health (glossary, metrics, regulation, practitioner talk; no medical advice).
 
@@ -246,9 +266,9 @@ They know the project's milestone map, acceptance criteria, resource library and
 | `incident` | Break-and-diagnose exercise |
 | `resources <topic>` | Best resources with exact chapters |
 | `tests` | Guided test design |
-| `simplify` / `patterns` / `yours` / `perf` / `security` / `tradeoffs` | Senior criteria (see section 6) |
+| `simplify` / `patterns` / `yours` / `refactor` / `perf` / `security` / `tradeoffs` | Senior criteria (see section 6) |
 
-Every session ends with up to 3 language corrections (if coaching is on), a commit message suggestion, doc ticks only for what's done, tested and explained, an entry in `docs/decisions.md`, and the first test for next time.
+Every session ends with up to 3 language corrections (if coaching is on), a commit message suggestion, doc ticks only for what's done, tested and explained, an entry in `docs/decisions.md`, up to 3 structural refactors in `docs/refactor-backlog.md`, and the first test for next time.
 
 **Progress tracking:** each mentor keeps its project's row in the Dojo index current (▶ Active, 🐢 Stalled after 14 days without a session, ✅ Done when the deliverable meets its criteria), so it shows up in `/dojo:sensei list` and `/dojo:hub status`. When it's done, it marks the original idea 🚀 Shipped once you confirm.
 
@@ -423,8 +443,19 @@ It never writes your tests. It asks one question at a time: the behavior in one 
 ### Tiered hints
 1. Conceptual → 2. Concrete → 3. Fragment with gaps → 4. Full solution (only if you tried and ask; then you explain it line by line).
 
+### Refactors: when and why (`refactor`, `patterns`)
+Refactors follow the TDD rhythm, in three moments:
+
+| When | What happens | Why then |
+|---|---|---|
+| **Red and Green** | Silence about refactors. Only ⚠ one-line security alerts. | Getting to green is enough load at once; ideas mid-cycle split your attention. |
+| **Refactor step of each cycle** (tests green) | *"What bothers you about this code now?"* You name the smell, then get at most 2 refactorings by name, each with its why (what it fixes, what it costs, when not to use it). You do them, tests green. | Feedback is most useful while the code is fresh, and spotting the smell yourself sticks far better than reading it. |
+| **Session close** | Up to 3 structural refactors (duplication for the third time, an object doing too much, a pattern the pain now asks for) go to the **Refactor backlog** with their trigger. Not done now. | The rule of three needs several cycles to show; a long list at the end overwhelms. The top item can open the next session, and `exam` and `interview` draw from it. |
+
+`refactor` runs the Refactor step at any time; `refactor backlog` shows and reprioritizes the list.
+
 ### Patterns and `yours`
-- Patterns are suggested **by name** only when the code shows real pain, with their cost and when not to use them.
+- Patterns are suggested **by name** only when the code shows real pain, at the moments above, with their cost and when not to use them.
 - `yours`: the mentor's approach in words plus 1 to 3 verified links to real code. No code is written for you.
 
 ### Trade-off sentence
@@ -434,13 +465,14 @@ It never writes your tests. It asks one question at a time: the behavior in one 
 1. What fails (file and line) → 2. Why at scale (numbers) → 3. How to prove it (`EXPLAIN ANALYZE`, `strict_loading`, `assert_queries_count`, `Benchmark`) → 4. How to optimize (options by name, simplest first, with trade-offs and verified links) → 5. How to confirm (same measurement, plus a regression test).
 
 ### Security findings (`check`, `security`, and while you code)
-1. What fails (file and line) → 2. How it's exploited (a concrete attack and its impact) → 3. How to prove it (a failing test you design, e.g. signed in as another organization's user expecting a 404, or `bin/brakeman`) → 4. How to fix (options by name, framework built-ins first, with trade-offs and verified links to the Rails security guide or OWASP) → 5. How to confirm (the same test green, kept as a regression test).
+1. What fails (file and line) → 2. How it's exploited (a concrete attack and its impact) → 3. How to prove it (a failing test you design, e.g. signed in as another organization's user expecting a 404, or a scanner from your stack's doc) → 4. How to fix (options by name, framework built-ins first, with trade-offs and verified links to the stack's security guide or OWASP) → 5. How to confirm (the same test green, kept as a regression test).
 
 - **Proactive:** while you code, a security smell is flagged at once in one line (⚠ Security: …), with the full finding at the end of the TDD cycle.
 - **What it scans for:** authorization and data scoped by tenant (IDOR), mass assignment, SQL injection, XSS (including Turbo Streams and Stimulus), CSRF and sessions, authentication and rate limiting, secrets and PII in logs, open redirects and SSRF, unsigned webhooks, file uploads, AI risks (prompt injection, trusting LLM output, RAG retrieval across tenants), vulnerable dependencies and config.
 - **Severity:** an exploitable finding is a blocker and is never logged as a deferred shortcut; defense-in-depth items can wait, with their trigger.
 - **Attacker's mindset:** before fixing, it asks how you would abuse the code, and lets you find the attack first.
-- **Security rules per stack:** the categories are universal (OWASP); the Rails names are only the default. For each stack you use, `sensei` keeps a **Security rules: <stack>** doc in your Dojo index, shared by every project on that stack: versions, one row per category (safe idiom, smell, how to prove it with a test, built-in fix, verified link), the stack's scanners, project-specific rules, and a **Lessons** section you write after each real finding. For a stack other than Rails it's built from the official security docs and the OWASP Cheat Sheet Series, with every source opened first, and its sources are re-checked on each major version or every 6 months. A project on several stacks (e.g. a Rails API and a React front end) gets one doc per stack.
+- **Security rules per stack:** the skills carry no stack's security rules; the categories are universal (OWASP). For each stack you use, `sensei` keeps a **Security rules: <stack>** doc in your Dojo index, created at the first security check on that stack and shared by every project on it: versions, one row per category (safe idiom, smell, how to prove it with a test, built-in fix, verified link), the stack's scanners, project-specific rules, and a **Lessons** section you write after each real finding.
+- **Seeds:** when this repo has a seed for the stack in [`security-rules/`](../security-rules/) (today: [Rails](../security-rules/rails.md)), `sensei` copies it after opening its links again. Otherwise it builds the doc from the stack's official security docs and the OWASP Cheat Sheet Series, with every source opened first. Sources are re-checked on each major version or every 6 months. A project on several stacks (e.g. a Rails API and a React front end) gets one doc per stack.
 
 ---
 
@@ -627,6 +659,19 @@ Other ways to get there:
 - `pause 3` or `drop 3` right after `list`: change a stage without opening a session.
 - `/dojo:hub`: if you don't know which one to pick, the hub recommends one based on your time, deadlines and gaps.
 
+### UC23. Security rules for a new stack
+```
+/dojo:sensei plan Learn Django by building a booking API
+/dojo:sensei security
+```
+**Expect:** at the first security check on Django, a **Security rules: Django** doc in your Dojo index, built from the Django security docs and OWASP with every link opened: one row per category (e.g. access control → querysets filtered by the current tenant, proved by a test as another tenant's user expecting a 404), the scanners Django offers, and empty **Project-specific rules** and **Lessons** sections. It asks which rows you want to understand first and adds them to your review queue. Every later Django project reuses the same doc. For Rails it starts from [`security-rules/rails.md`](../security-rules/rails.md) instead. After each real finding, you write the lesson in the doc yourself.
+
+### UC24. Refactors without breaking your flow
+```
+/dojo-deskly next
+```
+**Expect:** while you write the test and make it pass, no refactor talk. At each Refactor step: *"What bothers you about this code now?"*, then at most two refactorings by name with their why, done by you with the tests green. At the close, up to 3 structural refactors go to `docs/refactor-backlog.md` with the trigger that makes each worth doing; the top one may open the next session. Run `refactor` any time to do the Refactor step on demand, or `refactor backlog` to review the list.
+
 ---
 
 ## 8. What to expect (and what not to)
@@ -709,6 +754,12 @@ Open any new chat and run `/dojo:sensei list`, then reply with the row number. O
 
 **Can I use a different stack for one project?**
 Yes. Name it in the request ("build this in Go") or in the plan or brief. That project uses it; your profile stays the default for everything else. A stack you don't know yet is taught as new, bridged from what you already know.
+
+**Why doesn't it suggest refactors while I'm coding?**
+It waits for green. While you write the test and make it pass, it stays quiet (except for one-line security alerts), so you can focus. Small refactors come at each Refactor step, with their why, and bigger ones go to the Refactor backlog at the close (see section 6). Run `refactor` if you want that step now.
+
+**Does the security check work for my stack?**
+Yes. The skills carry no stack's rules: `sensei` creates a **Security rules: <stack>** doc for each stack you use, seeded from [`security-rules/`](../security-rules/) when there's a seed (today: Rails) or built from the official security docs and OWASP. Contributions of seeds for other stacks are welcome.
 
 **How do I create a new project mentor?**
 `/dojo:sensei plan ...` (or plan from a brief), then `/dojo:sensei spinoff <project>`. You'll get a `dojo-<project>` skill to review and save.

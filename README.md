@@ -129,6 +129,22 @@ Every command is listed in [Commands](#commands), with sample sessions in [Examp
   side dojos:  design · debug · fundamentals · read · sensei learn · refresh
   tell it:     /dojo:teach ─► /dojo:interview
   progress:    /dojo:sensei list · /dojo:spark ideas · /dojo:belt compare
+  per stack:   Security rules: <stack> doc (seeded from security-rules/), shared by your projects
+```
+
+```
+  inside a coding session (sensei and project mentors)
+
+  test list ─► Red ─► Green ─► Refactor ─► next test … ─► close
+               └── silent ──┘     │                          ├─ Refactor backlog: ≤ 3 structural refactors, each with its why
+          no refactor talk;       ├─ "What bothers you?"     ├─ Lessons: you write them in Security rules: <stack>
+          ⚠ one-line security     └─ ≤ 2 small refactors     └─ ticks, decisions, the next first test
+            alerts only              by name, with their why
+
+  Security rules: <stack> doc ◄── seeded from security-rules/<stack>.md in this repo
+        │                          (or built from the official docs + OWASP, every link opened)
+        │                          one per stack, shared by every project on it
+        └─► check · security · the one-line alerts scan with its rows
 ```
 
 Ideas and learning requests move through **stages** kept in the Dojo index, and they update on their own as you go, so you can always see what you asked for and what happened to it.
@@ -215,7 +231,8 @@ Self-ratings stay **[claimed]** until verified. **Rusty** marks a verified skill
 | `patterns` | Patterns or refactorings by name when the code shows real pain, never the code |
 | `yours` | How the mentor would have done it, in words plus verified links to real code |
 | `perf` | Performance check: what fails, why at scale, how to prove it, how to optimize, how to confirm |
-| `security` | Security check: what fails, how it's exploited, how to prove it with a failing test, how to fix, how to confirm. It also flags security smells in one line while you code, and an exploitable finding blocks the review |
+| `refactor` | The Refactor step now: you name the smell first, then up to 2 refactorings by name with their why. `refactor backlog` shows and reprioritizes the structural ones saved for later |
+| `security` | Security check: what fails, how it's exploited, how to prove it with a failing test, how to fix, how to confirm. It also flags security smells in one line while you code, and an exploitable finding blocks the review. The rules come from your **Security rules: <stack>** doc (see below) |
 | `tradeoffs` | Justify your decisions, with stress questions |
 
 ### Project mentors: `/dojo-<project>`
@@ -231,7 +248,7 @@ Created with `/dojo:sensei spinoff <project>` as a separate skill (see [`example
 | `exam` / `interview` | Questions on what's done, or a quick senior mock on the project |
 | `incident` | Break-and-diagnose exercise on what's built |
 | `resources <topic>` | Best resources, with the exact chapter |
-| `simplify` / `patterns` / `yours` / `perf` / `security` / `tradeoffs` | The same senior criteria as `sensei`, including one-line security alerts while you code |
+| `simplify` / `patterns` / `yours` / `refactor` / `perf` / `security` / `tradeoffs` | The same senior criteria as `sensei`, including refactor timing and one-line security alerts while you code |
 
 | Command | What it shows about the project |
 |---|---|
@@ -397,10 +414,16 @@ It won't write the fix: you do, in a new TDD cycle.
 - **What fails:** `app/controllers/tickets_controller.rb:8` loads `Ticket.find(params[:id])`, not scoped to the current organization.
 - **How it's exploited:** an agent from organization B changes the id in the URL and reads organization A's tickets.
 - **How to prove it:** you design an integration test signed in as another organization's user that expects a 404, and watch it fail.
-- **How to fix:** scope through the association (`Current.organization.tickets.find`) first, with its trade-off and a verified link to the Rails security guide.
+- **How to fix:** scope through the association (`Current.organization.tickets.find`) first, with its trade-off and a verified link to the Rails security guide (taken from your Security rules: Rails doc).
 - **How to confirm:** the same test, now green, kept as a regression test.
 
-On a stack other than Rails, it first builds a **Security rules: <stack>** doc from the official security docs and OWASP (verified links, one row per category, the stack's scanners) and reuses it for every project on that stack; you add the lessons from your own findings. An exploitable finding blocks the review. You don't have to ask, either: while you code, it flags smells like this one in a single line (⚠ Security: …) and gives the full finding at the end of the TDD cycle.
+The skills carry no stack's security rules. The first time you run a security check on a stack, `sensei` creates a **Security rules: <stack>** doc in your Dojo index and reuses it for every project on that stack. For Rails it copies the seed in [`security-rules/rails.md`](security-rules/rails.md), after opening its links again. For any other stack it builds the doc from the official security docs and OWASP. Each doc has one row per category (the safe idiom, the smell, the test that proves it, the built-in fix and a verified link), the stack's scanners, your project's own rules, and the lessons you write after real findings. An exploitable finding blocks the review. You don't have to ask, either: while you code, it flags smells like this one in a single line (⚠ Security: …) and gives the full finding at the end of the TDD cycle.
+
+### Refactors at the right moment
+```
+/dojo:sensei session Deskly API
+```
+**Expect:** no refactor talk while you're going for green (only a ⚠ line if something is insecure). Once you're green: *"What bothers you about this code now?"* You name the smell, then get at most two refactorings by name (e.g. Extract Method for the prompt building), each with its why: what it fixes, what it costs, when not to use it. You do them with the tests green. At the close you get up to 3 bigger refactors for the **Refactor backlog**, each with the trigger that makes it worth doing. `refactor` runs the Refactor step at any time, and `refactor backlog` shows that list.
 
 ### Understanding what's under the framework
 ```

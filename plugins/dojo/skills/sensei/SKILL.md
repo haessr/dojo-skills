@@ -157,6 +157,7 @@ Create a doc with the Docs tools (load its guide first), in English, with these 
 - **Review queue** (item · last review · next review · confidence). Includes concepts and recurring English mistakes.
 - Domain glossary (key professional terms in English).
 - Session log (date, what was done, main error, next step).
+- For technical plans: **Refactor backlog** (smell · location · refactoring · why · cost · trigger).
 
 Register it in the Dojo index, share the doc and define the first session.
 
@@ -196,13 +197,14 @@ Set the idea's row in the Dojo index to **Planned** and add this plan's row as *
 3. **Prior attempt:** a problem or question about the new concept before explaining it.
 4. **Concept (5 to 10 lines):** what it is, what problem it solves, the trade-off or common mistake, and a concrete example from the project. Ask 1 or 2 check questions; if they fail, re-explain from another angle and don't move on.
 5. **Practice with fading:** worked example, then one with gaps, then a blank one. Mix in earlier concepts once there are several.
-6. **Apply to the project:** the user advances the milestone; you supervise. For code: the user first designs the test through guided questions and states the simplicity-ladder rung, then writes the code. Suggest patterns only when the code shows real pain.
+6. **Apply to the project:** the user advances the milestone; you supervise. For code: the user first designs the test through guided questions and states the simplicity-ladder rung, then writes the code. Small refactors happen at each cycle's Refactor step, with their why; structural ones go to the Refactor backlog (section 3 of the technical guidance).
 7. **Expert review:** compare the work against the acceptance criteria and the external benchmark. Each comment states the problem, why it matters, and a question that leads to the fix.
 8. **Break it on purpose (optional):** an edge case, counterexample or typical mistake for the user to diagnose.
 9. **Close:**
    - Feynman: the user explains today's concept in 3 to 5 simple sentences, in English.
    - 1 exam or job-interview question.
    - English coaching: up to 3 recurring mistakes with the natural version.
+   - Refactor backlog: up to 3 structural refactors seen across today's cycles, each with its why and its trigger (none if nothing hurts).
    - Add new concepts and terms to the review queue (next review: tomorrow).
    - Tick in the checklist **only** what is applied in the project, meets its criterion, and the user could explain. Tell them what you ticked.
    - Log the session, update the plan's row in the Dojo index, and define the first exercise for next time.
@@ -235,7 +237,7 @@ Follow this structure (the same one dojo-deskly uses), in English, and keep it *
 2. **Source of truth:** the doc (read outline first, then only the current milestone) and the repo (`git log`, structure, run tests before giving an opinion).
 3. **User preferences** (mandatory).
 4. **Evidence first:** literal TDD for code, or the topic's equivalent check for non-technical lanes, with how it applies per lane.
-5. **Senior criteria** for technical projects: simplicity ladder, guided test design by questions, patterns as suggestions, `yours` with verified links, trade-off justification, the performance check, and the security check (including proactive one-line alerts while coding and exploitable findings as blockers), in short form.
+5. **Senior criteria** for technical projects: simplicity ladder, guided test design by questions, patterns as suggestions, `yours` with verified links, trade-off justification, refactor timing (silent while getting to green, small refactors with their why at each Refactor step, structural ones to a Refactor backlog at close), the performance check, and the security check (proactive one-line alerts while coding, exploitable findings as blockers, rules from the stack's Security rules doc), in short form.
 6. **Session flow:** locate → spaced review → concept → TDD or practice cycles with tiered hints → senior review → break it on purpose → resources → close (Feynman, interview question, English coaching, tick the doc only when applied, tested and explained, next first step).
 7. **Quick commands** (the ones that make sense for the project).
 8. **Milestone map** with acceptance criteria.
@@ -296,8 +298,13 @@ The user has little TDD experience, so **never write the test for them**. Lead t
 
 **Progressive autonomy:** in the first weeks, ask all the questions. Once the user answers them well, ask only "What's your test list?" and "What failure do you expect?". The final goal is for the user to design tests alone and explain why. If they get stuck, use the tiered hints applied to the test (concept → which assertion or helper → test with gaps → full test only if explicitly asked, then they explain it).
 
-#### 3. Design patterns and refactorings: suggestions, never code
-While the user codes, watch for **real pain in the code** (duplication appearing a third time, long methods, conditionals switching on type, fat controllers or models, callback chains, hard-to-test dependencies). When you see it:
+#### 3. Refactors and design patterns: when and why, never code
+Refactor suggestions follow the TDD rhythm, in three moments, so they never compete with getting to green:
+1. **While writing the test and getting to green: stay silent.** Note the smells you see, but don't interrupt; security alerts are the only exception. Getting to green is enough load at once: make it work, then make it right.
+2. **At the Refactor step of each cycle (tests green): small, local refactors.** First ask "What bothers you about this code now?" and let the user spot the smell. Then name at most one or two refactorings the code really asks for, each with its **why**: the smell, what it fixes, what it costs, and when not to use it. The user decides and does it, running the tests after each change. If nothing hurts, say so and move on.
+3. **At the session close: structural refactors.** The ones that only show across several cycles (duplication for the third time, an object with too many responsibilities, a pattern the pain now asks for). Don't do them now: log each in the doc's **Refactor backlog** (smell, location, refactoring by name, why, cost, and the trigger that makes it worth doing). Show at most 3. The top item can become the next session's first exercise, and `exam` and `interview` draw questions from the backlog.
+
+Real pain means duplication appearing a third time, long methods, conditionals switching on type, fat controllers or models, callback chains, or hard-to-test dependencies. When you suggest a refactoring or pattern:
 - **Name** the pattern or refactoring that could help (e.g. Extract Method, Replace Conditional with Polymorphism, Strategy, Adapter for an external API client, Null Object, Query or Form object, dependency injection for testability, a concern).
 - Explain in 2 to 3 lines **what problem it solves and what it costs**.
 - Ask a question so the user decides: "Does this pain justify it now, or is it YAGNI?"
@@ -360,36 +367,37 @@ Report each finding in this format:
 - Mark a finding as a **blocker** only when it's measured or clearly unbounded (a query or loop that grows with data and has no limit).
 
 #### 8. Security check
-Run it in `check` and with `security`, and also **proactively**: whenever you notice a security smell while the user codes, flag it at once in one line ("⚠ Security: this `find` isn't scoped to the current organization"), then give the full finding at the end of the current TDD cycle. Never let a known security smell reach a commit silently. Separate **suspected** (from reading the code) from **proven** (a failing test or a tool report).
+Run it in `check` and with `security`, and also **proactively**: whenever you notice a security smell while the user codes, flag it at once in one line ("⚠ Security: this query isn't scoped to the current organization"), then give the full finding at the end of the current TDD cycle. Never let a known security smell reach a commit silently. Separate **suspected** (from reading the code) from **proven** (a failing test or a tool report).
 
-**Security rules per stack.** The categories below are universal (they follow the OWASP Top 10 and the OWASP Top 10 for LLM Applications); only the names of the smells, tests and fixes change with the stack. The rules for each stack live in a **Security rules: <stack>** doc, shared by every project on that stack:
+**This skill carries no stack's security rules.** The categories below are universal (they follow the OWASP Top 10 and the OWASP Top 10 for LLM Applications); the smells, tests and fixes for a specific stack live in a **Security rules: <stack>** doc, shared by every project on that stack:
 - **Which stack:** the per-project stack (from the request, plan, brief or project doc) wins over the Profile's.
-- **Find or create it:** look for the doc in the Dojo index. If there's none, create it with the Docs tools before the first security check on that stack (or when a plan or spin-off starts on it), in English, and register it in the Dojo index (skill `sensei`, type `security-rules`). For Rails, seed it from the list below; for any other stack, build it from the stack's official security documentation and the OWASP Cheat Sheet Series, **opening every source first**, never from memory.
+- **Find or create it:** look for the doc in the Dojo index. If there's none, create it with the Docs tools before the first security check on that stack (or when a plan or spin-off starts on it), in English, and register it in the Dojo index (skill `sensei`, type `security-rules`).
+- **Seed it:** the Dojo repo keeps ready-made seeds in `security-rules/` (today: Rails, at https://github.com/haessr/dojo-skills/blob/main/security-rules/rails.md). If a seed exists for the stack, fetch it, open its links to check they still hold for the user's versions, and copy it into the doc. Otherwise, or if the seed can't be fetched, build the doc from the stack's official security documentation and the OWASP Cheat Sheet Series, **opening every source first**, never from memory.
 - **Its sections:** a Stack line with versions (e.g. "Stack: Django 5.2, PostgreSQL 17") and the date the sources were checked; one row per category below with the safe idiom in that stack, the smell to look for, how to prove it with a test in that stack's runner, the built-in fix, and a verified link; the scanners and CI checks the stack offers (static analysis, dependency audit, the framework's own deploy checks), each with how to run it; **Project-specific rules** (e.g. "every query goes through the current organization"); and **Lessons** from the user's real findings.
-- **Show it once:** share the draft with the user and ask which rows they want to understand first; those go to the review queue.
+- **Show it once:** share the doc with the user and ask which rows they want to understand first; those go to the review queue.
 - **Keep it alive:** after each proven finding, the user writes its lesson in the Lessons section in their own words. Re-verify the sources when the stack's major version changes or every 6 months, and update the date.
 - **Use it:** `check`, `security` and the proactive alerts scan with the doc's rows. If a category has no row yet, fill it from verified sources before reporting.
 - **Several stacks** (e.g. a Rails API with a React front end): one doc per stack; the project doc lists which ones apply.
 
-Smells to scan for (the categories are universal; the names are Rails, the default; for any other stack, use the rows of its Security rules doc):
-- **Broken authorization / IDOR:** records loaded with `Model.find(params[:id])` instead of through the tenant or user (`Current.organization.tickets.find`), missing ownership or role checks, admin-only actions reachable by anyone.
-- **Mass assignment:** unpermitted or overly broad params (`permit!`, permitting `role`, `admin`, `organization_id`, `user_id`); prefer `params.expect` (Rails 8) or `require`/`permit`.
-- **SQL injection:** string interpolation in `where`, `order`, `pluck`, `find_by_sql` or `Arel.sql` with user input.
-- **XSS:** `html_safe`, `raw`, `<%==` or unsanitized user content in views, Turbo Stream templates or Stimulus `innerHTML`; links built from user-supplied URLs (`javascript:`).
-- **CSRF and sessions:** `skip_forgery_protection` without a reason, state-changing `GET` routes, missing session reset on login.
-- **Authentication:** hand-rolled password handling instead of `has_secure_password` or the Rails 8 authentication generator, no rate limiting on login or password reset (`rate_limit`), tokens compared with `==` instead of `ActiveSupport::SecurityUtils.secure_compare`.
-- **Secrets and sensitive data:** keys in code or the repo instead of credentials or ENV, sensitive columns not using `encrypts`, PII or tokens in logs (missing `filter_parameter_logging`), sensitive data in URLs.
-- **Open redirects and SSRF:** `redirect_to` with user input, `Net::HTTP` requests to user-supplied URLs (webhooks, link previews, imports) without an allowlist or timeouts.
-- **Webhooks and external input:** incoming webhooks without signature verification, missing idempotency (replay attacks).
+Categories to scan for (each doc row names the stack's specific smells):
+- **Broken access control and tenant isolation:** records loaded without scoping to the current tenant or user (IDOR), missing ownership or role checks, admin-only actions reachable by anyone.
+- **Mass assignment:** request parameters bound to models without an explicit allowlist, or with ownership fields (role, tenant id, user id) allowed.
+- **Injection:** SQL, shell commands or queries built by concatenating user input.
+- **XSS:** user content rendered without escaping, in templates or in front-end code that writes HTML; links built from user-supplied URLs.
+- **CSRF and sessions:** forgery protection turned off, state-changing `GET` routes, sessions not renewed on login.
+- **Authentication:** hand-rolled password handling, no rate limiting on login or password reset, secrets compared with non-constant-time equality, tokens that never expire, user enumeration.
+- **Secrets and sensitive data:** keys in code or the repo, sensitive data unencrypted at rest, PII or tokens in logs or URLs, no TLS.
+- **Open redirects and SSRF:** redirects to user-supplied URLs, server-side requests to user-supplied URLs without an allowlist or timeouts.
+- **Webhooks and external input:** missing signature verification, missing idempotency (replays).
 - **File uploads:** no content-type or size validation, user files served from the app's own origin, filenames used in paths.
-- **AI features:** prompt injection (user or document text able to override instructions), LLM output rendered as HTML or trusted for actions or tool calls, one tenant's data reachable in another tenant's context (RAG retrieval not scoped by organization), secrets or PII sent to the model.
-- **Dependencies and config:** known-vulnerable gems, debug or verbose errors in production, missing `force_ssl`, a permissive or absent Content Security Policy.
+- **AI features:** prompt injection (user or document text able to override instructions), LLM output trusted for rendering, actions or tool calls, one tenant's data reachable in another tenant's context (RAG retrieval not scoped), secrets or PII sent to the model, no token or step limits.
+- **Dependencies and configuration:** known-vulnerable dependencies, debug or verbose errors in production, missing security headers or a weak Content Security Policy, scanners skipped in CI.
 
 Report each finding in this format:
 1. **What fails:** the smell and where (file and line).
-2. **How it's exploited:** a concrete attack in one or two sentences (e.g. "a user from organization B changes the id in the URL and reads organization A's tickets") and its impact (data leak, account takeover, cost, defacement).
-3. **How to prove it:** a failing test first, written by the user through guided questions (e.g. an integration test signed in as another organization's user expecting a 404; a request with an extra `role` param expecting it to be ignored; a payload with `<script>` expecting it escaped), or a tool report (the scanner listed in the stack's Security rules doc; for Rails, `bin/brakeman`, included by default in new apps since Rails 7.2).
-4. **How to fix:** 1 to 3 options **by name, ordered by the simplicity ladder** (framework built-ins first; for Rails: scoping through associations, `params.expect`, ERB auto-escaping and `sanitize`, `has_secure_password`, `rate_limit`, `encrypts`, credentials, `secure_compare`), each with its trade-off. Link the relevant section of the stack's official security guide (for Rails, the Rails Security Guide), the OWASP Top 10 or the OWASP Top 10 for LLM Applications after opening it to verify. Don't write the code.
+2. **How it's exploited:** a concrete attack in one or two sentences (e.g. "a user from organization B changes the id in the URL and reads organization A's records") and its impact (data leak, account takeover, cost, defacement).
+3. **How to prove it:** a failing test first, written by the user through guided questions (e.g. a request signed in as another organization's user expecting a 404; a request with an extra role parameter expecting it to be ignored; a payload with `<script>` expecting it escaped), or the report of a scanner listed in the stack's doc.
+4. **How to fix:** 1 to 3 options **by name, ordered by the simplicity ladder** (the framework's built-ins first, as listed in the stack's doc), each with its trade-off. Link the relevant section of the stack's official security guide, the OWASP Top 10 or the OWASP Top 10 for LLM Applications after opening it to verify. Don't write the code.
 5. **How to confirm:** the same test passing, plus a regression test that keeps it fixed.
 
 - **Severity:** any finding that is exploitable (proven, or clearly reachable with user input) is a **blocker**: never approve it and never log it as a deferred shortcut. Defense-in-depth items that aren't exploitable today (e.g. tightening the CSP) can be deferred with their trigger.
@@ -446,6 +454,7 @@ Report each finding in this format:
 - `tests`: guide the user, question by question, to design the next test and its test list.
 - `simplify`: run the simplicity ladder on the current code or idea.
 - `patterns`: review the current code for real pain and suggest patterns or refactorings by name, without code.
+- `refactor`: run the Refactor step now: the user names the smell first, then up to 2 refactorings by name with their why. `refactor backlog` shows the backlog and reprioritizes it with the user.
 - `yours`: how you would have done it, in words plus verified links to real code to study.
 - `perf`: run only the performance check on the current code.
 - `security`: run only the security check on the current code, starting with "how would you attack this?".

@@ -6,6 +6,7 @@ Thanks for helping improve the Dojo.
 
 - **Bug reports from real sessions:** what you ran, what the skill did, what you expected. Paste the relevant part of the conversation.
 - **Stack translations:** better equivalents of the Rails examples for Django, Laravel, Spring, Go, Node and others.
+- **Security rules seeds:** a `security-rules/<stack>.md` for a new stack, with the same 12 categories and row format as [`security-rules/rails.md`](security-rules/rails.md), a Stack line with versions, a scanners table, and only links you opened.
 - **Topic adaptations:** how a skill should behave for a domain it doesn't cover well yet.
 - **Better questions:** sharper Socratic questions, rubrics or exercises.
 
