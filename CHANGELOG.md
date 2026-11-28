@@ -1,5 +1,27 @@
 # Changelog
 
+## 2.0.0 (2026-11-28)
+
+**Breaking: new skill names.** In Claude Code every skill now runs as `/dojo:<name>` instead of `/dojo:dojo-<name>`; on claude.ai the zips keep a `dojo-` prefix.
+
+| Before | Claude Code | claude.ai |
+|---|---|---|
+| `dojo` | `/dojo:hub` | `/dojo-hub` |
+| `dojo-belt` | `/dojo:belt` | `/dojo-belt` |
+| `dojo-spark` | `/dojo:spark` | `/dojo-spark` |
+| `dojo-sensei` | `/dojo:sensei` | `/dojo-sensei` |
+| `dojo-refresh` | `/dojo:refresh` | `/dojo-refresh` |
+| `dojo-debug` | `/dojo:debug` | `/dojo-debug` |
+| `dojo-fundamentals` | `/dojo:fundamentals` | `/dojo-fundamentals` |
+| `dojo-read` | `/dojo:read` | `/dojo-read` |
+| `dojo-design` | `/dojo:design` | `/dojo-design` |
+| `dojo-teach` | `/dojo:teach` | `/dojo-teach` |
+| `dojo-interview` | `/dojo:interview` | `/dojo-interview` |
+
+- `scripts/install-claude-code.sh` now links the whole plugin into `~/.claude/skills/dojo` (a skills-directory plugin), so a clone install and a marketplace install use the same `/dojo:<name>` commands. It removes the per-skill links left by 1.3.1.
+- `scripts/build-zips.sh` renames each skill to `dojo-<name>` and rewrites its command references for claude.ai.
+- Project mentors created with `spinoff` keep the `dojo-<project>` name.
+
 ## 1.3.1 (2026-11-28)
 
 - `scripts/install-claude-code.sh`: installs the skills as personal (or project) skills in Claude Code, so they run without the plugin prefix (`/dojo`, `/dojo-sensei`...). Symlinks by default, so `git pull` updates them.

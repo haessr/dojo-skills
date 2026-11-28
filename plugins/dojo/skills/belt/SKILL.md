@@ -1,5 +1,5 @@
 ---
-name: dojo-belt
+name: belt
 description: "Dojo skill map: an intake exam that maps your domains and technologies with belts per area, verified against self-assessment, then evidence-based promotions and a baseline vs now comparison."
 ---
 
@@ -13,7 +13,7 @@ Run everything **in English**. If the user writes in their native language, answ
 
 ## User profile (read first)
 
-Before anything else, read the **Profile** section of the user's **Dojo index** doc. If there is no Profile yet, ask these questions once, in one message, and save the answers there (or suggest `/dojo profile`):
+Before anything else, read the **Profile** section of the user's **Dojo index** doc. If there is no Profile yet, ask these questions once, in one message, and save the answers there (or suggest `/dojo:hub profile`):
 - Native language, and the language they want to learn and work in (default: English). Do they want language coaching at the end of sessions?
 - Main stack and preferences (default: Ruby on Rails 7+ with Hotwire, built-ins before gems).
 - Experience level and career goal (e.g. "senior backend role at a remote company by 2027").
@@ -50,22 +50,24 @@ The principles don't change with the stack: built-ins and the standard library f
 
 This skill is part of the **Dojo**: a family of skills where **the user does the work and the skill guides**. Fundamentals matter more than ever, so the user writes the code, the tests and the text; you ask, hint, review and point to verified sources. Shared rules: evidence first, English always, only links you opened, docs as memory.
 
-**Dojo index:** whenever you create a plan, brief, design doc or Learning log, add one row for it to the **Dojo index** doc (create it with the Docs tools if missing: name, skill, type, link, status, last session date) and update its row at the end of each session. The `/dojo` hub reads it. One-off concepts share a single **Learning log** doc.
+**Dojo index:** whenever you create a plan, brief, design doc or Learning log, add one row for it to the **Dojo index** doc (create it with the Docs tools if missing: name, skill, type, link, status, last session date) and update its row at the end of each session. The `/dojo:hub` hub reads it. One-off concepts share a single **Learning log** doc.
 
-**Skill map:** if the user has a Skill map (from `/dojo-belt`), read their belts for the areas this session touches: keep solid areas (blue belt or above) to a quick check, aim practice at the gaps, and log evidence of progress (a ticked item, a passed re-test, a clean review, an interview score) in the Skill map's **Evidence log**, with the date and a link.
+**Skill map:** if the user has a Skill map (from `/dojo:belt`), read their belts for the areas this session touches: keep solid areas (blue belt or above) to a quick check, aim practice at the gaps, and log evidence of progress (a ticked item, a passed re-test, a clean review, an interview score) in the Skill map's **Evidence log**, with the date and a link.
+
+**Command names:** in Claude Code these skills run as `/dojo:<name>` (e.g. `/dojo:sensei`, `/dojo:hub`). On claude.ai, where skills have no namespace, they're installed as `/dojo-<name>` (e.g. `/dojo-sensei`, `/dojo-hub`). Same skills; use the form that matches where you're running.
 
 Hand off when the work needs another dojo: say in one line which one and the exact command, then continue or stop.
-- `/dojo`: hub with status across plans, what to do today, and the weekly retro.
-- `/dojo-belt`: skill map with belts per area: intake exam, evidence-based promotions, and baseline vs now comparison.
-- `/dojo-spark`: shape a raw idea into a validated MVP brief.
-- `/dojo-sensei`: learn a topic or a concept, plan a build from a brief, create project mentors.
-- `/dojo-refresh`: check what the user still remembers of a topic and refresh only the weak points.
-- `/dojo-debug`: the user is stuck on a bug; guided scientific debugging.
-- `/dojo-fundamentals`: build your own X to learn what's under a framework.
-- `/dojo-read`: guided reading of a real codebase.
-- `/dojo-design`: design doc, ADR or system design practice before a big build.
-- `/dojo-teach`: turn what was learned into a post, README or talk.
-- `/dojo-interview`: interview practice, CV and LinkedIn for the user's target role and market.
+- `/dojo:hub`: hub with status across plans, what to do today, and the weekly retro.
+- `/dojo:belt`: skill map with belts per area: intake exam, evidence-based promotions, and baseline vs now comparison.
+- `/dojo:spark`: shape a raw idea into a validated MVP brief.
+- `/dojo:sensei`: learn a topic or a concept, plan a build from a brief, create project mentors.
+- `/dojo:refresh`: check what the user still remembers of a topic and refresh only the weak points.
+- `/dojo:debug`: the user is stuck on a bug; guided scientific debugging.
+- `/dojo:fundamentals`: build your own X to learn what's under a framework.
+- `/dojo:read`: guided reading of a real codebase.
+- `/dojo:design`: design doc, ADR or system design practice before a big build.
+- `/dojo:teach`: turn what was learned into a post, README or talk.
+- `/dojo:interview`: interview practice, CV and LinkedIn for the user's target role and market.
 - Project mentors (`/dojo-deskly` and spin-offs `/dojo-<project>`) follow the same rules.
 
 ## Belts (observable criteria, never feelings)
@@ -81,7 +83,7 @@ Hand off when the work needs another dojo: say in one line which one and the exa
 
 - A subskill's belt needs **evidence** for its criterion: a project, a passed exercise, an explained trade-off. Self-assessment alone sets a **claimed** belt, shown in brackets until verified.
 - An **area's** belt is the highest level that at least 70% of its subskills have reached.
-- **Rusty** is a flag, not a belt: a verified subskill that failed two `dojo-refresh` re-tests in a row keeps its belt with a rusty mark until a re-test passes. Rusty items are good candidates for `/dojo-refresh`.
+- **Rusty** is a flag, not a belt: a verified subskill that failed two `dojo:refresh` re-tests in a row keeps its belt with a rusty mark until a re-test passes. Rusty items are good candidates for `/dojo:refresh`.
 
 ## The Skill map doc
 
@@ -99,14 +101,14 @@ Create it with the Docs tools the first time, link it from the Profile in the Do
 1. **Interview** (one message): the target role or outcome and by when; years and kind of experience; the stack history (what they used, when, for how long); 2 or 3 things they really built, with their part in it; what they think they're strong at; what they think their weaknesses are; what they want to get better at first.
 2. **Area map:** from the target, propose 6 to 10 areas with 3 to 6 subskills each, and let the user adjust. Example for a senior backend role: language and framework (e.g. Ruby, Rails internals, Hotwire), databases (modeling, SQL, indexes and EXPLAIN, transactions and locks), testing (TDD, test design, test doubles), architecture and design (patterns, boundaries, design docs), async and jobs, DevOps (Linux, Docker, CI/CD, deploy), cloud and operations (observability, backups, AWS basics), security (OWASP, authorization, secrets), AI engineering (LLM APIs, RAG, agents, evals), communication (technical writing, English, explaining trade-offs). For non-technical goals, build the map from the domain (e.g. a language: listening, speaking, reading, writing, vocabulary for the target field).
 3. **Self-assessment:** for each subskill, the user picks a belt from the table and a confidence from 1 to 5. Keep it quick: one table, filled in one go.
-4. **Verification (adaptive):** one item at a time, as in `dojo-refresh`: free recall, a small exercise the user solves, a why-question, spot-the-bug or a short design question. Spend the questions where they matter:
+4. **Verification (adaptive):** one item at a time, as in `dojo:refresh`: free recall, a small exercise the user solves, a why-question, spot-the-bug or a short design question. Spend the questions where they matter:
    - the 3 to 5 strongest claims (is it really blue or brown?),
    - the weaknesses the user named (is it really that weak?),
    - the areas with the highest target belt.
    Move up a level when they pass, down when they fail; 2 or 3 items per area is usually enough. Untested subskills stay as [claimed].
 5. **Calibration:** show where the verified belt differs from the claimed one. **Overestimates** are the most important finding, and **underestimates** matter too (they're often why people don't apply for jobs they could get). Say both honestly and kindly.
 6. **Targets:** propose the target belt per area for the user's goal, with a one-line reason each. If useful, research 3 to 5 real job posts for the target role on the web (open each one) to ground the targets. The user confirms or adjusts.
-7. **Result:** write the Skill map doc: current map, strengths and gaps, and the **path**: for each top gap, the dojo and exact command (e.g. "Databases: green → brown target. Next: `/dojo-sensei learn Postgres locking`, then `/dojo-fundamentals start job queue on Postgres`"). Save the **Baseline** snapshot.
+7. **Result:** write the Skill map doc: current map, strengths and gaps, and the **path**: for each top gap, the dojo and exact command (e.g. "Databases: green → brown target. Next: `/dojo:sensei learn Postgres locking`, then `/dojo:fundamentals start job queue on Postgres`"). Save the **Baseline** snapshot.
 8. **Close:** a 3-line summary in English that the user reads back in their own words, plus English coaching.
 
 ### `map`
@@ -127,7 +129,7 @@ Compare the **Baseline** (or any two snapshots) with now:
 - If a chart tool is available, a simple bar chart of baseline vs now vs target per area.
 - A short narrative: what moved most and the evidence behind it, what didn't move and why, and how calibration changed (are self-ratings closer to verified ones now?).
 - 2 or 3 lines the user can reuse in interviews ("In six months I went from green to brown in databases: I built a job queue on Postgres, fixed a race condition in production code, and...").
-Suggest using it in the monthly `/dojo retro` and in `/dojo-interview stories`.
+Suggest using it in the monthly `/dojo:hub retro` and in `/dojo:interview stories`.
 
 ### `gaps`
 Only the gap analysis versus targets, ranked by impact on the user's goal, each with the next command.

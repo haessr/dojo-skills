@@ -16,9 +16,9 @@ Thanks for helping improve the Dojo.
 3. Keep `description` in the frontmatter under 200 characters (a claude.ai limit) and specific about when to use the skill.
 4. Run the checks before opening a pull request:
    ```bash
-   claude plugin validate ./plugins/dojo
+   claude plugin validate ./plugins/dojo:hub
    claude plugin validate .
    ./scripts/build-zips.sh
-   HOME=$(mktemp -d) ./scripts/install-claude-code.sh
+   HOME=$(mktemp -d) ./scripts/install-claude-code.sh   # then check: HOME=<same dir> claude plugin details dojo
    ```
 5. Add a line to `CHANGELOG.md`.

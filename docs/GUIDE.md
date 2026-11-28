@@ -13,18 +13,18 @@ A personal ecosystem of skills for learning and building projects **by doing, wi
 3. The map: the skills
 4. How a project flows through the Dojo
 5. Skill by skill
-   - 5.1 `dojo`: the hub
-   - 5.1b `dojo-belt`: your skill map
-   - 5.2 `dojo-spark`: idea to MVP brief
-   - 5.3 `dojo-sensei`: mentor for any topic
+   - 5.1 `hub`: the hub
+   - 5.1b `belt`: your skill map
+   - 5.2 `spark`: idea to MVP brief
+   - 5.3 `sensei`: mentor for any topic
    - 5.4 Project mentors (spin-offs)
-   - 5.4b `dojo-refresh`: do I still remember it?
-   - 5.5 `dojo-debug`: debugging coach
-   - 5.6 `dojo-fundamentals`: build your own X
-   - 5.7 `dojo-read`: code reading
-   - 5.8 `dojo-design`: design docs and system design
-   - 5.9 `dojo-teach`: learn by teaching
-   - 5.10 `dojo-interview`: interviews and job search
+   - 5.4b `refresh`: do I still remember it?
+   - 5.5 `debug`: debugging coach
+   - 5.6 `fundamentals`: build your own X
+   - 5.7 `read`: code reading
+   - 5.8 `design`: design docs and system design
+   - 5.9 `teach`: learn by teaching
+   - 5.10 `interview`: interviews and job search
 6. Shared concepts for technical work
 7. Use cases, step by step
 8. What to expect (and what not to)
@@ -51,57 +51,56 @@ Every dojo skill follows the same rules:
 | Doc | Created by | What it holds |
 |---|---|---|
 | **Dojo index** | Any dojo, the first time it's needed | One row per plan, brief, design doc or log: skill, type, link, status, last session, next step. Plus your **Goals** and weekly **Retros**. |
-| **Learning log** | `dojo-sensei learn` (first time) | One-off concepts, their review queue, and the **Bug journal** when there's no project doc. |
-| **Plan docs** | `dojo-sensei plan` | Weekly checklist, review queue, glossary, decisions log, session log. |
-| **MVP briefs** | `dojo-spark` | Problem, competitors, validation, scope, metrics, technical shape, handoff. |
-| **Design docs** | `dojo-design doc` | Requirements, options, chosen design, failure modes, rollout. |
-| **Story bank** | `dojo-interview stories` | Your 8 to 10 STAR stories for interviews. |
+| **Learning log** | `dojo:sensei learn` (first time) | One-off concepts, their review queue, and the **Bug journal** when there's no project doc. |
+| **Plan docs** | `dojo:sensei plan` | Weekly checklist, review queue, glossary, decisions log, session log. |
+| **MVP briefs** | `spark` | Problem, competitors, validation, scope, metrics, technical shape, handoff. |
+| **Design docs** | `dojo:design doc` | Requirements, options, chosen design, failure modes, rollout. |
+| **Story bank** | `dojo:interview stories` | Your 8 to 10 STAR stories for interviews. |
 
 ---
 
 ## 2. Install and set up
 
 **Install** (see the [README](../README.md#install) for details):
-- **Claude Code, no prefix:** clone the repo and run `./scripts/install-claude-code.sh`. The skills are installed as personal skills and you run them exactly as this guide writes them: `/dojo`, `/dojo-sensei`...
-- **Claude Code, as a plugin:** `claude plugin marketplace add haessr/dojo-skills`, then `claude plugin install dojo@dojo-skills`. Commands carry the plugin prefix: `/dojo:dojo-sensei` is the same skill this guide calls `/dojo-sensei`. Use one option or the other, not both.
-- **claude.ai:** upload the skill zips from the latest release in **Customize > Skills**.
+- **Claude Code:** `claude plugin marketplace add haessr/dojo-skills` then `claude plugin install dojo@dojo-skills`, or clone the repo and run `./scripts/install-claude-code.sh`. Commands run as `/dojo:<name>`, exactly as this guide writes them.
+- **claude.ai:** upload the skill zips from the latest release in **Customize > Skills**. There, the same commands use a dash: `/dojo-hub`, `/dojo-sensei`...
 
 **Set up:**
 1. **Set your profile:**
    ```
-   /dojo profile
+   /dojo:hub profile
    ```
    Native language, the language you want to learn and work in, language coaching on or off, stack and preferences, experience level, career goal, target market, weekly hours and time zone. Every dojo reads it first, and adapts its examples (written for Ruby on Rails and English) to you.
 2. **Open the hub:**
    ```
-   /dojo
+   /dojo:hub
    ```
    It creates the Dojo index if it's missing. Add your 1 to 3 big goals, for example "Senior backend role at a remote company by Q3 2027".
 3. **Map what you know:**
    ```
-   /dojo-belt intake
+   /dojo:belt intake
    ```
    45 to 60 minutes, once (it can be split). It saves your **Baseline**.
-4. **Optional:** `/dojo schedule` creates a weekly scheduled task that runs your retro.
+4. **Optional:** `/dojo:hub schedule` creates a weekly scheduled task that runs your retro.
 
 ## 3. The map: the skills
 
 | Skill | Role | Use it when... |
 |---|---|---|
-| `dojo` | Hub and weekly retro | You don't know what to do today, want the status of everything, or it's retro day |
-| `dojo-belt` | Grading master | You want an honest map of what you know, your gaps versus a target role, or to see your progress since you started |
-| `dojo-spark` | Product sparring partner | You have a raw idea and want a small, validated MVP |
-| `dojo-sensei` | Mentor for any topic | You want to learn a concept, a topic, or plan a build from a brief |
-| `dojo-refresh` | Examiner and refresher | You want to check if you still remember a topic, and refresh only the weak points |
+| `hub` | Hub and weekly retro | You don't know what to do today, want the status of everything, or it's retro day |
+| `belt` | Grading master | You want an honest map of what you know, your gaps versus a target role, or to see your progress since you started |
+| `spark` | Product sparring partner | You have a raw idea and want a small, validated MVP |
+| `sensei` | Mentor for any topic | You want to learn a concept, a topic, or plan a build from a brief |
+| `refresh` | Examiner and refresher | You want to check if you still remember a topic, and refresh only the weak points |
 | `dojo-<project>` | Project mentor (spin-off) | You're working on a project created with `spinoff` |
-| `dojo-debug` | Debugging coach | You're stuck on a bug |
-| `dojo-fundamentals` | Build your own X | You want to understand what's under a framework |
-| `dojo-read` | Code-reading coach | You want to learn from a real codebase |
-| `dojo-design` | Design coach | You're about to build something big, or practicing system design |
-| `dojo-teach` | Learn-by-teaching coach | You want to write a post, README or talk about what you learned |
-| `dojo-interview` | Interview coach | You're preparing for interviews, a CV or a negotiation |
+| `debug` | Debugging coach | You're stuck on a bug |
+| `fundamentals` | Build your own X | You want to understand what's under a framework |
+| `read` | Code-reading coach | You want to learn from a real codebase |
+| `design` | Design coach | You're about to build something big, or practicing system design |
+| `teach` | Learn-by-teaching coach | You want to write a post, README or talk about what you learned |
+| `interview` | Interview coach | You're preparing for interviews, a CV or a negotiation |
 
-`dojo-spark` is the only skill that **contributes ideas** freely (brainstorming). Every other skill suggests, asks and hints, but you decide and you do.
+`spark` is the only skill that **contributes ideas** freely (brainstorming). Every other skill suggests, asks and hints, but you decide and you do.
 
 ---
 
@@ -109,36 +108,36 @@ Every dojo skill follows the same rules:
 
 ```
                         ┌──────────────┐
-                        │    /dojo     │  today · status · retro
+                        │    /dojo:hub     │  today · status · retro
                         └──────┬───────┘
                                │ routes you
-   idea ──► /dojo-spark ──► brief ──► /dojo-sensei plan ──► /dojo-sensei spinoff
+   idea ──► /dojo:spark ──► brief ──► /dojo:sensei plan ──► /dojo:sensei spinoff
                                                                     │
                                                                     ▼
                                                            /dojo-<project> next
                                                                     │
             ┌───────────────┬──────────────┬───────────────┬────────┴──────┐
             ▼               ▼              ▼               ▼               ▼
-      /dojo-design    /dojo-debug   /dojo-fundamentals  /dojo-read    /dojo-sensei learn
+      /dojo:design    /dojo:debug   /dojo:fundamentals  /dojo:read    /dojo:sensei learn
       (before big      (stuck on     (what's under      (how the       (one concept
        features)        a bug)        the framework)     pros do it)    that came up)
             │               │              │               │               │
             └───────────────┴──────────────┴───────┬───────┴───────────────┘
                                                    ▼
-                                    /dojo-teach (write it up)
+                                    /dojo:teach (write it up)
                                                    ▼
-                                    /dojo-interview (tell the story)
+                                    /dojo:interview (tell the story)
 ```
 
-The core path is **spark → sensei → project mentor**. `dojo-refresh` keeps what you already learned alive: the hub suggests it when re-tests are due or an old topic is needed again. The other skills are "side dojos" that you visit when the work calls for them. Their output (decisions, bug journal, posts) feeds your interview material.
+The core path is **spark → sensei → project mentor**. `refresh` keeps what you already learned alive: the hub suggests it when re-tests are due or an old topic is needed again. The other skills are "side dojos" that you visit when the work calls for them. Their output (decisions, bug journal, posts) feeds your interview material.
 
 ---
 
 ## 5. Skill by skill
 
-### 5.1 `dojo`: the hub
+### 5.1 `hub`: the hub
 
-**Start:** `/dojo` (same as `/dojo today`)
+**Start:** `/dojo:hub` (same as `/dojo:hub today`)
 
 | Command | What it does | Time |
 |---|---|---|
@@ -152,14 +151,14 @@ The core path is **spark → sensei → project mentor**. `dojo-refresh` keeps w
 
 **Example:**
 ```
-/dojo
+/dojo:hub
 > How much time do you have today, and how's your energy?
 45 minutes, medium
 > Best use: /dojo-deskly next (your project mentor). Deskly hasn't moved in 6 days and month 2's
-> race-condition test is the next step. Alternative: /dojo-sensei review (12 items due).
+> race-condition test is the next step. Alternative: /dojo:sensei review (12 items due).
 ```
 
-### 5.1b `dojo-belt`: your skill map
+### 5.1b `belt`: your skill map
 
 **Use it when:** you start with the Dojo, you want an honest picture of what you know versus a target role, or you want to see how far you've come.
 
@@ -176,7 +175,7 @@ The core path is **spark → sensei → project mentor**. `dojo-refresh` keeps w
 
 Self-ratings stay **[claimed]** until verified. **Rusty** marks a verified skill that failed two refresh re-tests in a row.
 
-**Intake flow (`/dojo-belt intake`):** interview (target role, experience, stack history, what you really built, strengths and weaknesses you believe you have) → area map with subskills for your goal → quick self-assessment with confidence → adaptive verification (questions and small exercises on your strongest claims, your named weaknesses and the areas your target needs most) → **calibration** (where you over- or underestimate yourself) → target belts per area, optionally grounded in real job posts → Skill map doc with strengths, gaps and a path of exact commands → **Baseline** snapshot.
+**Intake flow (`/dojo:belt intake`):** interview (target role, experience, stack history, what you really built, strengths and weaknesses you believe you have) → area map with subskills for your goal → quick self-assessment with confidence → adaptive verification (questions and small exercises on your strongest claims, your named weaknesses and the areas your target needs most) → **calibration** (where you over- or underestimate yourself) → target belts per area, optionally grounded in real job posts → Skill map doc with strengths, gaps and a path of exact commands → **Baseline** snapshot.
 
 | Command | What it does |
 |---|---|
@@ -192,9 +191,9 @@ Self-ratings stay **[claimed]** until verified. **Rusty** marks a verified skill
 
 **How it personalizes the rest:** every dojo reads your belts. Sensei keeps solid areas to a quick check and spends its pretest on [claimed] or rusty skills; refresh logs passed and failed re-tests as evidence; interview practices your biggest gaps first and uses `compare` lines in stories; the hub prioritizes work that closes gaps and shows the comparison in the monthly retro.
 
-### 5.2 `dojo-spark`: idea to MVP brief
+### 5.2 `spark`: idea to MVP brief
 
-**Start:** `/dojo-spark idea <your idea>`
+**Start:** `/dojo:spark idea <your idea>`
 
 **Flow:** capture → frame the problem → diverge (6 to 8 angles) → converge (scoring table) → reality check (verified competitors, demand, regulation) → validate (riskiest assumptions, interview script, kill criteria) → scope (one core loop, MoSCoW, time check) → success metrics and Given / When / Then criteria → technical shape → brief and handoff.
 
@@ -207,15 +206,15 @@ Self-ratings stay **[claimed]** until verified. **Rusty** marks a verified skill
 | `validate` | Assumptions, tests, interview script, kill criteria |
 | `scope` | Core loop, story map, MoSCoW, time check |
 | `brief` | Write or update the brief doc |
-| `handoff` | The handoff block and the exact `dojo-sensei` command |
+| `handoff` | The handoff block and the exact `sensei` command |
 | `update <findings>` | After interviews: go, sharpen or pivot |
 
 **Output:** an MVP brief doc that ends with:
 ```
-/dojo-sensei plan <MVP>, using the brief at <link>
+/dojo:sensei plan <MVP>, using the brief at <link>
 ```
 
-### 5.3 `dojo-sensei`: mentor for any topic
+### 5.3 `sensei`: mentor for any topic
 
 **Modes:**
 
@@ -235,7 +234,7 @@ Self-ratings stay **[claimed]** until verified. **Rusty** marks a verified skill
 
 ### 5.4 Project mentors (spin-offs)
 
-**Start:** `/dojo-<project> next`. See [`examples/dojo-deskly`](../examples/dojo-deskly/SKILL.md) for a real example (Deskly, an AI helpdesk in Rails), and create your own with `/dojo-sensei spinoff <project>`.
+**Start:** `/dojo-<project> next`. See [`examples/dojo-deskly`](../examples/dojo-deskly/SKILL.md) for a real example (Deskly, an AI helpdesk in Rails), and create your own with `/dojo:sensei spinoff <project>`.
 
 They know the project's milestone map, acceptance criteria, resource library and rules by heart. Sources of truth: the plan doc and the repo, with tests run before any opinion on progress.
 
@@ -254,11 +253,11 @@ They know the project's milestone map, acceptance criteria, resource library and
 
 Every session ends with up to 3 English corrections, a commit message suggestion, doc ticks only for what's done, tested and explained, an entry in `docs/decisions.md`, and the first test for next time.
 
-### 5.4b `dojo-refresh`: do I still remember it?
+### 5.4b `refresh`: do I still remember it?
 
 **Use it when:** you learned something a while ago (inside or outside the Dojo) and want to know what's still there, before an interview, a milestone that builds on it, or just to keep it alive. It works for big topics (SQL, Docker, system design) and specific concepts (Facade, isolation levels, a grammar rule).
 
-**Start:** `/dojo-refresh refresh SQL` or `/dojo-refresh quick Facade pattern`
+**Start:** `/dojo:refresh refresh SQL` or `/dojo:refresh quick Facade pattern`
 
 **Flow:**
 1. **Scope:** topic, how long ago, why now, time available. It looks for your related plan or Learning log first.
@@ -269,7 +268,7 @@ Every session ends with up to 3 English corrections, a commit message suggestion
 6. **Schedule:** refreshed points come back in 1, 3 and 7 days; solid ones in 30 days.
 7. **Close:** you explain the weakest point in English, from memory.
 
-If most of the map is Forgotten, it tells you honestly and suggests `/dojo-sensei plan` or `learn` instead.
+If most of the map is Forgotten, it tells you honestly and suggests `/dojo:sensei plan` or `learn` instead.
 
 | Command | What it does |
 |---|---|
@@ -281,11 +280,11 @@ If most of the map is Forgotten, it tells you honestly and suggests `/dojo-sense
 | `map <topic>` | Only the topic map |
 | `history` | Past retention maps for a topic, to see the trend |
 
-**`dojo-refresh` vs `dojo-sensei review` / `exam`:** use `review` and `exam` inside an active plan, day to day. Use `dojo-refresh` for any topic, especially old ones or ones learned outside the Dojo, when you want a diagnosis first.
+**`refresh` vs `dojo:sensei review` / `exam`:** use `review` and `exam` inside an active plan, day to day. Use `refresh` for any topic, especially old ones or ones learned outside the Dojo, when you want a diagnosis first.
 
-### 5.5 `dojo-debug`: debugging coach
+### 5.5 `debug`: debugging coach
 
-**Start:** `/dojo-debug bug <description>`
+**Start:** `/dojo:debug bug <description>`
 
 **Flow:** capture (expected vs actual, repro, what changed, exact backtrace) → **you** read the error → reproduce, ideally as a failing test → 2 or 3 hypotheses with predictions → one-variable experiments → binary search → root cause (5 whys) → fix with TDD → prevent (regression test, guard) → explain it like in a standup → Bug journal entry.
 
@@ -303,15 +302,15 @@ If most of the map is Forgotten, it tells you honestly and suggests `/dojo-sense
 
 **Exception:** a real production incident switches it to mitigation first, with faster hints, and the learning moves to a postmortem.
 
-### 5.6 `dojo-fundamentals`: build your own X
+### 5.6 `fundamentals`: build your own X
 
-**Start:** `/dojo-fundamentals menu`, then `/dojo-fundamentals start <project>`
+**Start:** `/dojo:fundamentals menu`, then `/dojo:fundamentals start <project>`
 
 **Rules:** Ruby standard library only (a database driver is the one exception), TDD with Minitest, 4 to 6 milestones, real specs instead of tutorials.
 
 **Menu highlights:** HTTP server on `TCPSocket` (Puma, Rack) · middleware and router (Rails routing) · mini test framework (Minitest) · template engine (Action View) · signed cookies with HMAC (`MessageVerifier`) · mini ORM (Active Record) · job queue with `SKIP LOCKED` (Solid Queue) · LRU cache (Solid Cache) · rate limiter (`rate_limit`) · RESP-like key-value server (Redis) · server-sent events (Turbo Streams) · Git object store · RAG from scratch · LLM agent loop.
 
-**Flow:** predict how the real thing works → spec and milestones → TDD loop per milestone → break it on purpose → compare with the real implementation (with `dojo-read`) → explain it again and compare with your prediction.
+**Flow:** predict how the real thing works → spec and milestones → TDD loop per milestone → break it on purpose → compare with the real implementation (with `read`) → explain it again and compare with your prediction.
 
 | Command | What it does |
 |---|---|
@@ -322,9 +321,9 @@ If most of the map is Forgotten, it tells you honestly and suggests `/dojo-sense
 | `compare` | Compare with the real implementation |
 | `explain` | Feynman check |
 
-### 5.7 `dojo-read`: code reading
+### 5.7 `read`: code reading
 
-**Start:** `/dojo-read read How does Solid Queue avoid two workers taking the same job?`
+**Start:** `/dojo:read read How does Solid Queue avoid two workers taking the same job?`
 
 **Flow:** predict → map the repo (README, structure, entry points, **tests**) → trace one path, hop by hop, narrating while it asks What / How / Why / What-if questions → archaeology (`git blame`, the commit, the pull request) → experiment in a local clone → compare with your prediction and your code, and extract 1 or 2 idioms → explain the flow in English.
 
@@ -337,7 +336,7 @@ If most of the map is Forgotten, it tells you honestly and suggests `/dojo-sense
 | `idioms` | Ruby and Rails idioms found, to reuse in your code |
 | `compare` | The read code vs your implementation |
 
-### 5.8 `dojo-design`: design docs and system design
+### 5.8 `design`: design docs and system design
 
 **Architecture simplicity ladder:** does it need to exist → monolith → jobs → caching → indexes and replicas → partitioning → separate service (last).
 
@@ -349,9 +348,9 @@ If most of the map is Forgotten, it tells you honestly and suggests `/dojo-sense
 | `estimate` | Back-of-the-envelope drills |
 | `review <doc link>` | A design-review panel on your doc |
 
-### 5.9 `dojo-teach`: learn by teaching
+### 5.9 `teach`: learn by teaching
 
-**Start:** `/dojo-teach ideas`, then `/dojo-teach write <idea or format>`
+**Start:** `/dojo:teach ideas`, then `/dojo:teach write <idea or format>`
 
 **Formats:** TIL, blog post, README, LinkedIn post, talk, internal doc or runbook.
 
@@ -364,7 +363,7 @@ If most of the map is Forgotten, it tells you honestly and suggests `/dojo-sense
 | `outline` / `review` / `english` / `reader` / `title` / `publish` | Single steps |
 | `talk <topic>` | Talk outline, timing, rehearsal and Q&A |
 
-### 5.10 `dojo-interview`: interviews and job search
+### 5.10 `interview`: interviews and job search
 
 **Honesty rule:** no invented experience, metrics or stories, ever.
 
@@ -377,7 +376,7 @@ If most of the map is Forgotten, it tells you honestly and suggests `/dojo-sense
 | `behavioral` | One question at a time, rubric, retry |
 | `technical <topic>` | Questions on what you've really studied, with senior follow-ups |
 | `live-coding` | Pair-programming interview: think aloud, tests first, no solutions given |
-| `system-design <prompt>` | 45-minute mock (deeper practice: `dojo-design practice`) |
+| `system-design <prompt>` | 45-minute mock (deeper practice: `dojo:design practice`) |
 | `cv <job post>` | Critique of the CV **you** write (impact, metrics, keywords, regional norms) |
 | `linkedin` | Same for your profile |
 | `take-home <brief>` | Plan the approach without it writing anything |
@@ -390,7 +389,7 @@ If most of the map is Forgotten, it tells you honestly and suggests `/dojo-sense
 
 ## 6. Shared concepts for technical work
 
-These work the same in `dojo-sensei`, project mentors (spin-offs) and `dojo-fundamentals`.
+These work the same in `sensei`, project mentors (spin-offs) and `fundamentals`.
 
 ### Simplicity ladder (Ponytail / YAGNI)
 1. Is it needed at all?
@@ -424,40 +423,40 @@ It never writes your tests. It asks one question at a time: the behavior in one 
 
 ### UC1. First day with the Dojo
 ```
-/dojo
+/dojo:hub
 ```
 **Expect:** it creates the Dojo index and asks for your big goals, then registers any existing plans and recommends your first step with the exact command.
 
 ### UC2. Not sure what to do with 30 minutes
 ```
-/dojo today
+/dojo:hub today
 ```
 **Expect:** one recommendation plus one alternative, each with its command and a one-line reason. It won't start the session itself.
 
 ### UC3. From idea to building it
 ```
-/dojo-spark idea An app that helps small restaurants predict ingredient orders
+/dojo:spark idea An app that helps small restaurants predict ingredient orders
 ```
 **Expect:** questions, 6 to 8 angles, a scoring table, verified competitors, an interview script and kill criteria. It will push back if the idea is weak.
 
 After the interviews:
 ```
-/dojo-spark update 5 of 8 owners order daily by WhatsApp and waste 10% of produce
-/dojo-sensei plan RestockAI, using the brief at <link>
-/dojo-sensei spinoff RestockAI
+/dojo:spark update 5 of 8 owners order daily by WhatsApp and waste 10% of produce
+/dojo:sensei plan RestockAI, using the brief at <link>
+/dojo:sensei spinoff RestockAI
 /dojo-restockai next
 ```
 **Expect:** a skill-gap pretest, a walking skeleton deployed in milestone 1, and a review card for the new `dojo-restockai` skill.
 
 ### UC4. Learning one concept (Facade)
 ```
-/dojo-sensei learn Facade pattern, applied to Deskly
+/dojo:sensei learn Facade pattern, applied to Deskly
 ```
 **Expect:** a question before any explanation, the contrast with Adapter and a service object, verified links, a small TDD exercise wrapping Deskly's LLM call, and the concept coming back in your review queue in 1, 3 and 7 days.
 
 ### UC5. Learning a whole domain
 ```
-/dojo-sensei plan logistics fundamentals for a software engineer
+/dojo:sensei plan logistics fundamentals for a software engineer
 ```
 **Expect:** a pretest, a map of the core 20% (OTIF, lead time, inventory turnover...), an English glossary, two project options, and a plan doc.
 
@@ -469,95 +468,95 @@ After the interviews:
 
 ### UC7. A bug you can't crack
 ```
-/dojo-debug bug Tickets get assigned to two agents when they click at the same time
+/dojo:debug bug Tickets get assigned to two agents when they click at the same time
 ```
 **Expect:** it asks for the exact behavior and logs, makes you reproduce it as a failing test with threads, asks for hypotheses with predictions, suggests experiments by name (a row lock, `EXPLAIN`, logs), and never tells you the fix. At the end you explain it like in a standup, and it goes into the Bug journal.
 
 ### UC8. Understanding what's under Solid Queue
 ```
-/dojo-fundamentals start job queue on Postgres
+/dojo:fundamentals start job queue on Postgres
 ```
 **Expect:** you first predict how it works. You get the relevant Postgres docs section (verified) and 5 milestones. You build it with TDD, provoke two workers claiming the same job, fix it with `SKIP LOCKED`, then compare it with the real implementation:
 ```
-/dojo-read read How does Solid Queue claim jobs?
+/dojo:read read How does Solid Queue claim jobs?
 ```
 
 ### UC9. Before a big feature (example: RAG in Deskly)
 ```
-/dojo-design doc Hybrid search knowledge base for Deskly
+/dojo:design doc Hybrid search knowledge base for Deskly
 ```
 **Expect:** section-by-section questions, numbers required ("How many articles per org? What latency?"), at least 2 options (Postgres full-text + pgvector vs an external search service), failure modes, and a trade-off sentence. Then `/dojo-deskly next` to implement it.
 
 ### UC10. System design practice
 ```
-/dojo-design practice Design a helpdesk with AI-suggested replies for 10,000 companies
+/dojo:design practice Design a helpdesk with AI-suggested replies for 10,000 companies
 ```
 **Expect:** a 45-minute mock with realistic interviewer answers, checked math, 1 or 2 deep dives, and a scored rubric including your English.
 
 ### UC11. Writing about what you learned
 ```
-/dojo-teach ideas
-/dojo-teach write Blog post: building a job queue on Postgres from scratch
+/dojo:teach ideas
+/dojo:teach write Blog post: building a job queue on Postgres from scratch
 ```
 **Expect:** you write the takeaway, outline and draft; it comments in passes (accuracy, structure, clarity, English, voice), plays a confused reader, and gives you a publish checklist. It never rewrites paragraphs.
 
 ### UC12. Preparing for interviews
 ```
-/dojo-interview plan Senior Rails engineer, remote for a US or EU company, March 2027
-/dojo-interview stories
-/dojo-interview behavioral
+/dojo:interview plan Senior Rails engineer, remote for a US or EU company, March 2027
+/dojo:interview stories
+/dojo:interview behavioral
 ```
 **Expect:** a weekly prep plan, 8 to 10 STAR stories mined from your real decisions and bug journals, one question at a time, a 4-axis rubric and a retry on every weak answer.
 
 ### UC13. CV for a specific job post
 ```
-/dojo-interview cv <job post link>
+/dojo:interview cv <job post link>
 ```
 **Expect:** a critique of the CV **you** wrote: impact-first bullets, real metrics, missing keywords, regional format norms. At most one example rewrite of a single bullet, if you ask.
 
 ### UC14. Negotiating an offer
 ```
-/dojo-interview negotiate
+/dojo:interview negotiate
 ```
 **Expect:** verified salary ranges with dates, the trade-offs of direct employment, an employer of record or contracting from your country, a role-play with a recruiter, and a one-time note that it's not legal or tax advice.
 
 ### UC15. Weekly retro
 ```
-/dojo retro
+/dojo:hub retro
 ```
-**Expect:** the week's evidence, 3 questions, 5 interleaved review questions from different plans, your English trend, keep/change/stop, the top 3 for next week with commands, and suggestions for `dojo-teach` or `dojo-interview`.
+**Expect:** the week's evidence, 3 questions, 5 interleaved review questions from different plans, your English trend, keep/change/stop, the top 3 for next week with commands, and suggestions for `teach` or `interview`.
 
 ### UC16. Back after two weeks off
 ```
-/dojo catchup
+/dojo:hub catchup
 ```
 **Expect:** a short status, the 5 most important review items, and one small restart task per plan.
 
 ### UC17. Do I still remember SQL?
 ```
-/dojo-refresh refresh SQL
+/dojo:refresh refresh SQL
 ```
 **Expect:** a map (joins, aggregation, CTEs, window functions, indexes and EXPLAIN, transactions and isolation), then one question or small query at a time with your confidence. You get a retention map such as "joins solid, window functions shaky, **isolation levels: sure and wrong**". Then a refresh of only those weak points, and re-tests scheduled in 1, 3 and 7 days. Next time:
 ```
-/dojo-refresh again SQL
+/dojo:refresh again SQL
 ```
 
 ### UC18. Before a technical interview
 ```
-/dojo-refresh quick Rails testing
+/dojo:refresh quick Rails testing
 ```
-**Expect:** 5 items in about 10 minutes and a retention map. It offers the full refresh if anything is weak. `dojo-interview plan` schedules these refreshes for you, before the technical mocks.
+**Expect:** 5 items in about 10 minutes and a retention map. It offers the full refresh if anything is weak. `dojo:interview plan` schedules these refreshes for you, before the technical mocks.
 
 ### UC19. Mapping what you know
 ```
-/dojo-belt intake
+/dojo:belt intake
 ```
 **Expect:** an interview about your target role, experience and the strengths and weaknesses you believe you have; a proposed area map you can adjust; a quick self-rating table; then one question or small exercise at a time, aimed at your strongest claims and your named weaknesses. You get a calibration ("you rated testing brown; verified: green; you underrated databases"), target belts for your role, your top 3 gaps with exact commands, and a saved **Baseline**.
 
 ### UC20. Seeing your progress after three months
 ```
-/dojo-belt grading
-/dojo-belt compare
+/dojo:belt grading
+/dojo:belt compare
 ```
 **Expect:** a short exam on the areas that changed, a new snapshot, and a table of baseline → now → target per area with a chart, the evidence behind each change, how your self-ratings got closer to reality, and 2 or 3 lines to reuse in interviews.
 
@@ -592,8 +591,8 @@ After the interviews:
 ### When something feels off
 - **Too easy or too slow:** "This is too easy, skip the basics."
 - **Too hard:** "I'm lost." It drops a level and changes the angle.
-- **No time:** `review` or `/dojo today` instead of skipping days.
-- **Overloaded:** `/dojo status`, then pause one plan.
+- **No time:** `review` or `/dojo:hub today` instead of skipping days.
+- **Overloaded:** `/dojo:hub status`, then pause one plan.
 
 ---
 
@@ -603,31 +602,31 @@ After the interviews:
 
 | Day | Activity | Time |
 |---|---|---|
-| Mon | `/dojo today` → project session (`/dojo-deskly next`) | 90 min |
-| Tue | `/dojo-sensei review`, `/dojo-refresh due` or `/dojo-fundamentals next` | 15 to 60 min |
+| Mon | `/dojo:hub today` → project session (`/dojo-deskly next`) | 90 min |
+| Tue | `/dojo:sensei review`, `/dojo:refresh due` or `/dojo:fundamentals next` | 15 to 60 min |
 | Wed | Project session | 90 min |
-| Thu | `/dojo-read` or `/dojo-sensei learn` on something that came up | 45 min |
+| Thu | `/dojo:read` or `/dojo:sensei learn` on something that came up | 45 min |
 | Fri | Project session | 90 min |
-| Sat | `/dojo-teach` (a TIL) or `/dojo-interview behavioral` | 30 to 45 min |
-| Sun | `/dojo retro` | 20 to 30 min |
+| Sat | `/dojo:teach` (a TIL) or `/dojo:interview behavioral` | 30 to 45 min |
+| Sun | `/dojo:hub retro` | 20 to 30 min |
 
-Bugs and design work happen when needed: `/dojo-debug` as soon as you're stuck for about 15 minutes, `/dojo-design doc` before any big feature.
+Bugs and design work happen when needed: `/dojo:debug` as soon as you're stuck for about 15 minutes, `/dojo:design doc` before any big feature.
 
 ### A typical month
 
 | Week | Focus |
 |---|---|
 | 1 | Project milestone + one `fundamentals` build linked to it |
-| 2 | Project milestone + `dojo-read` on the real implementation |
-| 3 | Project milestone + `dojo-design doc` for the next big feature |
-| 4 | Finish the milestone + `dojo-teach` post + `dojo-interview mock` with the month's material + `dojo-belt update` and `compare` |
+| 2 | Project milestone + `read` on the real implementation |
+| 3 | Project milestone + `dojo:design doc` for the next big feature |
+| 4 | Finish the milestone + `teach` post + `dojo:interview mock` with the month's material + `dojo:belt update` and `compare` |
 
 ---
 
 ## 10. FAQ
 
 **Do I need to use all the skills?**
-No. The core is `dojo`, `dojo-sensei`, `dojo-refresh` and your project mentor. Use the others when the work calls for them; the mentors will suggest them.
+No. The core is `dojo`, `sensei`, `refresh` and your project mentor. Use the others when the work calls for them; the mentors will suggest them.
 
 **Can I start a new chat every session?**
 Yes. Everything important lives in docs (the Dojo index, plans, logs), and every skill reads them first.
@@ -636,7 +635,7 @@ Yes. Everything important lives in docs (the Dojo index, plans, logs), and every
 Nothing is lost: your docs stay where they are, and the skills read them again next session.
 
 **How do I create a new project mentor?**
-`/dojo-sensei plan ...` (or plan from a brief), then `/dojo-sensei spinoff <project>`. You'll get a `dojo-<project>` skill to review and save.
+`/dojo:sensei plan ...` (or plan from a brief), then `/dojo:sensei spinoff <project>`. You'll get a `dojo-<project>` skill to review and save.
 
 **Why won't it just give me the answer?**
 Because the goal is that **you** can do it, in an interview and on the job. Use `hint` to go one level at a time; the full solution is available after you've tried.
