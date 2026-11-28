@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.1 (2026-11-28)
+
+- Descriptions (README, plugin README, `plugin.json`, marketplace, website) no longer state a fixed number of skills, so they stay true when skills are added or removed.
+
 ## 2.4.0 (2026-11-28)
 
 - **Security findings log**: a new doc, one for all the user's projects, where the user writes an entry for each security finding they proved with a test and fixed (date, project, stack, project type, category, what failed and where, how it could be exploited, the test, the fix, and the **Rule I'll follow**). Repeated rules are promoted to a stack doc row or the project's Security section; entries go to the review queue.
