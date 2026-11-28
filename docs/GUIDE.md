@@ -54,7 +54,7 @@ Every dojo skill follows the same rules:
 | **Skill map** | `/dojo:belt intake` | Belts per area, targets for your role, strengths and gaps, the Evidence log, and dated snapshots starting with your **Baseline**. |
 | **Learning log** | `/dojo:sensei learn` (first time) | One-off concepts, their review queue, and the **Bug journal** when there's no project doc. |
 | **Plan docs** | `/dojo:sensei plan` | Weekly checklist, review queue, glossary, decisions log, session log, and for technical plans a **Refactor backlog**. |
-| **Security rules: <stack>** | `/dojo:sensei`, at the first security check on a stack | One per stack, shared by every project on it: versions, one row per security category (safe idiom, smell, test that proves it, built-in fix, verified link), scanners, project-specific rules and your **Lessons**. Seeded from [`security-rules/`](../security-rules/) when the repo has a seed (today: Rails). |
+| **Security rules: <stack>** | `/dojo:sensei`, at the first security check on a stack | One per stack, shared by every project on it: versions, the project types it covers, one row per security category of those types (safe idiom, smell, test that proves it, built-in fix, verified link), scanners, project-specific rules and your **Lessons**. Seeded from [`security-rules/stacks/`](../security-rules/stacks/) when there's a seed (today: Rails). The categories come from the project's **types** in [`security-rules/types/`](../security-rules/types/), and each project doc records them in a **Security** line. |
 | **MVP briefs** | `spark` | Problem, competitors, validation, scope, metrics, technical shape, handoff. |
 | **Design docs** | `/dojo:design doc` | Requirements, options, chosen design, failure modes, rollout. |
 | **Story bank** | `/dojo:interview stories` | Your 8 to 10 STAR stories for interviews. |
@@ -123,7 +123,7 @@ Every dojo skill follows the same rules:
                                                                                       │
         see your progress:   /dojo:sensei list · /dojo:spark ideas · /dojo:belt compare
 
-        per stack:   Security rules: <stack> doc ◄── security-rules/<stack>.md seed, shared by your projects
+        security:    project types (security-rules/types/) × Security rules: <stack> doc (security-rules/stacks/)
 ```
 
 Inside each coding session, refactors and security follow the TDD rhythm:
@@ -137,10 +137,14 @@ Inside each coding session, refactors and security follow the TDD rhythm:
           ⚠ one-line security     └─ ≤ 2 small refactors     └─ ticks, decisions, the next first test
             alerts only              by name, with their why
 
-  Security rules: <stack> doc ◄── seeded from security-rules/<stack>.md in this repo
-        │                          (or built from the official docs + OWASP, every link opened)
-        │                          one per stack, shared by every project on it
-        └─► check · security · the one-line alerts scan with its rows
+  what to check  = the project's types   ◄── security-rules/types/  web app · API · mobile app · LLM features · AI agents
+                                              (other types: built from the matching OWASP project or platform guidance)
+         ×
+  how, in your stack = Security rules: <stack> doc ◄── security-rules/stacks/<stack>.md seed (today: Rails)
+                                              (or built from the official docs + OWASP, every link opened)
+                                              one per stack, shared by every project on it
+         │
+         └─► check · security · the one-line alerts scan the rows for the project's types
 ```
 
 The core path is **spark → sensei → project mentor**. Each idea and each learning request moves through **stages** kept in the Dojo index, and they update on their own as you go (a plan from a brief marks the idea Planned, a spin-off marks it Building, a kill criterion marks it Killed). `refresh` keeps what you already learned alive, and `belt` measures it. The other skills are "side dojos" you visit when the work calls for them; their output (decisions, bug journal, posts, belt promotions) feeds your interview material.
@@ -471,8 +475,10 @@ Refactors follow the TDD rhythm, in three moments:
 - **What it scans for:** authorization and data scoped by tenant (IDOR), mass assignment, SQL injection, XSS (including Turbo Streams and Stimulus), CSRF and sessions, authentication and rate limiting, secrets and PII in logs, open redirects and SSRF, unsigned webhooks, file uploads, AI risks (prompt injection, trusting LLM output, RAG retrieval across tenants), vulnerable dependencies and config.
 - **Severity:** an exploitable finding is a blocker and is never logged as a deferred shortcut; defense-in-depth items can wait, with their trigger.
 - **Attacker's mindset:** before fixing, it asks how you would abuse the code, and lets you find the attack first.
-- **Security rules per stack:** the skills carry no stack's security rules; the categories are universal (OWASP). For each stack you use, `sensei` keeps a **Security rules: <stack>** doc in your Dojo index, created at the first security check on that stack and shared by every project on it: versions, one row per category (safe idiom, smell, how to prove it with a test, built-in fix, verified link), the stack's scanners, project-specific rules, and a **Lessons** section you write after each real finding.
-- **Seeds:** when this repo has a seed for the stack in [`security-rules/`](../security-rules/) (today: [Rails](../security-rules/rails.md)), `sensei` copies it after opening its links again. Otherwise it builds the doc from the stack's official security docs and the OWASP Cheat Sheet Series, with every source opened first. Sources are re-checked on each major version or every 6 months. A project on several stacks (e.g. a Rails API and a React front end) gets one doc per stack.
+- **Project types decide what to check:** a project can be a web app, an API, a mobile app, use LLM features or AI agents, or several at once. Each type has a seed in [`security-rules/types/`](../security-rules/types/) with its risk categories, from the standard that fits: OWASP Top 10 (web), OWASP API Security Top 10, OWASP Mobile Top 10 and MASVS (mobile), OWASP Top 10 for LLM Applications, OWASP Top 10 for Agentic Applications. Types without a seed (a CLI tool, a library or gem, a desktop app, a data pipeline, IoT…) are built from the matching OWASP project or the platform's official guidance. It never assumes a project is a web app.
+- **The stack decides how:** for each stack you use, `sensei` keeps a **Security rules: <stack>** doc in your Dojo index, created at the first security check on that stack and shared by every project on it: versions, the types it covers, one row per category (safe idiom, smell, how to prove it with a test, built-in fix, verified link), the stack's scanners, project-specific rules, and a **Lessons** section you write after each real finding.
+- **The project ties them together:** its doc gets a **Security** line, e.g. *web app + API + LLM features · Security rules: Rails*, updated when it adds a type (say, a mobile client).
+- **Seeds:** when this repo has a stack seed in [`security-rules/stacks/`](../security-rules/stacks/) (today: [Rails](../security-rules/stacks/rails.md)), `sensei` copies it after opening its links again. Otherwise it builds the doc from the stack's official security docs and the OWASP Cheat Sheet Series, with every source opened first. A category of one of your types with no row yet gets one before anything is reported. Sources are re-checked when a standard or the stack's major version changes, or every 6 months. A project on several stacks (e.g. a Rails API and a React Native app) gets one doc per stack. See [`security-rules/README.md`](../security-rules/README.md).
 
 ---
 
@@ -659,12 +665,12 @@ Other ways to get there:
 - `pause 3` or `drop 3` right after `list`: change a stage without opening a session.
 - `/dojo:hub`: if you don't know which one to pick, the hub recommends one based on your time, deadlines and gaps.
 
-### UC23. Security rules for a new stack
+### UC23. Security for a new stack and project type
 ```
-/dojo:sensei plan Learn Django by building a booking API
+/dojo:sensei plan Learn Kotlin by building an Android client for Deskly
 /dojo:sensei security
 ```
-**Expect:** at the first security check on Django, a **Security rules: Django** doc in your Dojo index, built from the Django security docs and OWASP with every link opened: one row per category (e.g. access control → querysets filtered by the current tenant, proved by a test as another tenant's user expecting a 404), the scanners Django offers, and empty **Project-specific rules** and **Lessons** sections. It asks which rows you want to understand first and adds them to your review queue. Every later Django project reuses the same doc. For Rails it starts from [`security-rules/rails.md`](../security-rules/rails.md) instead. After each real finding, you write the lesson in the doc yourself.
+**Expect:** it works out the project's types first: here a **mobile app** talking to an existing **API**, so the categories come from [`types/mobile-app.md`](../security-rules/types/mobile-app.md) (OWASP Mobile Top 10 and MASVS: secrets in the app, secure storage, cleartext traffic, deep links, authorization decided on the server) and [`types/api.md`](../security-rules/types/api.md). It writes *mobile app + API · Security rules: Kotlin/Android, Security rules: Rails* in the plan's Security line. There's no Kotlin seed yet, so it builds **Security rules: Kotlin/Android** from the official Android security docs and OWASP, with every link opened: one row per mobile category (e.g. insecure data storage → the token lives in the Android Keystore-backed storage, proved by a test that it isn't in plain preferences), the scanners available, and empty **Project-specific rules** and **Lessons**. Your existing **Security rules: Rails** doc covers the API side. It asks which rows you want to understand first and adds them to your review queue. After each real finding, you write the lesson yourself.
 
 ### UC24. Refactors without breaking your flow
 ```
@@ -758,8 +764,8 @@ Yes. Name it in the request ("build this in Go") or in the plan or brief. That p
 **Why doesn't it suggest refactors while I'm coding?**
 It waits for green. While you write the test and make it pass, it stays quiet (except for one-line security alerts), so you can focus. Small refactors come at each Refactor step, with their why, and bigger ones go to the Refactor backlog at the close (see section 6). Run `refactor` if you want that step now.
 
-**Does the security check work for my stack?**
-Yes. The skills carry no stack's rules: `sensei` creates a **Security rules: <stack>** doc for each stack you use, seeded from [`security-rules/`](../security-rules/) when there's a seed (today: Rails) or built from the official security docs and OWASP. Contributions of seeds for other stacks are welcome.
+**Does the security check work for my stack, or for a mobile app?**
+Yes. The skills carry no checklist of their own. What to check comes from the project's **types** (web app, API, mobile app, LLM features, AI agents, or others built from the matching OWASP project), and how to check it comes from a **Security rules: <stack>** doc per stack, seeded from [`security-rules/stacks/`](../security-rules/stacks/) (today: Rails) or built from the official security docs. See [`security-rules/README.md`](../security-rules/README.md). Contributions of type and stack seeds are welcome.
 
 **How do I create a new project mentor?**
 `/dojo:sensei plan ...` (or plan from a brief), then `/dojo:sensei spinoff <project>`. You'll get a `dojo-<project>` skill to review and save.

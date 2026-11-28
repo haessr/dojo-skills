@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.3.0 (2026-11-28)
+
+- Security by **project type** as well as stack: the project's types decide what to check, the stack decides how. New `security-rules/types/`: web app (OWASP Top 10:2025), API (OWASP API Security Top 10 2023), mobile app (OWASP Mobile Top 10 2024 and MASVS), LLM features (OWASP Top 10 for LLM Applications 2026) and AI agents (OWASP Top 10 for Agentic Applications for 2026). Other types are built from the matching OWASP project or platform guidance; `sensei` never assumes a web app.
+- `security-rules/` split into `types/` and `stacks/`, with a README. The Rails seed moved to `stacks/rails.md` (the old path points there) and gained rows for API-specific risks and AI agents.
+- `sensei`: project docs get a **Security** line (types · stack docs); plans from a brief name the types; stack docs record the types they cover and fill missing rows before reporting.
+- `examples/dojo-deskly`: types web app + API + LLM features (+ AI agents from month 5), and the new seed paths.
+- Docs: README and GUIDE (security diagrams, shared docs, section 6, UC23 rewritten for a mobile app, FAQ), CONTRIBUTING, website.
+
 ## 2.2.0 (2026-11-28)
 
 - `sensei`: a security check (section 8) with the same shape as the performance check: what fails, how it's exploited, how to prove it with a failing test, how to fix (built-ins first, verified links), how to confirm. Security smells are flagged proactively in one line while the user codes; exploitable findings are blockers and are never deferred. New `security` command; `check` runs it; spin-offs inherit it.

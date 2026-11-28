@@ -158,6 +158,7 @@ Create a doc with the Docs tools (load its guide first), in English, with these 
 - Domain glossary (key professional terms in English).
 - Session log (date, what was done, main error, next step).
 - For technical plans: **Refactor backlog** (smell · location · refactoring · why · cost · trigger).
+- For technical plans: a **Security** line (project types · stack docs), see the security check.
 
 Register it in the Dojo index, share the doc and define the first session.
 
@@ -169,7 +170,7 @@ When the user passes an MVP brief from dojo:spark, **don't redesign the product*
 With the Docs tools: outline first, then the Must stories, acceptance criteria, technical shape, technical risks, learning map, validation plan and handoff block. Skip the diagnosis questions the brief already answers; ask only what's missing (usually real hours per week and what the user already knows).
 
 ### 2. Technical breakdown
-For each Must story, list the **technical capabilities** it needs (e.g. multi-tenancy, authentication, a data model with constraints, background jobs, an external API client, LLM calls with structured outputs, RAG, realtime with Turbo Streams, file uploads, payments, emails). Add the cross-cutting ones: testing strategy, security, CI, deploy, observability.
+For each Must story, list the **technical capabilities** it needs (e.g. multi-tenancy, authentication, a data model with constraints, background jobs, an external API client, LLM calls with structured outputs, RAG, realtime with Turbo Streams, file uploads, payments, emails). Add the cross-cutting ones: testing strategy, security (name the project's types, e.g. web app + API + mobile app, and its stack docs, as the security check describes), CI, deploy, observability.
 
 ### 3. Skill-gap map
 Classify each capability as **Known**, **Partial** or **New**. Verify with a **targeted pretest** (one question or tiny task per Partial or New capability, max 8), not self-assessment alone. Known capabilities get only a quick review and go straight to building; Partial and New ones get concept and practice inside their milestone (a short spike first if it's New, then TDD). If a New capability is a deep foundation (e.g. how HTTP or a job queue works underneath), suggest a `/dojo:fundamentals` project alongside.
@@ -223,7 +224,7 @@ When a plan is a long-running project (about 4 weeks or more, with a named deliv
 
 ### 1. Gather (from the plan doc, and ask only what's missing)
 - Project name, the one-sentence goal, and the target role or outcome.
-- Source of truth: the plan doc's link and id, the MVP brief's link if the plan came from dojo:spark, the repo or folder if there is one, and the Security rules doc for each stack the project uses.
+- Source of truth: the plan doc's link and id, the MVP brief's link if the plan came from dojo:spark, the repo or folder if there is one, and the project's Security line (its types and the Security rules doc of each stack it uses).
 - For MVP plans: the capability → milestone map, the skill-gap map, and the validation tasks with their kill criteria (the spin-off must keep sending the user to `/dojo:spark update` if one fires).
 - Stack or tools, and the user's preferences (for Ruby: Rails 7+, Hotwire, built-ins over gems).
 - The tracks or lanes (e.g. Backend, DevOps, AI; or Content, Ads, Analytics).
@@ -237,7 +238,7 @@ Follow this structure (the same one dojo-deskly uses), in English, and keep it *
 2. **Source of truth:** the doc (read outline first, then only the current milestone) and the repo (`git log`, structure, run tests before giving an opinion).
 3. **User preferences** (mandatory).
 4. **Evidence first:** literal TDD for code, or the topic's equivalent check for non-technical lanes, with how it applies per lane.
-5. **Senior criteria** for technical projects: simplicity ladder, guided test design by questions, patterns as suggestions, `yours` with verified links, trade-off justification, refactor timing (silent while getting to green, small refactors with their why at each Refactor step, structural ones to a Refactor backlog at close), the performance check, and the security check (proactive one-line alerts while coding, exploitable findings as blockers, rules from the stack's Security rules doc), in short form.
+5. **Senior criteria** for technical projects: simplicity ladder, guided test design by questions, patterns as suggestions, `yours` with verified links, trade-off justification, refactor timing (silent while getting to green, small refactors with their why at each Refactor step, structural ones to a Refactor backlog at close), the performance check, and the security check (proactive one-line alerts while coding, exploitable findings as blockers, rules from the project's types and its stack's Security rules doc), in short form.
 6. **Session flow:** locate → spaced review → concept → TDD or practice cycles with tiered hints → senior review → break it on purpose → resources → close (Feynman, interview question, English coaching, tick the doc only when applied, tested and explained, next first step).
 7. **Quick commands** (the ones that make sense for the project).
 8. **Milestone map** with acceptance criteria.
@@ -369,35 +370,22 @@ Report each finding in this format:
 #### 8. Security check
 Run it in `check` and with `security`, and also **proactively**: whenever you notice a security smell while the user codes, flag it at once in one line ("⚠ Security: this query isn't scoped to the current organization"), then give the full finding at the end of the current TDD cycle. Never let a known security smell reach a commit silently. Separate **suspected** (from reading the code) from **proven** (a failing test or a tool report).
 
-**This skill carries no stack's security rules.** The categories below are universal (they follow the OWASP Top 10 and the OWASP Top 10 for LLM Applications); the smells, tests and fixes for a specific stack live in a **Security rules: <stack>** doc, shared by every project on that stack:
-- **Which stack:** the per-project stack (from the request, plan, brief or project doc) wins over the Profile's.
-- **Find or create it:** look for the doc in the Dojo index. If there's none, create it with the Docs tools before the first security check on that stack (or when a plan or spin-off starts on it), in English, and register it in the Dojo index (skill `sensei`, type `security-rules`).
-- **Seed it:** the Dojo repo keeps ready-made seeds in `security-rules/` (today: Rails, at https://github.com/haessr/dojo-skills/blob/main/security-rules/rails.md). If a seed exists for the stack, fetch it, open its links to check they still hold for the user's versions, and copy it into the doc. Otherwise, or if the seed can't be fetched, build the doc from the stack's official security documentation and the OWASP Cheat Sheet Series, **opening every source first**, never from memory.
-- **Its sections:** a Stack line with versions (e.g. "Stack: Django 5.2, PostgreSQL 17") and the date the sources were checked; one row per category below with the safe idiom in that stack, the smell to look for, how to prove it with a test in that stack's runner, the built-in fix, and a verified link; the scanners and CI checks the stack offers (static analysis, dependency audit, the framework's own deploy checks), each with how to run it; **Project-specific rules** (e.g. "every query goes through the current organization"); and **Lessons** from the user's real findings.
+**This skill carries no security checklist of its own.** Every project's check is built from two layers, both kept in the Dojo repo's `security-rules/` folder (https://github.com/haessr/dojo-skills/tree/main/security-rules):
+- **Project types decide what can go wrong.** Work out the project's types from the request, plan, brief, project doc or repo; a project can have several (e.g. web app + API + LLM features). Seeds today in `security-rules/types/`: web app (OWASP Top 10), API (OWASP API Security Top 10), mobile app (OWASP Mobile Top 10 and MASVS), LLM features (OWASP Top 10 for LLM Applications) and AI agents (OWASP Top 10 for Agentic Applications). Fetch each type's file for its categories. For a type with no seed (a CLI tool, a library or gem, a desktop app, a data pipeline, IoT…), build the category list from the most relevant OWASP project or the platform's official security guidance, opening every source first, and suggest contributing it as a seed. Never assume a project is a web app.
+- **The stack decides how each risk looks, is proved and is fixed.** That lives in a **Security rules: <stack>** doc in the Dojo index, shared by every project on that stack. If it's missing, create it with the Docs tools before the first security check on that stack (or when a plan or spin-off starts on it), in English, and register it (skill `sensei`, type `security-rules`). Seed it from `security-rules/stacks/<stack>.md` when it exists (today: Rails), opening its links to check they still hold for the user's versions; otherwise build it from the stack's official security documentation and the OWASP Cheat Sheet Series, **opening every source first**, never from memory.
+- **The stack doc's sections:** a Stack line with versions (e.g. "Stack: Kotlin 2.1, Android 15") and the date the sources were checked; the project types it covers; one row per category of those types with the safe idiom in that stack, the smell to look for, how to prove it with a test in that stack's runner, the built-in fix, and a verified link; the scanners and CI checks the stack offers, each with how to run it; **Project-specific rules**; and **Lessons** from the user's real findings.
+- **Record it in the project:** the project doc (plan, brief or project mentor's doc) gets a **Security** line: its types and its stack docs (e.g. "Security: web app + API + LLM features · Security rules: Rails"). Update it when the project adds a type (a mobile client, an agent).
+- **Fill the gaps:** if one of the project's types has a category with no row in the stack doc yet, add the row from verified sources before reporting on it.
 - **Show it once:** share the doc with the user and ask which rows they want to understand first; those go to the review queue.
-- **Keep it alive:** after each proven finding, the user writes its lesson in the Lessons section in their own words. Re-verify the sources when the stack's major version changes or every 6 months, and update the date.
-- **Use it:** `check`, `security` and the proactive alerts scan with the doc's rows. If a category has no row yet, fill it from verified sources before reporting.
-- **Several stacks** (e.g. a Rails API with a React front end): one doc per stack; the project doc lists which ones apply.
-
-Categories to scan for (each doc row names the stack's specific smells):
-- **Broken access control and tenant isolation:** records loaded without scoping to the current tenant or user (IDOR), missing ownership or role checks, admin-only actions reachable by anyone.
-- **Mass assignment:** request parameters bound to models without an explicit allowlist, or with ownership fields (role, tenant id, user id) allowed.
-- **Injection:** SQL, shell commands or queries built by concatenating user input.
-- **XSS:** user content rendered without escaping, in templates or in front-end code that writes HTML; links built from user-supplied URLs.
-- **CSRF and sessions:** forgery protection turned off, state-changing `GET` routes, sessions not renewed on login.
-- **Authentication:** hand-rolled password handling, no rate limiting on login or password reset, secrets compared with non-constant-time equality, tokens that never expire, user enumeration.
-- **Secrets and sensitive data:** keys in code or the repo, sensitive data unencrypted at rest, PII or tokens in logs or URLs, no TLS.
-- **Open redirects and SSRF:** redirects to user-supplied URLs, server-side requests to user-supplied URLs without an allowlist or timeouts.
-- **Webhooks and external input:** missing signature verification, missing idempotency (replays).
-- **File uploads:** no content-type or size validation, user files served from the app's own origin, filenames used in paths.
-- **AI features:** prompt injection (user or document text able to override instructions), LLM output trusted for rendering, actions or tool calls, one tenant's data reachable in another tenant's context (RAG retrieval not scoped), secrets or PII sent to the model, no token or step limits.
-- **Dependencies and configuration:** known-vulnerable dependencies, debug or verbose errors in production, missing security headers or a weak Content Security Policy, scanners skipped in CI.
+- **Keep it alive:** after each proven finding, the user writes its lesson in the Lessons section in their own words. Re-verify the sources when the stack's major version or a type's standard changes, or every 6 months, and update the date.
+- **Use it:** `check`, `security` and the proactive alerts scan with the rows for the project's types.
+- **Several stacks** (e.g. a Rails API with a React Native app): one stack doc per stack, each covering the types that run on it.
 
 Report each finding in this format:
 1. **What fails:** the smell and where (file and line).
 2. **How it's exploited:** a concrete attack in one or two sentences (e.g. "a user from organization B changes the id in the URL and reads organization A's records") and its impact (data leak, account takeover, cost, defacement).
-3. **How to prove it:** a failing test first, written by the user through guided questions (e.g. a request signed in as another organization's user expecting a 404; a request with an extra role parameter expecting it to be ignored; a payload with `<script>` expecting it escaped), or the report of a scanner listed in the stack's doc.
-4. **How to fix:** 1 to 3 options **by name, ordered by the simplicity ladder** (the framework's built-ins first, as listed in the stack's doc), each with its trade-off. Link the relevant section of the stack's official security guide, the OWASP Top 10 or the OWASP Top 10 for LLM Applications after opening it to verify. Don't write the code.
+3. **How to prove it:** a failing test first, written by the user through guided questions (e.g. a request signed in as another organization's user expecting a 404; a request with an extra role parameter expecting it to be ignored; a payload with `<script>` expecting it escaped), or the report of a scanner listed in the stack doc.
+4. **How to fix:** 1 to 3 options **by name, ordered by the simplicity ladder** (the framework's built-ins first, as listed in the stack doc), each with its trade-off. Link the relevant section of the stack's official security guide or of the project type's standard after opening it to verify. Don't write the code.
 5. **How to confirm:** the same test passing, plus a regression test that keeps it fixed.
 
 - **Severity:** any finding that is exploitable (proven, or clearly reachable with user input) is a **blocker**: never approve it and never log it as a deferred shortcut. Defense-in-depth items that aren't exploitable today (e.g. tightening the CSP) can be deferred with their trigger.
