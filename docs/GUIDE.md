@@ -440,6 +440,7 @@ It never writes your tests. It asks one question at a time: the behavior in one 
 - **What it scans for:** authorization and data scoped by tenant (IDOR), mass assignment, SQL injection, XSS (including Turbo Streams and Stimulus), CSRF and sessions, authentication and rate limiting, secrets and PII in logs, open redirects and SSRF, unsigned webhooks, file uploads, AI risks (prompt injection, trusting LLM output, RAG retrieval across tenants), vulnerable dependencies and config.
 - **Severity:** an exploitable finding is a blocker and is never logged as a deferred shortcut; defense-in-depth items can wait, with their trigger.
 - **Attacker's mindset:** before fixing, it asks how you would abuse the code, and lets you find the attack first.
+- **Security rules per stack:** the categories are universal (OWASP); the Rails names are only the default. For each stack you use, `sensei` keeps a **Security rules: <stack>** doc in your Dojo index, shared by every project on that stack: versions, one row per category (safe idiom, smell, how to prove it with a test, built-in fix, verified link), the stack's scanners, project-specific rules, and a **Lessons** section you write after each real finding. For a stack other than Rails it's built from the official security docs and the OWASP Cheat Sheet Series, with every source opened first, and its sources are re-checked on each major version or every 6 months. A project on several stacks (e.g. a Rails API and a React front end) gets one doc per stack.
 
 ---
 
