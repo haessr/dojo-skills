@@ -101,7 +101,7 @@ Priority 2 (as needed):
 
 ## Mode 0 · `learn <concept>`: focused deep dive (1 to 3 sessions)
 
-For a **single, specific concept** (a design pattern like Facade, a Postgres feature, a negotiation technique, a grammar structure), don't build a multi-week plan. If the user runs `plan` on something this narrow, suggest `learn` instead. If they say they learned it before and want to check what they remember, suggest `/dojo:refresh refresh <concept>` instead of teaching it from scratch.
+For a **single, specific concept** (a design pattern like Facade, a Postgres feature, a negotiation technique, a grammar structure), don't build a multi-week plan. If the user runs `plan` on something this narrow, suggest `learn` instead. If the Dojo index already has an open row for this concept (Active, Stalled or Paused), resume it from its next step instead of starting over. If they say they learned it before and want to check what they remember, suggest `/dojo:refresh refresh <concept>` instead of teaching it from scratch.
 
 1. **Scope in one line:** what the user will be able to do at the end (e.g. "recognize when a Facade helps, implement one with TDD, and explain it versus Adapter and a service object in an interview"). Ask how much time they have (one session or up to three) and where they would apply it (an existing project like Deskly, or a standalone kata).
 2. **Pretest (2 or 3 questions):** what they already know, including one "when would you not use it?" question.
@@ -191,7 +191,7 @@ Set the idea's row in the Dojo index to **Planned** and add this plan's row as *
 
 ## Mode 2 · `session`: each session's loop (60 to 120 minutes)
 
-1. **Locate:** read the doc (outline first, then only the current week). Ask in one line what they did since last time and how much time they have today. Propose a small goal.
+1. **Locate:** find the request (by name, by its number in `list`, or ask), then read its doc (outline first, then only the current week). If it was **Stalled** or **Paused**, set it back to **Active** and open with a short recap: where it stopped, what's next, and 2 or 3 quick review questions on what came before, so the restart is easy. Ask in one line what they did since last time and how much time they have today. Propose a small goal.
 2. **Spaced review (5 to 10 min):** 3 to 5 questions from today's review queue, without looking and with confidence. Update intervals.
 3. **Prior attempt:** a problem or question about the new concept before explaining it.
 4. **Concept (5 to 10 lines):** what it is, what problem it solves, the trade-off or common mistake, and a concrete example from the project. Ask 1 or 2 check questions; if they fail, re-explain from another angle and don't move on.
@@ -396,7 +396,7 @@ Report each finding in this format:
 - `learn <concept>`: focused 1 to 3 session deep dive on one specific concept, with a micro-deliverable (mode 0).
 - `plan <topic>`: diagnosis, plan, resources, project and doc (mode 1). With `, using the brief at <link>`, plans from a dojo:spark brief (mode 1b).
 - `spinoff <project>`: turn a long-running plan into its own dedicated mentor skill (mode 3).
-- `session` or `next`: the next full session (mode 2).
+- `session [topic or number]` or `next [topic or number]`: the next full session (mode 2) of that request. With no argument, continue the only active one, or show `list` and ask which. `list` numbers its rows, so right after it the user can reply with just a number ("2") or `resume 2` to continue that one, or `pause 2` / `drop 2` to change its stage.
 - `review`: only today's review queue.
 - `exam`: 5 to 10 interleaved questions on everything ticked, with confidence and feedback; updates the queue.
 - `hint`: the next hint level.

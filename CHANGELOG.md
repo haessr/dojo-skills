@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.1 (2026-11-28)
+
+- `sensei session [topic or #]`: continue a specific request; right after `list`, reply with a row number (or `resume`/`pause`/`drop <#>`). Resuming a stalled or paused request opens with a recap and warm-up questions; re-running `learn` on an open concept resumes it.
+- GUIDE: UC22, picking up where you left off.
+
 ## 2.1.0 (2026-11-28)
 
 - `spark ideas` and `spark park <idea>`: an idea pipeline with stages (Parked, Framing, Validating, Brief ready, Planned, Building, Shipped, Paused, Killed, Pivoted) kept in the Dojo index.

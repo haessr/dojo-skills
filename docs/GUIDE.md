@@ -231,7 +231,7 @@ Self-ratings stay **[claimed]** until verified. **Rusty** marks a verified skill
 
 **Session loop:** locate → spaced review → prior attempt → concept → practice with fading → apply to the project → expert review → break it on purpose → close (Feynman explanation in your learning language, interview question, language coaching, ticks, next step).
 
-**Other commands:** `list` (every learning request with its stage: Requested, Active, Stalled, Paused, Done, Spun off, Dropped), `review`, `exam`, `hint`, `check`, `resources <concept>`, `status`, `adjust`, `interview` (quick mock), `tests`, `simplify`, `patterns`, `yours`, `perf`, `tradeoffs`.
+**Other commands:** `list` (every learning request with its stage: Requested, Active, Stalled, Paused, Done, Spun off, Dropped; reply with a row number to continue it, see UC22), `session [topic or #]`, `review`, `exam`, `hint`, `check`, `resources <concept>`, `status`, `adjust`, `interview` (quick mock), `tests`, `simplify`, `patterns`, `yours`, `perf`, `tradeoffs`.
 
 **How it adapts:** software (TDD, senior review), languages (CEFR, output from day 1), marketing (real metrics, small experiments), trading (risk first, paper trading, no trade advice), new domains like logistics or health (glossary, metrics, regulation, practitioner talk; no medical advice).
 
@@ -576,6 +576,41 @@ After the interviews:
 /dojo:sensei list
 ```
 **Expect:** your ideas by stage, and your learning requests by stage with progress, stalled ones first, each with the exact command to resume. Stages change on their own: a plan from a brief marks the idea **Planned**, a spin-off marks it **Building**, a kill criterion marks it **Killed**.
+
+### UC22. Picking up where you left off
+```
+/dojo:sensei list
+```
+```
+> Your learning requests
+>
+> | # | Request | Type | Stage | Progress | Last session | Next step |
+> |---|---|---|---|---|---|---|
+> | 1 | Learn Go for backend services | plan | 🐢 Stalled | 4/12 | 16 days ago | Week 3: goroutines and channels |
+> | 2 | Postgres row locking | learn | ▶ Active | 5/8 | 2 days ago | Break it on purpose: two workers |
+> | 3 | Logistics fundamentals | plan | ⏸ Paused | 2/10 | Oct 30 | Revisit Dec 15 |
+> | 4 | Facade pattern | learn | ✅ Done | 8/8 | Nov 20 | Re-test due Dec 4 |
+>
+> "Learn Go" has been stalled for 16 days. Resume, pause or drop it?
+```
+Reply with just the number of the one you want to continue:
+```
+1
+```
+```
+> Resuming "Learn Go for backend services" (back to ▶ Active).
+> Where you stopped: week 3, after the worker pool exercise.
+> Next: goroutines and channels.
+> Warm-up, no notes: what does `go func()` return, and how would you wait for 10 goroutines to finish?
+```
+**Expect:** a short recap, 2 or 3 warm-up questions on what came before, then the normal session (concept, practice, project, review, close), and the row updated at the end.
+
+Other ways to get there:
+- `/dojo:sensei session 2` or `/dojo:sensei session Postgres row locking`: go straight to that request.
+- `/dojo:sensei session`: continues the only active request, or shows the list and asks.
+- `/dojo:sensei learn Postgres row locking`: if that `learn` is already open, it resumes from its next step instead of starting over.
+- `pause 3` or `drop 3` right after `list`: change a stage without opening a session.
+- `/dojo:hub`: if you don't know which one to pick, the hub recommends one based on your time, deadlines and gaps.
 
 ---
 

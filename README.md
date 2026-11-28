@@ -105,7 +105,7 @@ This README writes commands the Claude Code way (`/dojo:sensei`); on claude.ai, 
    /dojo:spark idea A tool that helps small restaurants predict ingredient orders
    ```
 
-Every command is listed in [Commands](#commands), with sample sessions in [Examples](#examples). The full guide, with the shared concepts and 21 use cases, is in **[docs/GUIDE.md](docs/GUIDE.md)**.
+Every command is listed in [Commands](#commands), with sample sessions in [Examples](#examples). The full guide, with the shared concepts and 22 use cases, is in **[docs/GUIDE.md](docs/GUIDE.md)**.
 
 ---
 
@@ -186,7 +186,7 @@ Self-ratings stay **[claimed]** until verified. **Rusty** marks a verified skill
 | `learn <concept>` | Focused deep dive in 1 to 3 sessions, with a micro-deliverable |
 | `plan <topic>` | Multi-week plan: diagnosis, pretest, topic map, verified resources, deliverable project, plan doc |
 | `plan <MVP>, using the brief at <link>` | Build-and-learn plan from a `spark` brief: technical breakdown, skill-gap map, walking skeleton first |
-| `session` / `next` | The next session: review → prior attempt → concept → practice → project → review → close |
+| `session [topic or #]` / `next` | The next session of a request: review → prior attempt → concept → practice → project → review → close. Right after `list`, reply with just a number to continue that row |
 | `spinoff <project>` | Turn a long plan into a dedicated `dojo-<project>` mentor skill |
 | `review` | Today's spaced review only |
 | `exam` | 5 to 10 mixed questions on everything ticked |
@@ -377,7 +377,7 @@ It won't write the fix: you do, in a new TDD cycle.
 /dojo:spark ideas
 /dojo:sensei list
 ```
-**Expect:** two tables. Ideas by stage (e.g. "📄 Brief ready since Nov 3, never handed off: next `/dojo:sensei plan ..., using the brief at <link>`"), and learning requests by stage with progress (e.g. "🐢 Stalled 16 days: Learn Go, 4/12, resume with `/dojo:sensei session`"). Stages update on their own as you go: planning a brief marks the idea Planned, a spin-off marks it Building, a kill criterion marks it Killed. `/dojo:hub status` shows both at once, and the weekly retro asks you to resume, pause or drop anything stalled.
+**Expect:** two tables. Ideas by stage (e.g. "📄 Brief ready since Nov 3, never handed off: next `/dojo:sensei plan ..., using the brief at <link>`"), and learning requests by stage with progress (e.g. "🐢 Stalled 16 days: Learn Go, 4/12, resume with `/dojo:sensei session`"). Stages update on their own as you go: planning a brief marks the idea Planned, a spin-off marks it Building, a kill criterion marks it Killed. `/dojo:hub status` shows both at once, and the weekly retro asks you to resume, pause or drop anything stalled. To continue one, reply to `list` with its number (e.g. `1`), or run `/dojo:sensei session <topic or #>`; it opens with a short recap and warm-up questions.
 
 ### Seeing your progress
 ```
