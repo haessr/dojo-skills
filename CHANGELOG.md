@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.2.0 (2026-11-28)
+
+- `sensei`: a security check (section 8) with the same shape as the performance check: what fails, how it's exploited, how to prove it with a failing test, how to fix (built-ins first, verified links), how to confirm. It scans for tenant scoping (IDOR), mass assignment, injection, XSS, CSRF, authentication and rate limiting, secrets and PII, open redirects and SSRF, webhooks, uploads, AI risks and config.
+- Security smells are flagged proactively in one line while the user codes; exploitable findings are blockers and are never deferred.
+- New `security` command in `sensei` and project mentors; `check` now runs the security check; spin-offs inherit it.
+- `examples/dojo-deskly`: the security check, with Deskly's hot spots by month.
+- Docs: README (commands and a sample security finding), GUIDE (security findings in section 6), website.
+
 ## 2.1.4 (2026-11-28)
 
 - Website: a one-page site in `docs/index.html`, published with GitHub Pages at https://haessr.github.io/dojo-skills/.

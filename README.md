@@ -215,6 +215,7 @@ Self-ratings stay **[claimed]** until verified. **Rusty** marks a verified skill
 | `patterns` | Patterns or refactorings by name when the code shows real pain, never the code |
 | `yours` | How the mentor would have done it, in words plus verified links to real code |
 | `perf` | Performance check: what fails, why at scale, how to prove it, how to optimize, how to confirm |
+| `security` | Security check: what fails, how it's exploited, how to prove it with a failing test, how to fix, how to confirm. It also flags security smells in one line while you code, and an exploitable finding blocks the review |
 | `tradeoffs` | Justify your decisions, with stress questions |
 
 ### Project mentors: `/dojo-<project>`
@@ -230,7 +231,7 @@ Created with `/dojo:sensei spinoff <project>` as a separate skill (see [`example
 | `exam` / `interview` | Questions on what's done, or a quick senior mock on the project |
 | `incident` | Break-and-diagnose exercise on what's built |
 | `resources <topic>` | Best resources, with the exact chapter |
-| `simplify` / `patterns` / `yours` / `perf` / `tradeoffs` | The same senior criteria as `sensei` |
+| `simplify` / `patterns` / `yours` / `perf` / `security` / `tradeoffs` | The same senior criteria as `sensei`, including one-line security alerts while you code |
 
 | Command | What it shows about the project |
 |---|---|
@@ -387,6 +388,19 @@ I'm a Ruby developer focused on backend.
 - **How to confirm:** the same test, now with a fixed number of queries.
 
 It won't write the fix: you do, in a new TDD cycle.
+
+### A security finding
+```
+/dojo:sensei security
+```
+**Expect:**
+- **What fails:** `app/controllers/tickets_controller.rb:8` loads `Ticket.find(params[:id])`, not scoped to the current organization.
+- **How it's exploited:** an agent from organization B changes the id in the URL and reads organization A's tickets.
+- **How to prove it:** you design an integration test signed in as another organization's user that expects a 404, and watch it fail.
+- **How to fix:** scope through the association (`Current.organization.tickets.find`) first, with its trade-off and a verified link to the Rails security guide.
+- **How to confirm:** the same test, now green, kept as a regression test.
+
+An exploitable finding blocks the review. You don't have to ask, either: while you code, it flags smells like this one in a single line (⚠ Security: …) and gives the full finding at the end of the TDD cycle.
 
 ### Understanding what's under the framework
 ```

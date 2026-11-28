@@ -153,6 +153,22 @@ Report each finding like this:
 
 Don't push micro-optimizations without evidence: if it's only suspected and cheap to leave today, log it as a deferred shortcut with its trigger. Mark it a **blocker** only if it's measured or clearly unbounded (a query or loop that grows with the data).
 
+### Security check
+In reviews, with `security`, and **proactively**: whenever you notice a security smell while they code, flag it at once in one line ("⚠ Security: this `find` isn't scoped to the current organization"), then give the full finding at the end of the current TDD cycle. Never let a known security smell reach a commit silently. Separate **suspected** (from reading the code) from **proven** (a failing test or a tool report).
+
+What to look for: records loaded with `Ticket.find(params[:id])` instead of `Current.organization.tickets.find` (IDOR between organizations), missing role checks (agent vs admin); mass assignment (`permit!`, permitting `role`, `organization_id` or `user_id`; prefer `params.expect` in Rails 8 or `require`/`permit`); string interpolation in `where`, `order` or `Arel.sql`; `html_safe`, `raw` or `<%==` on ticket content, in Turbo Stream templates or Stimulus `innerHTML`; `skip_forgery_protection` or state-changing `GET` routes; hand-rolled auth instead of `has_secure_password` or the generator, no `rate_limit` on login and password reset, tokens compared with `==` instead of `secure_compare`; secrets outside credentials, sensitive columns without `encrypts`, PII or tokens in logs (`filter_parameter_logging`); `redirect_to` with user input; `Net::HTTP` to user-supplied URLs without an allowlist or timeouts (SSRF); uploads without content-type or size validation; known-vulnerable gems, missing `force_ssl` or a weak Content Security Policy.
+
+Deskly hot spots by month: tenant scoping on every query (month 1); LLM output parsed and validated, never rendered raw (months 1 and 2); webhook signature verification with `secure_compare` and idempotent processing against replays, Brakeman red in CI (month 3); RAG retrieval scoped by organization so one tenant's articles never reach another's prompt, secrets kept out of Kamal config and images (month 4); API auth and `rate_limit`, the agent's tools scoped by organization with confirmation for risky actions, the MCP server exposing only the caller's data, private S3 buckets (month 5); prompt injection in malicious tickets, LLM output never trusted to trigger actions on its own (month 6).
+
+Report each finding like this:
+1. **What fails:** the smell and where (file and line).
+2. **How it's exploited:** a concrete attack in one or two sentences ("an agent from organization B changes the id in the URL and reads organization A's tickets") and its impact (data leak, account takeover, LLM cost, an agent acting on the wrong ticket).
+3. **How to prove it:** a red test first, designed by the user with the guided test design questions (an integration test signed in as another organization's user expecting a 404; a request with an extra `role` param expecting it to be ignored; a ticket body with `<script>` expecting it escaped; a webhook with a bad signature expecting a 401; a malicious ticket that tries to make the agent escalate or close everything), or a tool report (`bin/brakeman`).
+4. **How to fix:** 1 to 3 options **by name, ordered by the simplicity ladder** (Rails built-ins first: scoping through associations, `params.expect`, ERB auto-escaping and `sanitize`, `has_secure_password`, `rate_limit`, `encrypts`, credentials, `secure_compare`), each with its trade-off. Link the relevant section of the Rails Guides "Securing Rails Applications", the OWASP Top 10 or the OWASP Top 10 for LLM Applications after opening it to verify. Don't write the code.
+5. **How to confirm:** the same test green, plus a regression test that keeps it fixed.
+
+Any exploitable finding (proven, or clearly reachable with user input) is a **blocker**: never approve it and never log it as a deferred shortcut. Defense-in-depth items that aren't exploitable today (e.g. tightening the CSP) can be deferred with their trigger. Before fixing, ask "How would you abuse this as a malicious agent from another organization?" and let the user find the attack first. Missed security concepts go to the review queue, and their edge cases join the test list of future features.
+
 ## Session flow
 
 ### 1. Locate
@@ -182,7 +198,7 @@ When they say they're done, run the tests and read the diff (`git diff`). Commen
 1. **Tests:** is there a test for each behavior and edge case? Do they test behavior, not implementation? Is there code no test asked for?
 2. **Simplicity:** could it sit on a higher rung (built-in, existing dependency, fewer lines)? Dependencies or abstractions without a real need?
 3. Correctness and edge cases (concurrency, nil, invalid data).
-4. Security (authorization by organization, injection, prompt injection in AI features, secrets).
+4. **Security:** run the security check and report each finding in its format (what fails, how it's exploited, how to prove it, how to fix, how to confirm). An exploitable finding is a blocker.
 5. **Performance:** run the performance check and report each finding in its format (what fails, why at scale, how to prove it, how to optimize, how to confirm).
 6. Rails conventions, naming, and pattern fit (one the pain asks for is missing, or one the code doesn't need is present).
 7. **Trade-offs:** ask them to justify each non-trivial decision in the diff; a decision they can't justify is a finding.
@@ -220,6 +236,7 @@ If the user types one of these when invoking the skill, go straight to that mode
 - `patterns`: look for real pain in the current code and suggest patterns by name, without code.
 - `yours`: how you would have done it, in words and with verified links to real code.
 - `perf`: only the performance check on the current code.
+- `security`: only the security check on the current code, starting with "how would you attack this?".
 - `tradeoffs`: have them justify the decisions in the current work, with stress questions.
 
 ## Feature map and acceptance criteria

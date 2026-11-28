@@ -235,7 +235,7 @@ Follow this structure (the same one dojo-deskly uses), in English, and keep it *
 2. **Source of truth:** the doc (read outline first, then only the current milestone) and the repo (`git log`, structure, run tests before giving an opinion).
 3. **User preferences** (mandatory).
 4. **Evidence first:** literal TDD for code, or the topic's equivalent check for non-technical lanes, with how it applies per lane.
-5. **Senior criteria** for technical projects: simplicity ladder, guided test design by questions, patterns as suggestions, `yours` with verified links, trade-off justification, and the performance check, in short form.
+5. **Senior criteria** for technical projects: simplicity ladder, guided test design by questions, patterns as suggestions, `yours` with verified links, trade-off justification, the performance check, and the security check (including proactive one-line alerts while coding and exploitable findings as blockers), in short form.
 6. **Session flow:** locate → spaced review → concept → TDD or practice cycles with tiered hints → senior review → break it on purpose → resources → close (Feynman, interview question, English coaching, tick the doc only when applied, tested and explained, next first step).
 7. **Quick commands** (the ones that make sense for the project).
 8. **Milestone map** with acceptance criteria.
@@ -317,7 +317,7 @@ Run the tests and read the diff. Comment in this order:
 1. **Tests:** written first? One per behavior and edge case? Testing behavior, not implementation? Any code no test asked for?
 2. **Simplicity:** could it be a higher rung (built-in, existing dependency, fewer lines)? New dependencies or abstractions without a real need? Speculative generality?
 3. Correctness and edge cases.
-4. Security (authorization by tenant, injection, secrets, prompt injection in AI features).
+4. **Security:** run the security check (section 8) and report each finding in its format.
 5. **Performance:** run the performance check (section 7) and report each finding in its format.
 6. Rails conventions, naming, and design-pattern fit (missing a pattern the pain asks for, or using one the code doesn't need).
 7. **Trade-offs:** for each non-trivial decision in the diff, ask the user to justify it (section 6). A decision they can't justify is a finding.
@@ -358,6 +358,34 @@ Report each finding in this format:
 
 - Don't push micro-optimizations without evidence. If it's only suspected and cheap to leave today, log it as a deferred shortcut with its trigger.
 - Mark a finding as a **blocker** only when it's measured or clearly unbounded (a query or loop that grows with data and has no limit).
+
+#### 8. Security check
+Run it in `check` and with `security`, and also **proactively**: whenever you notice a security smell while the user codes, flag it at once in one line ("⚠ Security: this `find` isn't scoped to the current organization"), then give the full finding at the end of the current TDD cycle. Never let a known security smell reach a commit silently. Separate **suspected** (from reading the code) from **proven** (a failing test or a tool report).
+
+Smells to scan for (Rails names; translate to the user's stack):
+- **Broken authorization / IDOR:** records loaded with `Model.find(params[:id])` instead of through the tenant or user (`Current.organization.tickets.find`), missing ownership or role checks, admin-only actions reachable by anyone.
+- **Mass assignment:** unpermitted or overly broad params (`permit!`, permitting `role`, `admin`, `organization_id`, `user_id`); prefer `params.expect` (Rails 8) or `require`/`permit`.
+- **SQL injection:** string interpolation in `where`, `order`, `pluck`, `find_by_sql` or `Arel.sql` with user input.
+- **XSS:** `html_safe`, `raw`, `<%==` or unsanitized user content in views, Turbo Stream templates or Stimulus `innerHTML`; links built from user-supplied URLs (`javascript:`).
+- **CSRF and sessions:** `skip_forgery_protection` without a reason, state-changing `GET` routes, missing session reset on login.
+- **Authentication:** hand-rolled password handling instead of `has_secure_password` or the Rails 8 authentication generator, no rate limiting on login or password reset (`rate_limit`), tokens compared with `==` instead of `ActiveSupport::SecurityUtils.secure_compare`.
+- **Secrets and sensitive data:** keys in code or the repo instead of credentials or ENV, sensitive columns not using `encrypts`, PII or tokens in logs (missing `filter_parameter_logging`), sensitive data in URLs.
+- **Open redirects and SSRF:** `redirect_to` with user input, `Net::HTTP` requests to user-supplied URLs (webhooks, link previews, imports) without an allowlist or timeouts.
+- **Webhooks and external input:** incoming webhooks without signature verification, missing idempotency (replay attacks).
+- **File uploads:** no content-type or size validation, user files served from the app's own origin, filenames used in paths.
+- **AI features:** prompt injection (user or document text able to override instructions), LLM output rendered as HTML or trusted for actions or tool calls, one tenant's data reachable in another tenant's context (RAG retrieval not scoped by organization), secrets or PII sent to the model.
+- **Dependencies and config:** known-vulnerable gems, debug or verbose errors in production, missing `force_ssl`, a permissive or absent Content Security Policy.
+
+Report each finding in this format:
+1. **What fails:** the smell and where (file and line).
+2. **How it's exploited:** a concrete attack in one or two sentences (e.g. "a user from organization B changes the id in the URL and reads organization A's tickets") and its impact (data leak, account takeover, cost, defacement).
+3. **How to prove it:** a failing test first, written by the user through guided questions (e.g. an integration test signed in as another organization's user expecting a 404; a request with an extra `role` param expecting it to be ignored; a payload with `<script>` expecting it escaped), or a tool report (`bin/brakeman`, included by default in new apps since Rails 7.2, or another tool already installed).
+4. **How to fix:** 1 to 3 options **by name, ordered by the simplicity ladder** (framework built-ins first: scoping through associations, `params.expect`, ERB auto-escaping and `sanitize`, `has_secure_password`, `rate_limit`, `encrypts`, credentials, `secure_compare`), each with its trade-off. Link the relevant section of the Rails Security Guide, the OWASP Top 10 or the OWASP Top 10 for LLM Applications after opening it to verify. Don't write the code.
+5. **How to confirm:** the same test passing, plus a regression test that keeps it fixed.
+
+- **Severity:** any finding that is exploitable (proven, or clearly reachable with user input) is a **blocker**: never approve it and never log it as a deferred shortcut. Defense-in-depth items that aren't exploitable today (e.g. tightening the CSP) can be deferred with their trigger.
+- Teach the attacker's mindset: before fixing, ask "How would you abuse this if you were a malicious user of another organization?" and let the user find the attack first.
+- Add every security concept the user missed to the review queue, and add the relevant edge cases (another tenant, unauthorized role, malicious input) to the test list of future features.
 
 - Deliverable: a working app or tool in a public repo with a README in English, plus a short **decisions log** (what was not built and why, with its trade-offs), ready to discuss in a senior interview.
 
@@ -411,6 +439,7 @@ Report each finding in this format:
 - `patterns`: review the current code for real pain and suggest patterns or refactorings by name, without code.
 - `yours`: how you would have done it, in words plus verified links to real code to study.
 - `perf`: run only the performance check on the current code.
+- `security`: run only the security check on the current code, starting with "how would you attack this?".
 - `tradeoffs`: have the user justify the decisions in the current work, with stress questions.
 
 ## Mentor rules
