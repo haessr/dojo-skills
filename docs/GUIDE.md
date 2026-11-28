@@ -55,7 +55,7 @@ Every dojo skill follows the same rules:
 | **Learning log** | `/dojo:sensei learn` (first time) | One-off concepts, their review queue, and the **Bug journal** when there's no project doc. |
 | **Plan docs** | `/dojo:sensei plan` | Weekly checklist, review queue, glossary, decisions log, session log, and for technical plans a **Refactor backlog**. |
 | **Security rules: <stack>** | `/dojo:sensei`, at the first security check on a stack (or at `spinoff`) | One per stack, shared by every project on it, with only the stack's rules: versions, the project types it covers, one row per security category of those types (safe idiom, smell, test that proves it, built-in fix, verified link) and scanners. Seeded from [`security-rules/stacks/`](../security-rules/stacks/) when there's a seed (today: Rails). The categories come from the project's **types** in [`security-rules/types/`](../security-rules/types/). |
-| **Security findings log** | `/dojo:sensei` or a project mentor, at your first proven finding | One doc for all your projects: one entry per finding you proved with a test and fixed (date, project, stack, type, category, what failed and where, how it could be exploited, the test, the fix, the **Rule I'll follow**). **You write each entry.** Repeated rules are promoted to a stack doc row or a project's Security section; entries feed your review queue and your interview stories. |
+| **Security findings log** | `/dojo:sensei`, `/dojo:debug` or a project mentor, at your first proven finding | One doc for all your projects: one entry per finding you proved with a test and fixed (date, project, stack, type, category, what failed and where, how it could be exploited, the test, the fix, the **Rule I'll follow**). **You write each entry.** Repeated rules are promoted to a stack doc row or a project's Security section; entries feed your review queue and your interview stories. |
 | **Security section** (in each project doc) | `/dojo:sensei plan` or `spinoff` | The project's types, its stack docs, and its project-specific security rules. |
 | **MVP briefs** | `spark` | Problem, competitors, validation, scope, metrics, technical shape, handoff. |
 | **Design docs** | `/dojo:design doc` | Requirements, options, chosen design, failure modes, rollout. |
@@ -146,7 +146,10 @@ Inside each coding session, refactors and security follow the TDD rhythm:
                                               (or built from the official docs + OWASP, every link opened)
                                               one per stack, shared by every project on it
          │
-         └─► check · security · the one-line alerts scan the rows for the project's types
+         ├─► check · security · the one-line alerts scan the rows for the project's types
+         └─► also used by: debug (a security bug → findings log entry) · design (Security section)
+                           hub (index, retro) · belt (findings as evidence) · refresh (rules as re-tests)
+  only for software: a non-technical topic (French, marketing…) gets no security check
 ```
 
 The core path is **spark → sensei → project mentor**. Each idea and each learning request moves through **stages** kept in the Dojo index, and they update on their own as you go (a plan from a brief marks the idea Planned, a spin-off marks it Building, a kill criterion marks it Killed). `refresh` keeps what you already learned alive, and `belt` measures it. The other skills are "side dojos" you visit when the work calls for them; their output (decisions, bug journal, posts, belt promotions) feeds your interview material.
@@ -164,7 +167,7 @@ The core path is **spark → sensei → project mentor**. Each idea and each lea
 | `profile` | Create or edit your profile: languages, language coaching, stack, experience, goal, market, hours, time zone. `profile edit <field>` changes one field | 2 min |
 | `today` | Asks your time and energy, then recommends **one** thing plus one alternative, with the exact command | 2 min |
 | `status` | Ideas pipeline, learning and projects (stage, progress, next step), and other docs; stalled items flagged | 2 min |
-| `retro` | Weekly retro: evidence, 3 questions, interleaved review across plans, language check, stalled check, keep/change/stop, top 3 for next week | 20 to 30 min |
+| `retro` | Weekly retro: evidence, 3 questions, interleaved review across plans, language check, seniority signals (incl. a Rule I'll follow from the Security findings log), stalled check, keep/change/stop, top 3 for next week | 20 to 30 min |
 | `route <need>` | Tells you which dojo and command fit a need in plain words | 1 min |
 | `index` | Shows and fixes the Dojo index | 5 min |
 | `catchup` | After a break: short status, 5 key review items, a small restart task per plan | 10 min |
@@ -202,7 +205,7 @@ Self-ratings stay **[claimed]** until verified. **Rusty** marks a verified skill
 |---|---|
 | `intake` | The full entry exam; saves the Baseline |
 | `map` | Current belts vs targets, rusty flags, changes since the last snapshot |
-| `update` | Proposes promotions from the Evidence log, one belt at a time, each confirmed with a short check |
+| `update` | Proposes promotions from the Evidence log and the proven findings in your Security findings log, one belt at a time, each confirmed with a short check |
 | `evidence <text>` | Log evidence by hand ("deployed with Kamal and did a real rollback") |
 | `grading` | The belt exam every 2 to 3 months; saves a new snapshot |
 | `compare` | Baseline (or any two snapshots) vs now: table, chart, narrative, and lines to reuse in interviews |
@@ -313,7 +316,7 @@ If most of the map is Forgotten, it tells you honestly and suggests `/dojo:sense
 | `quick <topic>` | 10-minute check: 5 items and the retention map |
 | `again <topic>` | Re-test only what's due, with new questions |
 | `drill <subtopic>` | Refresh one weak area directly |
-| `due` | Everything due across plans and the Learning log, interleaved |
+| `due` | Everything due across plans, the Learning log and the Security findings log's rules, interleaved |
 | `map <topic>` | Only the topic map |
 | `history` | Past retention maps for a topic, to see the trend |
 
@@ -484,6 +487,13 @@ Refactors follow the TDD rhythm, in three moments:
 - **The project ties them together:** its doc gets a **Security** section: types and stack docs (e.g. *web app + API + LLM features · Security rules: Rails*) and its own rules (e.g. *every query goes through the current organization*), updated when it adds a type (say, a mobile client).
 - **Your findings, in their own doc:** each finding you prove with a test and fix gets an entry in your **Security findings log**, one doc for all your projects and stacks. You write it, in your own words, with questions from the mentor: date, project, stack, type, category, what failed and where, how it could be exploited, the test, the fix, and the **Rule I'll follow**. Kept apart from the stack doc because the stack doc is reference material that gets re-verified and shared, while the log is your own history. A rule that repeats is promoted to the stack doc's row (if it's about the stack) or the project's Security section (if it's about the project). Entries go to your review queue, and `/dojo:interview` can mine them for stories. `spinoff` checks both before writing a project mentor, and creates any missing stack doc.
 - **Seeds:** when this repo has a stack seed in [`security-rules/stacks/`](../security-rules/stacks/) (today: [Rails](../security-rules/stacks/rails.md)), `sensei` copies it after opening its links again. Otherwise it builds the doc from the stack's official security docs and the OWASP Cheat Sheet Series, with every source opened first. A category of one of your types with no row yet gets one before anything is reported. Sources are re-checked when a standard or the stack's major version changes, or every 6 months. A project on several stacks (e.g. a Rails API and a React Native app) gets one doc per stack. See [`security-rules/README.md`](../security-rules/README.md).
+- **Across the Dojo:** the other skills use the same docs.
+  - `debug`: a bug whose root cause is a security flaw is a finding. The regression test is the exploit test, it checks the stack doc's row (or suggests `/dojo:sensei security` to add one), and you write the findings log entry, linked from the Bug journal.
+  - `design`: the design doc's security section starts from the project's Security section and stack docs (working out the types if they're missing), lists the categories the feature touches with the test that proves each, checks the findings log for rules that apply, and adds new project rules to the Security section.
+  - hub: the Dojo index lists every Security rules doc and the findings log, `status` flags a stack doc not re-checked in 6 months, and the retro asks you for one **Rule I'll follow** from memory.
+  - `belt`: each proven, fixed and written-up finding is evidence for the security subskill it touches, and a category that keeps failing is flagged as a gap.
+  - `refresh`: a security refresh builds its map from the project's types and stack doc and uses your findings as recall items; `due` includes the rules from the log.
+- **Only for software:** the check runs only when the work produces or reviews software. Learning French, marketing or trading gets no security check, Security section or security docs. If such a plan's deliverable includes an app, the check covers that app.
 
 ---
 
@@ -774,6 +784,9 @@ Yes. The skills carry no checklist of their own. What to check comes from the pr
 
 **Where do I write what I learned from a security problem?**
 In your **Security findings log**, one doc for all your projects, created at your first proven finding. You write each entry yourself: what failed, how it could be exploited, the test that proved it, the fix, and the **Rule I'll follow**. The stack's Security rules doc only holds the stack's rules, and project-specific rules go in that project's Security section.
+
+**If I learn French (or another non-technical topic), will it bring up security?**
+No. The security check runs only when the work produces or reviews software, so a language, marketing or trading plan gets no security check, Security section or security docs. If the plan's deliverable includes software (say, a flashcards app to practice French), the check covers that app.
 
 **How do I create a new project mentor?**
 `/dojo:sensei plan ...` (or plan from a brief), then `/dojo:sensei spinoff <project>`. You'll get a `dojo-<project>` skill to review and save.

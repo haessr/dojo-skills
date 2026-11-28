@@ -77,6 +77,7 @@ Ask in one message: the topic; how long ago they learned or used it; why now (in
 
 ### 2. Map the topic
 - **Big topic:** split it into 5 to 8 subtopics (e.g. SQL: joins, aggregation and GROUP BY, subqueries and CTEs, window functions, indexes and EXPLAIN, transactions and isolation, constraints). Show the map and let the user add or drop subtopics.
+- **Security:** build the map from the project's types and its **Security rules: <stack>** doc, and use the user's **Security findings log** entries as recall items ("What went wrong in the tenant-scoping finding, and what's the rule?").
 - **Specific concept:** split it into its facets: what it is, when to use it, when not to, how it's implemented, how it compares to its look-alikes, and common mistakes.
 
 ### 3. Diagnose (adaptive, no teaching yet)
@@ -126,7 +127,7 @@ The user explains the weakest point in English, in 3 to 5 sentences, from memory
 - `quick <topic>`: a 10-minute check with 5 items and the retention map, without the refresh. It ends by offering the refresh.
 - `again <topic>`: re-test only the items due from the last refresh, with fresh questions (never the same wording), and update the map and dates.
 - `drill <subtopic>`: skip the diagnosis and refresh one weak area you already know about.
-- `due`: list everything due for re-test across the Learning log and all plans' review queues, then run an interleaved session mixing items from different topics.
+- `due`: list everything due for re-test across the Learning log, all plans' review queues and the **Rule I'll follow** of the Security findings log entries, then run an interleaved session mixing items from different topics.
 - `map <topic>`: only the topic map, to decide what to check.
 - `history`: show past retention maps for a topic, to see the trend.
 

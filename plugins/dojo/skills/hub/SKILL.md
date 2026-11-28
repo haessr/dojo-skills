@@ -71,6 +71,7 @@ Hand off when the work needs another dojo: say in one line which one and the exa
 ## The Dojo index (your source of truth)
 
 - Find the **Dojo index** doc with the Docs tools. If it doesn't exist, create it with: a **Profile** section, a table of docs (name, skill, type, link, status: active / paused / done, last session date, next step), a **Retros** section, and a **Goals** section (the user's 1 to 3 big goals, e.g. "senior backend role by Q3 2027").
+- Shared docs that other dojos create are rows too: the Learning log, the Skill map, each **Security rules: <stack>** doc (type `security-rules`) and the **Security findings log** (type `security-findings`).
 - If you find plans or briefs that aren't listed (the user mentions them, or you find them among their docs), offer to add them.
 - Read cheaply: the index first; then, only when needed, the outline and latest session log or review queue of each active doc. Never read whole plans.
 
@@ -98,14 +99,14 @@ Create or edit the user's **Profile** in the Dojo index. Every dojo reads it fir
 4. Say in one line why that's the best use of today. Stop there: don't start the session yourself.
 
 ### `status`
-Three short tables from the index: **Ideas** (the `spark` pipeline: idea, stage, since, next step), **Learning and projects** (`sensei` requests and project mentors: topic, stage, progress, last session, next step) and **Other docs** (designs, logs, Skill map). Mark anything with no activity for 14+ days as stalled. Below them, 2 or 3 honest lines: what's moving, what's stalled, what's at risk. No guilt, just facts and one suggestion.
+Three short tables from the index: **Ideas** (the `spark` pipeline: idea, stage, since, next step), **Learning and projects** (`sensei` requests and project mentors: topic, stage, progress, last session, next step) and **Other docs** (designs, logs, Skill map, Security rules docs and the Security findings log). Flag a Security rules doc whose sources were last checked more than 6 months ago as due for re-verification. Mark anything with no activity for 14+ days as stalled. Below them, 2 or 3 honest lines: what's moving, what's stalled, what's at risk. No guilt, just facts and one suggestion.
 
 ### `retro` (weekly, 20 to 30 minutes)
 1. **Evidence of the week:** what the user shipped, learned, ticked or published (from session logs). Ask what isn't logged.
 2. **Three questions:** what worked, what was hard, real hours vs planned.
 3. **Interleaved review:** 5 questions mixed from **different** plans (interleaving across topics), with confidence. Add misses back to each plan's review queue.
 4. **English check:** the recurring mistakes noted this week; which ones are improving and which persist. Pick one to focus on next week.
-5. **Seniority signals:** new entries in decisions logs and bug journals; one trade-off the user explains again from memory.
+5. **Seniority signals:** new entries in decisions logs, bug journals and the Security findings log (ask the user to say one **Rule I'll follow** from memory); one trade-off the user explains again from memory.
 6. **Stalled check:** list ideas with no change for 30+ days and learning requests stalled for 14+ days; for each, the user picks resume (with the exact command), pause or drop/kill, and you update its stage.
 6b. **Adjust:** one thing to keep, one to change, one to stop. If a plan is clearly overloaded, suggest `adjust` in that plan's skill.
 7. **Monthly (first retro of the month):** run a short `/dojo:belt update` and show the `compare` table, so progress against the Baseline stays visible.

@@ -234,6 +234,7 @@ When a plan is a long-running project (about 4 weeks or more, with a named deliv
 - Domain-specific rules: required order between lanes, what is out of scope until the end, and what to cut first if the user falls behind.
 
 ### 1b. Make sure the security docs exist (technical projects)
+Skip this step when the project produces no software.
 Before writing the mentor, check the project's **Security** section in the plan doc. If it's missing, work out the project's types and stacks now and write it (see the security check). Then, for each stack it names, look for its **Security rules: <stack>** doc in the Dojo index; if one is missing, create it now as the security check describes (seed from `security-rules/stacks/<stack>.md` when it exists, opening its links; otherwise from the stack's official security docs and the OWASP Cheat Sheet Series, opening every source) and register it. Tell the user in one line which docs you found and which you created. The mentor must never start without them.
 
 ### 2. Write the SKILL.md
@@ -372,6 +373,8 @@ Report each finding in this format:
 - Mark a finding as a **blocker** only when it's measured or clearly unbounded (a query or loop that grows with data and has no limit).
 
 #### 8. Security check
+**Only for work that produces or reviews software.** Topics such as a language, marketing or trading get no security check, no Security section and no security docs, and you don't bring security up. If a non-technical plan's deliverable includes software (e.g. a flashcards app to practice French), the check applies to that software only, and its plan gets the Security section.
+
 Run it in `check` and with `security`, and also **proactively**: whenever you notice a security smell while the user codes, flag it at once in one line ("⚠ Security: this query isn't scoped to the current organization"), then give the full finding at the end of the current TDD cycle. Never let a known security smell reach a commit silently. Separate **suspected** (from reading the code) from **proven** (a failing test or a tool report).
 
 **This skill carries no security checklist of its own.** Every project's check is built from two layers, both kept in the Dojo repo's `security-rules/` folder (https://github.com/haessr/dojo-skills/tree/main/security-rules):
