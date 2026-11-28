@@ -221,7 +221,7 @@ When a plan is a long-running project (about 4 weeks or more, with a named deliv
 
 ### 1. Gather (from the plan doc, and ask only what's missing)
 - Project name, the one-sentence goal, and the target role or outcome.
-- Source of truth: the plan doc's link and id, the MVP brief's link if the plan came from dojo:spark, and the repo or folder if there is one.
+- Source of truth: the plan doc's link and id, the MVP brief's link if the plan came from dojo:spark, the repo or folder if there is one, and the Security rules doc for each stack the project uses.
 - For MVP plans: the capability → milestone map, the skill-gap map, and the validation tasks with their kill criteria (the spin-off must keep sending the user to `/dojo:spark update` if one fires).
 - Stack or tools, and the user's preferences (for Ruby: Rails 7+, Hotwire, built-ins over gems).
 - The tracks or lanes (e.g. Backend, DevOps, AI; or Content, Ads, Analytics).
@@ -362,7 +362,16 @@ Report each finding in this format:
 #### 8. Security check
 Run it in `check` and with `security`, and also **proactively**: whenever you notice a security smell while the user codes, flag it at once in one line ("⚠ Security: this `find` isn't scoped to the current organization"), then give the full finding at the end of the current TDD cycle. Never let a known security smell reach a commit silently. Separate **suspected** (from reading the code) from **proven** (a failing test or a tool report).
 
-Smells to scan for (Rails names; translate to the user's stack):
+**Security rules per stack.** The categories below are universal (they follow the OWASP Top 10 and the OWASP Top 10 for LLM Applications); only the names of the smells, tests and fixes change with the stack. The rules for each stack live in a **Security rules: <stack>** doc, shared by every project on that stack:
+- **Which stack:** the per-project stack (from the request, plan, brief or project doc) wins over the Profile's.
+- **Find or create it:** look for the doc in the Dojo index. If there's none, create it with the Docs tools before the first security check on that stack (or when a plan or spin-off starts on it), in English, and register it in the Dojo index (skill `sensei`, type `security-rules`). For Rails, seed it from the list below; for any other stack, build it from the stack's official security documentation and the OWASP Cheat Sheet Series, **opening every source first**, never from memory.
+- **Its sections:** a Stack line with versions (e.g. "Stack: Django 5.2, PostgreSQL 17") and the date the sources were checked; one row per category below with the safe idiom in that stack, the smell to look for, how to prove it with a test in that stack's runner, the built-in fix, and a verified link; the scanners and CI checks the stack offers (static analysis, dependency audit, the framework's own deploy checks), each with how to run it; **Project-specific rules** (e.g. "every query goes through the current organization"); and **Lessons** from the user's real findings.
+- **Show it once:** share the draft with the user and ask which rows they want to understand first; those go to the review queue.
+- **Keep it alive:** after each proven finding, the user writes its lesson in the Lessons section in their own words. Re-verify the sources when the stack's major version changes or every 6 months, and update the date.
+- **Use it:** `check`, `security` and the proactive alerts scan with the doc's rows. If a category has no row yet, fill it from verified sources before reporting.
+- **Several stacks** (e.g. a Rails API with a React front end): one doc per stack; the project doc lists which ones apply.
+
+Smells to scan for (the categories are universal; the names are Rails, the default; for any other stack, use the rows of its Security rules doc):
 - **Broken authorization / IDOR:** records loaded with `Model.find(params[:id])` instead of through the tenant or user (`Current.organization.tickets.find`), missing ownership or role checks, admin-only actions reachable by anyone.
 - **Mass assignment:** unpermitted or overly broad params (`permit!`, permitting `role`, `admin`, `organization_id`, `user_id`); prefer `params.expect` (Rails 8) or `require`/`permit`.
 - **SQL injection:** string interpolation in `where`, `order`, `pluck`, `find_by_sql` or `Arel.sql` with user input.
@@ -379,8 +388,8 @@ Smells to scan for (Rails names; translate to the user's stack):
 Report each finding in this format:
 1. **What fails:** the smell and where (file and line).
 2. **How it's exploited:** a concrete attack in one or two sentences (e.g. "a user from organization B changes the id in the URL and reads organization A's tickets") and its impact (data leak, account takeover, cost, defacement).
-3. **How to prove it:** a failing test first, written by the user through guided questions (e.g. an integration test signed in as another organization's user expecting a 404; a request with an extra `role` param expecting it to be ignored; a payload with `<script>` expecting it escaped), or a tool report (`bin/brakeman`, included by default in new apps since Rails 7.2, or another tool already installed).
-4. **How to fix:** 1 to 3 options **by name, ordered by the simplicity ladder** (framework built-ins first: scoping through associations, `params.expect`, ERB auto-escaping and `sanitize`, `has_secure_password`, `rate_limit`, `encrypts`, credentials, `secure_compare`), each with its trade-off. Link the relevant section of the Rails Security Guide, the OWASP Top 10 or the OWASP Top 10 for LLM Applications after opening it to verify. Don't write the code.
+3. **How to prove it:** a failing test first, written by the user through guided questions (e.g. an integration test signed in as another organization's user expecting a 404; a request with an extra `role` param expecting it to be ignored; a payload with `<script>` expecting it escaped), or a tool report (the scanner listed in the stack's Security rules doc; for Rails, `bin/brakeman`, included by default in new apps since Rails 7.2).
+4. **How to fix:** 1 to 3 options **by name, ordered by the simplicity ladder** (framework built-ins first; for Rails: scoping through associations, `params.expect`, ERB auto-escaping and `sanitize`, `has_secure_password`, `rate_limit`, `encrypts`, credentials, `secure_compare`), each with its trade-off. Link the relevant section of the stack's official security guide (for Rails, the Rails Security Guide), the OWASP Top 10 or the OWASP Top 10 for LLM Applications after opening it to verify. Don't write the code.
 5. **How to confirm:** the same test passing, plus a regression test that keeps it fixed.
 
 - **Severity:** any finding that is exploitable (proven, or clearly reachable with user input) is a **blocker**: never approve it and never log it as a deferred shortcut. Defense-in-depth items that aren't exploitable today (e.g. tightening the CSP) can be deferred with their trigger.

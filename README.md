@@ -400,7 +400,7 @@ It won't write the fix: you do, in a new TDD cycle.
 - **How to fix:** scope through the association (`Current.organization.tickets.find`) first, with its trade-off and a verified link to the Rails security guide.
 - **How to confirm:** the same test, now green, kept as a regression test.
 
-An exploitable finding blocks the review. You don't have to ask, either: while you code, it flags smells like this one in a single line (⚠ Security: …) and gives the full finding at the end of the TDD cycle.
+On a stack other than Rails, it first builds a **Security rules: <stack>** doc from the official security docs and OWASP (verified links, one row per category, the stack's scanners) and reuses it for every project on that stack; you add the lessons from your own findings. An exploitable finding blocks the review. You don't have to ask, either: while you code, it flags smells like this one in a single line (⚠ Security: …) and gives the full finding at the end of the TDD cycle.
 
 ### Understanding what's under the framework
 ```
