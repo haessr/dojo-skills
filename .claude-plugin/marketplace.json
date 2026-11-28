@@ -1,0 +1,14 @@
+{
+  "name": "dojo-skills",
+  "description": "The Dojo: skills for learning and building by doing, with a guide at your side instead of someone who does it for you.",
+  "owner": {
+    "name": "haessr"
+  },
+  "plugins": [
+    {
+      "name": "dojo",
+      "source": "./plugins/dojo",
+      "description": "10 learning skills: hub, idea to MVP, mentor, refresher, debugging, fundamentals, code reading, design, teaching and interviews."
+    }
+  ]
+}

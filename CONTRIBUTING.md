@@ -1,0 +1,23 @@
+# Contributing
+
+Thanks for helping improve the Dojo.
+
+## Good contributions
+
+- **Bug reports from real sessions:** what you ran, what the skill did, what you expected. Paste the relevant part of the conversation.
+- **Stack translations:** better equivalents of the Rails examples for Django, Laravel, Spring, Go, Node and others.
+- **Topic adaptations:** how a skill should behave for a domain it doesn't cover well yet.
+- **Better questions:** sharper Socratic questions, rubrics or exercises.
+
+## Rules for changes to skills
+
+1. Keep the core rule: **the user does the work.** No change should make a skill write the user's code, tests or text by default.
+2. Keep every skill self-contained, and keep the **Dojo ecosystem** and **User profile** sections identical across skills.
+3. Keep `description` in the frontmatter under 200 characters (a claude.ai limit) and specific about when to use the skill.
+4. Run the checks before opening a pull request:
+   ```bash
+   claude plugin validate ./plugins/dojo
+   claude plugin validate .
+   ./scripts/build-zips.sh
+   ```
+5. Add a line to `CHANGELOG.md`.
