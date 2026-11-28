@@ -6,6 +6,8 @@ AI can write the code for you. That's exactly why fundamentals matter more than 
 
 It works for technical topics (software, system design, DevOps, AI engineering) and non-technical ones (languages, marketing, trading, a new business domain like logistics or healthcare).
 
+**Contents:** [Skills](#the-skills) · [Install](#install) · [Quick start](#quick-start) · [How a project flows](#how-a-project-flows) · [Commands](#commands) · [Examples](#examples) · [What to expect](#what-to-expect) · [A typical week](#a-typical-week) · [Defaults and the profile](#defaults-and-the-profile) · [Full guide](docs/GUIDE.md)
+
 ---
 
 ## The skills
@@ -103,7 +105,7 @@ This README writes commands the Claude Code way (`/dojo:sensei`); on claude.ai, 
    /dojo:spark idea A tool that helps small restaurants predict ingredient orders
    ```
 
-The full guide, with every command and 20 use cases, is in **[docs/GUIDE.md](docs/GUIDE.md)**.
+Every command is listed in [Commands](#commands), with sample sessions in [Examples](#examples). The full guide, with the shared concepts and 20 use cases, is in **[docs/GUIDE.md](docs/GUIDE.md)**.
 
 ---
 
@@ -116,6 +118,300 @@ idea ─► /dojo:spark ─► MVP brief ─► /dojo:sensei plan ─► /dojo:s
                                                                                        │
                                                             /dojo:teach ─► /dojo:interview
 ```
+
+---
+
+## Commands
+
+Every command below runs as `/dojo:<skill> <command>` in Claude Code (on claude.ai: `/dojo-<skill> <command>`). Running a skill with no command starts its default flow.
+
+### `hub`: start here every day
+
+| Command | What it does | Time |
+|---|---|---|
+| `profile` | Create or edit your profile: languages, language coaching, stack, experience, goal, market, hours, time zone. `profile edit <field>` changes one field | 2 min |
+| `today` (default) | Asks your time and energy, then recommends **one** thing plus one alternative, with the exact command | 2 min |
+| `status` | All your plans: progress, last session, next step, reviews due, plus 2 or 3 honest lines | 2 min |
+| `retro` | Weekly retro: evidence, 3 questions, interleaved review across plans, language check, keep/change/stop, top 3 for next week. Monthly: Skill map comparison | 20 to 30 min |
+| `route <need>` | Which dojo and command fit a need described in plain words | 1 min |
+| `index` | Show and fix the Dojo index | 5 min |
+| `catchup` | After a break: short status, 5 key review items, one small restart task per plan | 10 min |
+| `schedule` | Create a weekly scheduled task for your retro, if you agree | 2 min |
+
+### `belt`: your skill map
+
+| Belt | You can show that you... |
+|---|---|
+| ⚪ White | have never used it |
+| 🟡 Yellow | followed a tutorial with it |
+| 🟢 Green | built something real with help |
+| 🔵 Blue | build with it on your own, test it, fix common problems |
+| 🟤 Brown | handle edge cases and production issues, and explain the trade-offs |
+| ⚫ Black | design with it at scale, review others and teach it |
+
+| Command | What it does |
+|---|---|
+| `intake` | The entry exam: interview, area map, self-assessment, adaptive verification, calibration, target belts, Skill map and **Baseline** |
+| `map` | Current belts vs targets, rusty flags, changes since the last snapshot |
+| `update` | Promotions from the Evidence log, one belt at a time, each confirmed with a short check |
+| `evidence <text>` | Log evidence by hand |
+| `grading` | Belt exam every 2 to 3 months, with a new snapshot |
+| `compare` | Baseline (or any two snapshots) vs now: table, chart, narrative, lines to reuse in interviews |
+| `gaps` | Gaps vs your target role, ranked, each with the next command |
+| `area <name>` | Deep assessment of one area |
+| `targets` | Show or change your target role and belts |
+
+Self-ratings stay **[claimed]** until verified. **Rusty** marks a verified skill that failed two refresh re-tests in a row.
+
+### `spark`: idea to MVP brief
+
+| Command | What it does |
+|---|---|
+| `idea <text>` (default) | Full flow: capture → frame the problem → diverge (6 to 8 angles) → converge (scoring table) → reality check → validation plan → scope → metrics → technical shape → brief and handoff |
+| `diverge` | More angles for the current problem |
+| `challenge` | Devil's advocate: why it would fail, who already does it |
+| `compete` | Verified competitor and demand research |
+| `validate` | Riskiest assumptions, cheapest tests, interview script, kill criteria |
+| `scope` | Core loop, story map, MoSCoW, time check |
+| `brief` | Write or update the brief doc |
+| `handoff` | The handoff block and the exact `sensei` command |
+| `update <findings>` | After interviews or tests: go, sharpen or pivot |
+
+### `sensei`: mentor for any topic
+
+| Command | What it does |
+|---|---|
+| `learn <concept>` | Focused deep dive in 1 to 3 sessions, with a micro-deliverable |
+| `plan <topic>` | Multi-week plan: diagnosis, pretest, topic map, verified resources, deliverable project, plan doc |
+| `plan <MVP>, using the brief at <link>` | Build-and-learn plan from a `spark` brief: technical breakdown, skill-gap map, walking skeleton first |
+| `session` / `next` | The next session: review → prior attempt → concept → practice → project → review → close |
+| `spinoff <project>` | Turn a long plan into a dedicated `dojo-<project>` mentor skill |
+| `review` | Today's spaced review only |
+| `exam` | 5 to 10 mixed questions on everything ticked |
+| `hint` | The next hint level |
+| `check` | Senior review of your current work |
+| `resources <concept>` | 1 to 3 verified resources, with the exact section |
+| `status` / `adjust` | Progress, or rework the plan if your time, goal or pace changed |
+| `interview` | Quick mock on what you've learned |
+| `tests` | Guided test design, one question at a time |
+| `simplify` | Run the simplicity ladder on your code or idea |
+| `patterns` | Patterns or refactorings by name when the code shows real pain, never the code |
+| `yours` | How the mentor would have done it, in words plus verified links to real code |
+| `perf` | Performance check: what fails, why at scale, how to prove it, how to optimize, how to confirm |
+| `tradeoffs` | Justify your decisions, with stress questions |
+
+### `refresh`: do I still remember it?
+
+| Command | What it does |
+|---|---|
+| `refresh <topic>` (default) | Map, diagnose, retention map (solid / shaky / forgotten), refresh only the weak points, schedule re-tests |
+| `quick <topic>` | 10-minute check: 5 items and the retention map |
+| `again <topic>` | Re-test only what's due, with new questions |
+| `drill <subtopic>` | Refresh one weak area directly |
+| `due` | Everything due across plans, interleaved |
+| `map <topic>` / `history` | Only the topic map, or past retention maps |
+
+### `debug`: debugging coach
+
+| Command | What it does |
+|---|---|
+| `bug <description>` (default) | Read the error → reproduce as a failing test → hypotheses with predictions → one-variable experiments → root cause → fix with TDD → prevent → Bug journal |
+| `trace` | Read a backtrace or log line by line |
+| `hypotheses` | Only the hypotheses step |
+| `duck` | Rubber duck: short questions only |
+| `bisect` | Guided `git bisect` |
+| `postmortem` | A blameless postmortem you write |
+| `journal` | Patterns in your bugs, and what to study next |
+
+### `fundamentals`: build your own X
+
+| Command | What it does |
+|---|---|
+| `menu` | 3 builds matched to your plans (HTTP server, job queue, mini ORM, cache, rate limiter, RAG, agent loop...) |
+| `start <project>` | Predict → spec and milestones → TDD per milestone → break it → compare with the real implementation |
+| `next` / `hint` / `check` | Milestone work |
+| `break` | Provoke the classic failure |
+| `compare` | Compare with the real implementation |
+| `explain` | Feynman check |
+
+### `read`: code reading
+
+| Command | What it does |
+|---|---|
+| `read <question or repo>` (default) | Predict → map the repo → trace one path with What / How / Why / What-if questions → git archaeology → experiment → extract idioms |
+| `suggest` | 3 reading targets matched to your plans |
+| `trace <feature>` | Only the tracing step |
+| `why <permalink>` | Archaeology on one line |
+| `idioms` | Idioms found, to reuse in your code |
+| `compare` | The code you read vs your implementation |
+
+### `design`: design docs and system design
+
+| Command | What it does |
+|---|---|
+| `doc <feature>` | A design doc you write section by section: requirements with numbers, at least 2 options, failure modes, rollout, decision |
+| `adr <decision>` | Architecture decision record |
+| `practice <prompt>` | 45-minute system design mock with a rubric |
+| `estimate` | Back-of-the-envelope drills |
+| `review <doc link>` | A design-review panel on your doc |
+
+### `teach`: learn by teaching
+
+| Command | What it does |
+|---|---|
+| `ideas` | 5 topics from your own logs |
+| `write <idea or format>` (default) | Takeaway → outline by questions → your draft → feedback passes (accuracy, structure, clarity, language, voice) → confused-reader test → publish checklist |
+| `outline` / `review` / `english` / `reader` / `title` / `publish` | Single steps |
+| `talk <topic>` | Talk outline, timing, rehearsal and Q&A |
+
+### `interview`: interviews and job search
+
+| Command | What it does |
+|---|---|
+| `plan <role, market, date>` | Weekly prep plan, with verified research on the role |
+| `stories` | Your story bank: 8 to 10 STAR stories from real work |
+| `behavioral` | One question at a time, 4-axis rubric, retry |
+| `technical <topic>` | Questions on what you've really studied, with senior follow-ups |
+| `live-coding` | Pair-programming interview: think aloud, tests first, no solutions given |
+| `system-design <prompt>` | 45-minute mock |
+| `cv <job post>` / `linkedin` | Critique of what **you** wrote |
+| `take-home <brief>` | Plan the approach without anything written for you |
+| `negotiate` | Verified salary ranges and a role-play. Not legal or tax advice |
+| `mock` / `debrief <notes>` / `questions` | Full loop, after a real interview, your questions for them |
+
+---
+
+## Examples
+
+### First day: a Ruby backend developer
+```
+/dojo:hub profile
+I'm a Ruby developer focused on backend.
+- Native language: Spanish. I want to learn and work in English, with language coaching.
+- Stack: Ruby on Rails 8, PostgreSQL, Hotwire. Built-ins over gems.
+- Experience: 3 years, mid-level. Goal: senior backend role at a remote company by Q3 2027.
+- Market: US/EU remote companies. 8 hours per week, America/Lima.
+```
+**Expect:** your profile back in a table to confirm, saved in the Dojo index. Then:
+```
+/dojo:belt intake
+```
+**Expect:** an interview, a proposed area map for a senior backend role, a quick self-rating table, then one question or small exercise at a time. You get a calibration ("you rated testing brown; verified: green"), your top 3 gaps with exact commands, and a saved **Baseline**.
+
+### An ordinary day
+```
+/dojo:hub
+> How much time do you have today, and how's your energy?
+45 minutes, medium
+> Best use: /dojo:sensei learn Postgres row locking. It's your biggest gap
+> versus a senior backend role. Alternative: /dojo:refresh due (9 items).
+```
+
+### Learning one concept
+```
+/dojo:sensei learn Facade pattern, applied to my Rails app
+```
+**Expect:** a question before any explanation, the contrast with Adapter and a service object, verified links, a small TDD exercise in your own code, and the concept back in your review queue in 1, 3 and 7 days.
+
+### Learning a stack you don't know
+```
+/dojo:sensei plan Learn Go for backend services
+```
+**Expect:** Go starts at white belt, your profile stays on Rails, and every idea is bridged to what you know ("Go interfaces are satisfied implicitly, like duck typing in Ruby, but checked at compile time"), with false friends pointed out.
+
+### From idea to building it
+```
+/dojo:spark idea A tool that helps small restaurants predict ingredient orders
+/dojo:spark update 5 of 8 owners order daily by WhatsApp and waste 10% of produce
+/dojo:sensei plan RestockAI, using the brief at <link>
+/dojo:sensei spinoff RestockAI
+/dojo-restockai next
+```
+**Expect:** honest pushback on weak angles, verified competitors, an interview script and kill criteria; then a skill-gap pretest, a walking skeleton deployed in milestone 1, and a review card for your new `dojo-restockai` mentor.
+
+### A bug you can't crack
+```
+/dojo:debug bug Tickets get assigned to two agents when they click at the same time
+```
+**Expect:** you reproduce it as a failing test with threads, list hypotheses with predictions, run experiments it names (a row lock, the logs, `EXPLAIN`), and fix it yourself. It never tells you the cause first. You close by explaining it like in a standup.
+
+### A senior code review with a performance finding
+```
+/dojo:sensei check
+```
+**Expect:**
+- **What fails:** `app/views/tickets/index.html.erb:12` calls `ticket.assignee.name` in a loop.
+- **Why at scale:** 100 tickets = 101 queries; 1,000 = 1,001.
+- **How to prove it:** a test with `assert_queries_count`, or `strict_loading` on the relation.
+- **How to optimize:** `includes(:assignee)` first; a counter cache or caching only if needed, each with its trade-off and a verified Rails Guides link.
+- **How to confirm:** the same test, now with a fixed number of queries.
+
+It won't write the fix: you do, in a new TDD cycle.
+
+### Understanding what's under the framework
+```
+/dojo:fundamentals start job queue on Postgres
+/dojo:read read How does Solid Queue claim jobs?
+```
+**Expect:** you predict how it works, build it with TDD from the standard library, provoke two workers claiming the same job, fix it with `SKIP LOCKED`, then trace the real implementation and compare.
+
+### Do I still remember SQL?
+```
+/dojo:refresh refresh SQL
+```
+**Expect:** a retention map like "joins solid, window functions shaky, **isolation levels: sure and wrong**", a refresh of only those points, and re-tests in 1, 3 and 7 days.
+
+### Preparing for interviews
+```
+/dojo:interview plan Senior backend engineer, remote, March 2027
+/dojo:interview stories
+/dojo:interview behavioral
+```
+**Expect:** a weekly prep plan, STAR stories mined from your real decisions and bug journal, one question at a time, a 4-axis rubric and a retry on every weak answer.
+
+### Seeing your progress
+```
+/dojo:belt grading
+/dojo:belt compare
+```
+**Expect:** a table of baseline → now → target per area, a chart, the evidence behind each change, and 2 or 3 lines to reuse in interviews.
+
+---
+
+## What to expect
+
+**It will:**
+- Ask before explaining. You try first; failing first is part of the method.
+- Ask one question at a time when guiding tests, debugging, designs and interviews.
+- Verify every link before giving it.
+- Push back on over-engineering, weak trade-offs, skipped tests, vague requirements and weak ideas.
+- Tick progress only when it's real: applied, tested and explained by you.
+- Hand you off to the right dojo with the exact command.
+
+**It won't:**
+- Write your code, tests, designs, CV, stories or posts. At most a full solution after you've tried and explicitly asked, which you then explain back.
+- Approve work with red tests.
+- Invent experience, metrics, competitors or facts.
+- Give financial, medical, legal or tax advice.
+- Flatter you. Progress gets one line of celebration; weak work gets honest reasons.
+
+**If it feels off:** say "this is too easy, skip the basics" or "I'm lost", and it changes level and angle. Short on time? `/dojo:refresh due` or `/dojo:hub` instead of skipping days.
+
+---
+
+## A typical week
+
+| Day | Activity | Time |
+|---|---|---|
+| Mon | `/dojo:hub` → project session (`/dojo-<project> next` or `/dojo:sensei session`) | 90 min |
+| Tue | `/dojo:refresh due` or `/dojo:fundamentals next` | 15 to 60 min |
+| Wed | Project session | 90 min |
+| Thu | `/dojo:read` or `/dojo:sensei learn` on something that came up | 45 min |
+| Fri | Project session | 90 min |
+| Sat | `/dojo:teach` (a TIL) or `/dojo:interview behavioral` | 30 to 45 min |
+| Sun | `/dojo:hub retro` | 20 to 30 min |
+
+Bugs and designs happen when needed: `/dojo:debug` after about 15 minutes stuck, `/dojo:design doc` before any big feature, and `/dojo:belt update` once a month.
 
 ---
 

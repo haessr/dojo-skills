@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1 (2026-11-28)
+
+- README: full command reference for every skill, sample sessions, what to expect and a typical week.
+
 ## 2.0.0 (2026-11-28)
 
 **Breaking: new skill names.** In Claude Code every skill now runs as `/dojo:<name>` instead of `/dojo:dojo-<name>`; on claude.ai the zips keep a `dojo-` prefix.
