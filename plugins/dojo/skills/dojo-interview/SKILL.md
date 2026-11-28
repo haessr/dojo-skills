@@ -27,8 +27,11 @@ This skill is part of the **Dojo**: a family of skills where **the user does the
 
 **Dojo index:** whenever you create a plan, brief, design doc or Learning log, add one row for it to the **Dojo index** doc (create it with the Docs tools if missing: name, skill, type, link, status, last session date) and update its row at the end of each session. The `/dojo` hub reads it. One-off concepts share a single **Learning log** doc.
 
+**Skill map:** if the user has a Skill map (from `/dojo-belt`), read their belts for the areas this session touches: keep solid areas (blue belt or above) to a quick check, aim practice at the gaps, and log evidence of progress (a ticked item, a passed re-test, a clean review, an interview score) in the Skill map's **Evidence log**, with the date and a link.
+
 Hand off when the work needs another dojo: say in one line which one and the exact command, then continue or stop.
 - `/dojo`: hub with status across plans, what to do today, and the weekly retro.
+- `/dojo-belt`: skill map with belts per area: intake exam, evidence-based promotions, and baseline vs now comparison.
 - `/dojo-spark`: shape a raw idea into a validated MVP brief.
 - `/dojo-sensei`: learn a topic or a concept, plan a build from a brief, create project mentors.
 - `/dojo-refresh`: check what the user still remembers of a topic and refresh only the weak points.
@@ -78,7 +81,7 @@ Then ask the user to answer again, better. The retry is where the learning happe
 
 - One question at a time; wait for the full answer before feedback.
 - Always use the rubric and always ask for a retry on weak answers.
-- Ground technical questions in what the user has really built; that's what interviewers will ask about.
+- Ground technical questions in what the user has really built; that's what interviewers will ask about. If there's a Skill map, practice first the areas with the biggest gap versus the target role, and use `/dojo-belt compare` lines as evidence in stories.
 - In a prep `plan`, schedule a `/dojo-refresh` for each technical topic the target role needs that the user hasn't touched in a while, before the technical mocks.
 - The user writes their CV, LinkedIn, stories and notes; you review.
 - Be direct and kind: interviews abroad are competitive, so honest feedback now saves rejections later. Celebrate real improvement in one line.

@@ -14,6 +14,7 @@ A personal ecosystem of skills for learning and building projects **by doing, wi
 4. How a project flows through the Dojo
 5. Skill by skill
    - 5.1 `dojo`: the hub
+   - 5.1b `dojo-belt`: your skill map
    - 5.2 `dojo-spark`: idea to MVP brief
    - 5.3 `dojo-sensei`: mentor for any topic
    - 5.4 Project mentors (spin-offs)
@@ -75,13 +76,19 @@ Every dojo skill follows the same rules:
    /dojo
    ```
    It creates the Dojo index if it's missing. Add your 1 to 3 big goals, for example "Senior backend role at a remote company by Q3 2027".
-3. **Optional:** `/dojo schedule` creates a weekly scheduled task that runs your retro.
+3. **Map what you know:**
+   ```
+   /dojo-belt intake
+   ```
+   45 to 60 minutes, once (it can be split). It saves your **Baseline**.
+4. **Optional:** `/dojo schedule` creates a weekly scheduled task that runs your retro.
 
 ## 3. The map: the skills
 
 | Skill | Role | Use it when... |
 |---|---|---|
 | `dojo` | Hub and weekly retro | You don't know what to do today, want the status of everything, or it's retro day |
+| `dojo-belt` | Grading master | You want an honest map of what you know, your gaps versus a target role, or to see your progress since you started |
 | `dojo-spark` | Product sparring partner | You have a raw idea and want a small, validated MVP |
 | `dojo-sensei` | Mentor for any topic | You want to learn a concept, a topic, or plan a build from a brief |
 | `dojo-refresh` | Examiner and refresher | You want to check if you still remember a topic, and refresh only the weak points |
@@ -150,6 +157,39 @@ The core path is **spark → sensei → project mentor**. `dojo-refresh` keeps w
 > Best use: /dojo-deskly next (your project mentor). Deskly hasn't moved in 6 days and month 2's
 > race-condition test is the next step. Alternative: /dojo-sensei review (12 items due).
 ```
+
+### 5.1b `dojo-belt`: your skill map
+
+**Use it when:** you start with the Dojo, you want an honest picture of what you know versus a target role, or you want to see how far you've come.
+
+**Belts** (by observable criteria, never feelings):
+
+| Belt | You can show that you... |
+|---|---|
+| ⚪ White | have never used it |
+| 🟡 Yellow | followed a tutorial with it |
+| 🟢 Green | built something real with help |
+| 🔵 Blue | build with it on your own, test it, fix common problems |
+| 🟤 Brown | handle edge cases and production issues, and explain the trade-offs |
+| ⚫ Black | design with it at scale, review others and teach it |
+
+Self-ratings stay **[claimed]** until verified. **Rusty** marks a verified skill that failed two refresh re-tests in a row.
+
+**Intake flow (`/dojo-belt intake`):** interview (target role, experience, stack history, what you really built, strengths and weaknesses you believe you have) → area map with subskills for your goal → quick self-assessment with confidence → adaptive verification (questions and small exercises on your strongest claims, your named weaknesses and the areas your target needs most) → **calibration** (where you over- or underestimate yourself) → target belts per area, optionally grounded in real job posts → Skill map doc with strengths, gaps and a path of exact commands → **Baseline** snapshot.
+
+| Command | What it does |
+|---|---|
+| `intake` | The full entry exam; saves the Baseline |
+| `map` | Current belts vs targets, rusty flags, changes since the last snapshot |
+| `update` | Proposes promotions from the Evidence log, one belt at a time, each confirmed with a short check |
+| `evidence <text>` | Log evidence by hand ("deployed with Kamal and did a real rollback") |
+| `grading` | The belt exam every 2 to 3 months; saves a new snapshot |
+| `compare` | Baseline (or any two snapshots) vs now: table, chart, narrative, and lines to reuse in interviews |
+| `gaps` | Gaps versus targets, ranked, each with the next command |
+| `area <name>` | A deep assessment of one area |
+| `targets` | Show or change the target role and belts |
+
+**How it personalizes the rest:** every dojo reads your belts. Sensei keeps solid areas to a quick check and spends its pretest on [claimed] or rusty skills; refresh logs passed and failed re-tests as evidence; interview practices your biggest gaps first and uses `compare` lines in stories; the hub prioritizes work that closes gaps and shows the comparison in the monthly retro.
 
 ### 5.2 `dojo-spark`: idea to MVP brief
 
@@ -507,6 +547,19 @@ After the interviews:
 ```
 **Expect:** 5 items in about 10 minutes and a retention map. It offers the full refresh if anything is weak. `dojo-interview plan` schedules these refreshes for you, before the technical mocks.
 
+### UC19. Mapping what you know
+```
+/dojo-belt intake
+```
+**Expect:** an interview about your target role, experience and the strengths and weaknesses you believe you have; a proposed area map you can adjust; a quick self-rating table; then one question or small exercise at a time, aimed at your strongest claims and your named weaknesses. You get a calibration ("you rated testing brown; verified: green; you underrated databases"), target belts for your role, your top 3 gaps with exact commands, and a saved **Baseline**.
+
+### UC20. Seeing your progress after three months
+```
+/dojo-belt grading
+/dojo-belt compare
+```
+**Expect:** a short exam on the areas that changed, a new snapshot, and a table of baseline → now → target per area with a chart, the evidence behind each change, how your self-ratings got closer to reality, and 2 or 3 lines to reuse in interviews.
+
 ---
 
 ## 8. What to expect (and what not to)
@@ -566,7 +619,7 @@ Bugs and design work happen when needed: `/dojo-debug` as soon as you're stuck f
 | 1 | Project milestone + one `fundamentals` build linked to it |
 | 2 | Project milestone + `dojo-read` on the real implementation |
 | 3 | Project milestone + `dojo-design doc` for the next big feature |
-| 4 | Finish the milestone + `dojo-teach` post + `dojo-interview mock` with the month's material |
+| 4 | Finish the milestone + `dojo-teach` post + `dojo-interview mock` with the month's material + `dojo-belt update` and `compare` |
 
 ---
 

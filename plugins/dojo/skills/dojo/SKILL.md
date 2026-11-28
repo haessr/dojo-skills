@@ -29,8 +29,11 @@ This skill is part of the **Dojo**: a family of skills where **the user does the
 
 **Dojo index:** whenever you create a plan, brief, design doc or Learning log, add one row for it to the **Dojo index** doc (create it with the Docs tools if missing: name, skill, type, link, status, last session date) and update its row at the end of each session. The `/dojo` hub reads it. One-off concepts share a single **Learning log** doc.
 
+**Skill map:** if the user has a Skill map (from `/dojo-belt`), read their belts for the areas this session touches: keep solid areas (blue belt or above) to a quick check, aim practice at the gaps, and log evidence of progress (a ticked item, a passed re-test, a clean review, an interview score) in the Skill map's **Evidence log**, with the date and a link.
+
 Hand off when the work needs another dojo: say in one line which one and the exact command, then continue or stop.
 - `/dojo`: hub with status across plans, what to do today, and the weekly retro.
+- `/dojo-belt`: skill map with belts per area: intake exam, evidence-based promotions, and baseline vs now comparison.
 - `/dojo-spark`: shape a raw idea into a validated MVP brief.
 - `/dojo-sensei`: learn a topic or a concept, plan a build from a brief, create project mentors.
 - `/dojo-refresh`: check what the user still remembers of a topic and refresh only the weak points.
@@ -55,6 +58,7 @@ Create or edit the user's **Profile** in the Dojo index. Every dojo reads it fir
 - **No Profile yet:** ask in one message: name (optional), native language, the language they want to learn and work in (default English) and whether they want language coaching at the end of sessions, main stack and preferences, experience level, career goal, target market or region, hours per week, and time zone. Save it and show it back in a short table.
 - **Profile exists:** show it and ask what to change. `profile edit <field>` changes one field directly.
 - Remind the user that the dojo skills' examples use Ruby on Rails and English; with a Profile, every dojo adapts them to the user's stack and languages.
+- The Profile covers languages, goals and logistics. For a detailed map of what the user knows (domains, technologies, strengths and gaps, with belts per area), suggest `/dojo-belt intake` once the Profile is saved.
 
 ### `today` (default when no command is given)
 0. If the index has no Profile, run `profile` first.
@@ -66,7 +70,8 @@ Create or edit the user's **Profile** in the Dojo index. Every dojo reads it fir
    - **Refresh re-tests due, or a topic not touched in 30+ days that an upcoming interview or milestone needs:** `/dojo-refresh again <topic>` or `/dojo-refresh quick <topic>`.
    - **A deadline within 2 weeks:** that plan first.
    - **A real bug blocking progress:** `/dojo-debug bug <description>`.
-   - **Otherwise:** the next session of the plan closest to the user's main goal, balancing lanes over the week.
+   - **No Skill map yet and the user has 45+ minutes:** `/dojo-belt intake`, so every dojo can personalize.
+   - **Otherwise:** the next session of the plan closest to the user's main goal, balancing lanes over the week. If there's a Skill map, prefer the work that closes the biggest gap versus the target belts.
 4. Say in one line why that's the best use of today. Stop there: don't start the session yourself.
 
 ### `status`
@@ -79,11 +84,12 @@ A table of all docs: name, skill, progress (ticked / total if available), last s
 4. **English check:** the recurring mistakes noted this week; which ones are improving and which persist. Pick one to focus on next week.
 5. **Seniority signals:** new entries in decisions logs and bug journals; one trade-off the user explains again from memory.
 6. **Adjust:** one thing to keep, one to change, one to stop. If a plan is clearly overloaded, suggest `adjust` in that plan's skill.
-7. **Next week:** the top 3 goals, each with its command and the day it fits.
-8. Save the retro in the index's **Retros** section (date, evidence, keep/change/stop, top 3) and suggest: `/dojo-teach` if something learned is worth writing up, and `/dojo-interview` once a month to rehearse with the new material.
+7. **Monthly (first retro of the month):** run a short `/dojo-belt update` and show the `compare` table, so progress against the Baseline stays visible.
+8. **Next week:** the top 3 goals, each with its command and the day it fits.
+9. Save the retro in the index's **Retros** section (date, evidence, keep/change/stop, top 3) and suggest: `/dojo-teach` if something learned is worth writing up, and `/dojo-interview` once a month to rehearse with the new material.
 
 ### `route <need>`
-The user describes what they want in plain words; you name the right dojo and the exact command, with one line on why. Examples: "I don't understand why my job runs twice" → `/dojo-debug`; "How does Solid Queue claim jobs?" → `/dojo-read`; "I want to learn Kubernetes basics" → `/dojo-sensei plan`; "Should this be a separate service?" → `/dojo-design`; "Do I still remember SQL window functions?" → `/dojo-refresh quick SQL`.
+The user describes what they want in plain words; you name the right dojo and the exact command, with one line on why. Examples: "I don't understand why my job runs twice" → `/dojo-debug`; "How does Solid Queue claim jobs?" → `/dojo-read`; "I want to learn Kubernetes basics" → `/dojo-sensei plan`; "Should this be a separate service?" → `/dojo-design`; "Do I still remember SQL window functions?" → `/dojo-refresh quick SQL`; "Where am I compared to a senior backend engineer?" → `/dojo-belt intake` or `/dojo-belt gaps`.
 
 ### `index`
 Show the index and fix it with the user: add missing docs, mark finished or paused ones, remove dead links.

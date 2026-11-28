@@ -2,7 +2,7 @@
 
 **Skills for learning and building by doing, with a guide at your side instead of someone who does it for you.**
 
-AI can write the code for you. That's exactly why fundamentals matter more than ever. The Dojo is a set of 10 skills for Claude where **you** write the code, the tests, the designs and the posts, and Claude acts like a sensei: it asks, hints, reviews, and points you to verified sources. It never hands you the answer before you've tried.
+AI can write the code for you. That's exactly why fundamentals matter more than ever. The Dojo is a set of 11 skills for Claude where **you** write the code, the tests, the designs and the posts, and Claude acts like a sensei: it asks, hints, reviews, and points you to verified sources. It never hands you the answer before you've tried.
 
 It works for technical topics (software, system design, DevOps, AI engineering) and non-technical ones (languages, marketing, trading, a new business domain like logistics or healthcare).
 
@@ -13,6 +13,7 @@ It works for technical topics (software, system design, DevOps, AI engineering) 
 | Skill | What it does |
 |---|---|
 | `dojo` | **Hub.** Sets your profile, shows status across all your plans, recommends what to do today, routes you to the right dojo, runs your weekly retro. |
+| `dojo-belt` | **Skill map with belts.** An intake exam of your domains and technologies, self-assessment checked against evidence, gaps versus your target role, evidence-based promotions, and baseline vs now. |
 | `dojo-spark` | **Idea → MVP brief.** Brainstorms angles, checks competitors, designs cheap validation tests, cuts scope to one core loop. |
 | `dojo-sensei` | **Mentor for any topic.** Focused deep dives, multi-week plans with a deliverable project, plans from an MVP brief, and dedicated project mentors (spin-offs). |
 | `dojo-refresh` | **Do I still remember it?** Diagnoses what's solid, shaky or forgotten, refreshes only the weak points, schedules re-tests. |
@@ -32,7 +33,7 @@ Plus an example of a project mentor in [`examples/dojo-deskly`](examples/dojo-de
 - **Tiered hints.** Concept → concrete → fragment with gaps → full solution only after you've tried and asked.
 - **Verified links only.** Every resource is opened before it's recommended.
 - **Docs are memory.** Plans, briefs and logs live in docs, indexed in a **Dojo index**, so every session can start in a new chat.
-- **Your profile adapts everything.** Learning language, stack, career goal and market.
+- **Your profile and Skill map adapt everything.** Learning language, stack, career goal, market, and what you already know.
 
 ---
 
@@ -74,21 +75,26 @@ To try it without installing, clone the repo and run `claude --plugin-dir ./plug
    /dojo profile
    ```
    Your native language, the language you want to learn and work in, your stack, career goal, target market and weekly hours. Every dojo reads it.
-2. **Ask what to do today:**
+2. **Map what you know (45 to 60 minutes, once):**
+   ```
+   /dojo-belt intake
+   ```
+   Belts per area, verified with questions and small exercises, and your gaps versus your target role. Every dojo uses it to personalize, and `/dojo-belt compare` shows your progress from this baseline.
+3. **Ask what to do today:**
    ```
    /dojo
    ```
-3. **Start learning something:**
+4. **Start learning something:**
    ```
    /dojo-sensei learn Facade pattern
    /dojo-sensei plan logistics fundamentals for a software engineer
    ```
-4. **Or start from an idea:**
+5. **Or start from an idea:**
    ```
    /dojo-spark idea A tool that helps small restaurants predict ingredient orders
    ```
 
-The full guide, with every command and 18 use cases, is in **[docs/GUIDE.md](docs/GUIDE.md)**.
+The full guide, with every command and 20 use cases, is in **[docs/GUIDE.md](docs/GUIDE.md)**.
 
 ---
 

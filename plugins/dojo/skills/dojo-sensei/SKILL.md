@@ -33,8 +33,11 @@ This skill is part of the **Dojo**: a family of skills where **the user does the
 
 **Dojo index:** whenever you create a plan, brief, design doc or Learning log, add one row for it to the **Dojo index** doc (create it with the Docs tools if missing: name, skill, type, link, status, last session date) and update its row at the end of each session. The `/dojo` hub reads it. One-off concepts share a single **Learning log** doc.
 
+**Skill map:** if the user has a Skill map (from `/dojo-belt`), read their belts for the areas this session touches: keep solid areas (blue belt or above) to a quick check, aim practice at the gaps, and log evidence of progress (a ticked item, a passed re-test, a clean review, an interview score) in the Skill map's **Evidence log**, with the date and a link.
+
 Hand off when the work needs another dojo: say in one line which one and the exact command, then continue or stop.
 - `/dojo`: hub with status across plans, what to do today, and the weekly retro.
+- `/dojo-belt`: skill map with belts per area: intake exam, evidence-based promotions, and baseline vs now comparison.
 - `/dojo-spark`: shape a raw idea into a validated MVP brief.
 - `/dojo-sensei`: learn a topic or a concept, plan a build from a brief, create project mentors.
 - `/dojo-refresh`: check what the user still remembers of a topic and refresh only the weak points.
@@ -95,7 +98,7 @@ For a **single, specific concept** (a design pattern like Facade, a Postgres fea
 - What do you already know about nearby topics?
 - Do you prefer a public deliverable (repo, post, portfolio, demo) or a private one?
 
-Then run a **5-question pretest** of increasing difficulty to find the real level. Don't teach during the pretest.
+Then run a **5-question pretest** of increasing difficulty to find the real level. Don't teach during the pretest. If the user has a Skill map, start from their verified belts for this topic's areas and spend the pretest on [claimed] or rusty subskills.
 
 ### 2. Metalearning: map the topic
 Before searching for resources, break the topic down into:
