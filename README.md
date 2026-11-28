@@ -129,7 +129,7 @@ Every command is listed in [Commands](#commands), with sample sessions in [Examp
   side dojos:  design · debug · fundamentals · read · sensei learn · refresh
   tell it:     /dojo:teach ─► /dojo:interview
   progress:    /dojo:sensei list · /dojo:spark ideas · /dojo:belt compare
-  per stack:   Security rules: <stack> doc (seeded from security-rules/), shared by your projects
+  security:    each project's types (web, API, mobile, LLM, agents…) × a Security rules: <stack> doc per stack
 ```
 
 ```
@@ -141,10 +141,14 @@ Every command is listed in [Commands](#commands), with sample sessions in [Examp
           ⚠ one-line security     └─ ≤ 2 small refactors     └─ ticks, decisions, the next first test
             alerts only              by name, with their why
 
-  Security rules: <stack> doc ◄── seeded from security-rules/<stack>.md in this repo
-        │                          (or built from the official docs + OWASP, every link opened)
-        │                          one per stack, shared by every project on it
-        └─► check · security · the one-line alerts scan with its rows
+  what to check  = the project's types   ◄── security-rules/types/  web app · API · mobile app · LLM features · AI agents
+                                              (other types: built from the matching OWASP project or platform guidance)
+         ×
+  how, in your stack = Security rules: <stack> doc ◄── security-rules/stacks/<stack>.md seed (today: Rails)
+                                              (or built from the official docs + OWASP, every link opened)
+                                              one per stack, shared by every project on it
+         │
+         └─► check · security · the one-line alerts scan the rows for the project's types
 ```
 
 Ideas and learning requests move through **stages** kept in the Dojo index, and they update on their own as you go, so you can always see what you asked for and what happened to it.
@@ -232,7 +236,7 @@ Self-ratings stay **[claimed]** until verified. **Rusty** marks a verified skill
 | `yours` | How the mentor would have done it, in words plus verified links to real code |
 | `perf` | Performance check: what fails, why at scale, how to prove it, how to optimize, how to confirm |
 | `refactor` | The Refactor step now: you name the smell first, then up to 2 refactorings by name with their why. `refactor backlog` shows and reprioritizes the structural ones saved for later |
-| `security` | Security check: what fails, how it's exploited, how to prove it with a failing test, how to fix, how to confirm. It also flags security smells in one line while you code, and an exploitable finding blocks the review. The rules come from your **Security rules: <stack>** doc (see below) |
+| `security` | Security check: what fails, how it's exploited, how to prove it with a failing test, how to fix, how to confirm. It also flags security smells in one line while you code, and an exploitable finding blocks the review. What it checks depends on the project's **types** (web app, API, mobile app, LLM features, AI agents…), and how, on your **Security rules: <stack>** doc (see below) |
 | `tradeoffs` | Justify your decisions, with stress questions |
 
 ### Project mentors: `/dojo-<project>`
@@ -417,7 +421,11 @@ It won't write the fix: you do, in a new TDD cycle.
 - **How to fix:** scope through the association (`Current.organization.tickets.find`) first, with its trade-off and a verified link to the Rails security guide (taken from your Security rules: Rails doc).
 - **How to confirm:** the same test, now green, kept as a regression test.
 
-The skills carry no stack's security rules. The first time you run a security check on a stack, `sensei` creates a **Security rules: <stack>** doc in your Dojo index and reuses it for every project on that stack. For Rails it copies the seed in [`security-rules/rails.md`](security-rules/rails.md), after opening its links again. For any other stack it builds the doc from the official security docs and OWASP. Each doc has one row per category (the safe idiom, the smell, the test that proves it, the built-in fix and a verified link), the stack's scanners, your project's own rules, and the lessons you write after real findings. An exploitable finding blocks the review. You don't have to ask, either: while you code, it flags smells like this one in a single line (⚠ Security: …) and gives the full finding at the end of the TDD cycle.
+The skills carry no security checklist of their own. Each project's check comes from two layers in [`security-rules/`](security-rules/README.md):
+- **Project types** decide *what can go wrong*. A project can have several. Seeds: [web app](security-rules/types/web-app.md) (OWASP Top 10), [API](security-rules/types/api.md) (OWASP API Security Top 10), [mobile app](security-rules/types/mobile-app.md) (OWASP Mobile Top 10 and MASVS), [LLM features](security-rules/types/llm-features.md) and [AI agents](security-rules/types/ai-agents.md) (OWASP GenAI). Other types (a CLI, a gem, a desktop app, a data pipeline…) are built from the matching OWASP project or the platform's own guidance.
+- **Your stack** decides *how each risk looks, is proved and is fixed*. That's a **Security rules: <stack>** doc in your Dojo index, shared by every project on that stack, seeded from [`security-rules/stacks/`](security-rules/stacks/) (today: [Rails](security-rules/stacks/rails.md)) or built from the official security docs, with every link opened. You write its Lessons after real findings.
+
+Each project doc gets a **Security** line, e.g. *web app + API + LLM features · Security rules: Rails*. An exploitable finding blocks the review.
 
 ### Refactors at the right moment
 ```
