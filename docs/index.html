@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Dojo: Claude skills for learning by doing</title>
+<meta name="description" content="11 Claude skills where you write the code, tests and designs, and Claude acts as a sensei that asks, hints, reviews and points to verified sources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --indigo: #1E2A45;
+    --indigo-deep: #18223A;
+    --sumi: #121A2B;
+    --gi: #EEF0EA;
+    --gi-muted: #B9BFCC;
+    --hinoki: #C9A66B;
+    --line: #34405E;
+    --belt-white: #F4F4F0;
+    --belt-yellow: #E8C547;
+    --belt-green: #3E9B5C;
+    --belt-blue: #3B7BC8;
+    --belt-brown: #8A5A35;
+    --belt-black: #0A0A0A;
+    --serif: "Shippori Mincho", "Hiragino Mincho ProN", Georgia, serif;
+    --sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--indigo);
+    color: var(--gi);
+    font: 400 1.0625rem/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--hinoki); text-underline-offset: 3px; }
+  a:hover { color: #E2C48F; }
+  :focus-visible { outline: 2px solid var(--hinoki); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+  .prose { max-width: 42rem; }
+
+  /* Header */
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 0; }
+  .mark { font: 800 1.35rem/1 var(--serif); color: var(--gi); text-decoration: none; letter-spacing: 0.01em; }
+  .top nav a { color: var(--gi-muted); text-decoration: none; margin-left: 1.5rem; font-size: 0.95rem; }
+  .top nav a:hover { color: var(--gi); }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3.5rem; align-items: center; padding: 3.5rem 0 5rem; }
+  h1 { font: 800 clamp(2.4rem, 5.2vw, 4.1rem)/1.08 var(--serif); margin: 0 0 1.5rem; letter-spacing: -0.01em; }
+  .lede { font-size: 1.2rem; color: var(--gi-muted); margin: 0 0 2rem; max-width: 34rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+  .btn { display: inline-block; padding: 0.8rem 1.25rem; border-radius: 6px; font-weight: 700; text-decoration: none; }
+  .btn-primary { background: var(--hinoki); color: var(--sumi); }
+  .btn-primary:hover { background: #D8B77D; color: var(--sumi); }
+  .btn-ghost { border: 1px solid var(--line); color: var(--gi); }
+  .btn-ghost:hover { border-color: var(--gi-muted); color: var(--gi); }
+
+  /* The exchange: the one memorable element */
+  .exchange { margin: 0; padding: 0; list-style: none; }
+  .exchange li { padding: 1.1rem 0; border-top: 1px solid var(--line); }
+  .exchange li:last-child { border-bottom: 1px solid var(--line); }
+  .who { display: block; font-size: 0.85rem; color: var(--gi-muted); margin-bottom: 0.25rem; }
+  .say { font: 500 clamp(1.15rem, 2vw, 1.45rem)/1.4 var(--serif); }
+  .sensei .say { color: var(--gi); }
+  .you .say { color: var(--gi-muted); }
+  .exchange code { font: 600 0.9em var(--mono); color: var(--hinoki); }
+  @media (prefers-reduced-motion: no-preference) {
+    .exchange li { opacity: 0; transform: translateY(6px); animation: say 0.5s ease forwards; }
+    .exchange li:nth-child(1) { animation-delay: 0.2s; }
+    .exchange li:nth-child(2) { animation-delay: 1.1s; }
+    .exchange li:nth-child(3) { animation-delay: 2.2s; }
+    .exchange li:nth-child(4) { animation-delay: 3.1s; }
+    @keyframes say { to { opacity: 1; transform: none; } }
+  }
+
+  /* Sections */
+  section { padding: 4.5rem 0; border-top: 1px solid var(--line); }
+  h2 { font: 700 clamp(1.8rem, 3.4vw, 2.4rem)/1.2 var(--serif); margin: 0 0 1rem; }
+  h3 { font: 700 1.2rem/1.3 var(--serif); margin: 0 0 0.4rem; }
+  .intro { color: var(--gi-muted); margin: 0 0 2.5rem; }
+
+  /* Rules */
+  .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  .rules p { margin: 0; color: var(--gi-muted); }
+
+  /* Skills */
+  .groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem 4rem; }
+  .group h3 { color: var(--hinoki); font-size: 1.05rem; margin-bottom: 1rem; }
+  .group dl { margin: 0; }
+  .group dt { font: 600 0.95rem var(--mono); color: var(--gi); margin-top: 1rem; }
+  .group dt:first-of-type { margin-top: 0; }
+  .group dd { margin: 0.2rem 0 0; color: var(--gi-muted); }
+
+  /* Belts */
+  .belts { list-style: none; margin: 0; padding: 0; }
+  .belts li { display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; align-items: center; padding: 0.9rem 0; border-top: 1px solid var(--line); }
+  .belts li:last-child { border-bottom: 1px solid var(--line); }
+  .knot { height: 0.9rem; border-radius: 2px; position: relative; }
+  .knot::after { content: ""; position: absolute; left: 42%; top: -0.35rem; width: 1.1rem; height: 1.6rem; border-radius: 3px; background: inherit; box-shadow: 0 0 0 2px var(--indigo); }
+  .knot.white { background: var(--belt-white); }
+  .knot.yellow { background: var(--belt-yellow); }
+  .knot.green { background: var(--belt-green); }
+  .knot.blue { background: var(--belt-blue); }
+  .knot.brown { background: var(--belt-brown); }
+  .knot.black { background: var(--belt-black); box-shadow: inset 0 0 0 1px #3a4560; }
+  .belts strong { font-family: var(--serif); margin-right: 0.5rem; }
+  .belts span { color: var(--gi-muted); }
+  .note { color: var(--gi-muted); margin-top: 1.5rem; }
+
+  /* Path */
+  .path { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; }
+  .path li { counter-increment: step; }
+  .path li::before { content: counter(step); display: block; font: 800 2.2rem/1 var(--serif); color: var(--hinoki); margin-bottom: 0.6rem; }
+  .path p { margin: 0.3rem 0 0; color: var(--gi-muted); font-size: 0.95rem; }
+  .path code, .install code, .rules code, .group dd code { font: 400 0.88em var(--mono); color: var(--gi); background: var(--sumi); padding: 0.1em 0.35em; border-radius: 4px; }
+
+  /* Install */
+  .install { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; }
+  .hero > *, .rules > *, .groups > *, .install > *, .path > * { min-width: 0; }
+  pre { background: var(--sumi); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.1rem; overflow-x: auto; margin: 0.8rem 0 0.6rem; }
+  pre code { font: 400 0.9rem/1.6 var(--mono); color: var(--gi); background: none; padding: 0; }
+  .install p { margin: 0; color: var(--gi-muted); }
+
+  footer { border-top: 1px solid var(--line); padding: 2.5rem 0 3rem; color: var(--gi-muted); font-size: 0.95rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 2.5rem; padding: 2rem 0 3rem; }
+    section { padding: 3.5rem 0; }
+    .top { flex-wrap: wrap; gap: 0.5rem; }
+    .rules, .groups, .install { grid-template-columns: 1fr; gap: 2rem; }
+    .path { grid-template-columns: 1fr; }
+    .belts li { grid-template-columns: 5.5rem 1fr; gap: 1rem; }
+    .top nav a { margin-left: 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#">The Dojo</a>
+    <nav aria-label="Main">
+      <a href="#skills">Skills</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/haessr/dojo-skills/blob/main/docs/GUIDE.md">Guide</a>
+      <a href="https://github.com/haessr/dojo-skills">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>AI can write the code for you. The Dojo makes sure you can write it yourself.</h1>
+        <p class="lede">11 skills that turn Claude into a sensei. You write the code, the tests, the designs and the posts. It asks, hints, reviews and points you to verified sources.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#install">Install the Dojo</a>
+          <a class="btn btn-ghost" href="https://github.com/haessr/dojo-skills/blob/main/docs/GUIDE.md">Read the guide</a>
+        </div>
+      </div>
+      <ol class="exchange" aria-label="A moment from a session">
+        <li class="you"><span class="who">You</span><span class="say">Just write the test for me.</span></li>
+        <li class="sensei"><span class="who">Sensei</span><span class="say">Describe the behavior in one sentence, as the caller would see it.</span></li>
+        <li class="you"><span class="who">You</span><span class="say">Two agents can't take the same ticket.</span></li>
+        <li class="sensei"><span class="who">Sensei</span><span class="say">Good. What failure do you expect when you run it, before the lock exists?</span></li>
+      </ol>
+    </div>
+
+    <section aria-labelledby="rules-title">
+      <h2 id="rules-title">Three rules in every session</h2>
+      <p class="intro prose">Fundamentals matter more than ever. So every skill is built around the same rules.</p>
+      <div class="rules">
+        <div>
+          <h3>You do the work</h3>
+          <p>Code, tests, designs, stories and posts are yours. Hints come one level at a time, and a full solution only after you've tried and asked.</p>
+        </div>
+        <div>
+          <h3>Evidence first</h3>
+          <p>A test, a question or a criterion comes before the work. You try before you're taught, because failing first is where learning starts.</p>
+        </div>
+        <div>
+          <h3>Progress you can see</h3>
+          <p>Plans, ideas and belts live in your docs, with stages that update as you go. Start a new chat any day and pick up with <code>/dojo:sensei list</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">The skills</h2>
+      <p class="intro prose">In Claude Code they run as <code>/dojo:&lt;name&gt;</code>. On claude.ai, as <code>/dojo-&lt;name&gt;</code>.</p>
+      <div class="groups">
+        <div class="group">
+          <h3>Start and track</h3>
+          <dl>
+            <dt>hub</dt><dd>Your profile, what to do today, the status of everything, and a weekly retro.</dd>
+            <dt>belt</dt><dd>An honest skill map: an intake exam, belts per area, gaps against your target role, and your progress since the start.</dd>
+          </dl>
+        </div>
+        <div class="group">
+          <h3>Learn</h3>
+          <dl>
+            <dt>sensei</dt><dd>A mentor for any topic: one concept, a multi-week plan with a real deliverable, or a dedicated mentor for a long project.</dd>
+            <dt>refresh</dt><dd>Checks what you still remember, refreshes only the weak points, and brings them back in 1, 3 and 7 days.</dd>
+          </dl>
+        </div>
+        <div class="group">
+          <h3>Build</h3>
+          <dl>
+            <dt>spark</dt><dd>Turns a raw idea into a small, validated MVP brief, with competitors checked and kill criteria set.</dd>
+            <dt>debug</dt><dd>Guides you through a bug with the scientific method. You find it; it never tells you first.</dd>
+            <dt>design</dt><dd>Design docs, decision records and system design practice, with requirements in numbers.</dd>
+            <dt>fundamentals</dt><dd>Build your own HTTP server, job queue or RAG with the standard library, then compare it with the real thing.</dd>
+            <dt>read</dt><dd>Read a real codebase by predicting, tracing one path and answering why-questions.</dd>
+          </dl>
+        </div>
+        <div class="group">
+          <h3>Grow</h3>
+          <dl>
+            <dt>teach</dt><dd>You write the post, README or talk; it outlines with questions and plays a confused reader.</dd>
+            <dt>interview</dt><dd>A story bank from your real work, mock interviews with a rubric and a retry, CV review and negotiation practice.</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="belts-title">
+      <h2 id="belts-title">Belts you earn with evidence</h2>
+      <p class="intro prose"><code>/dojo:belt intake</code> maps what you know, checks your self-ratings with questions and small exercises, and saves a baseline. Every promotion needs evidence.</p>
+      <ul class="belts">
+        <li><div class="knot white" aria-hidden="true"></div><p><strong>White</strong><span>You've never used it.</span></p></li>
+        <li><div class="knot yellow" aria-hidden="true"></div><p><strong>Yellow</strong><span>You followed a tutorial with it.</span></p></li>
+        <li><div class="knot green" aria-hidden="true"></div><p><strong>Green</strong><span>You built something real with help.</span></p></li>
+        <li><div class="knot blue" aria-hidden="true"></div><p><strong>Blue</strong><span>You build with it on your own, test it and fix common problems.</span></p></li>
+        <li><div class="knot brown" aria-hidden="true"></div><p><strong>Brown</strong><span>You handle edge cases and production issues, and explain the trade-offs.</span></p></li>
+        <li><div class="knot black" aria-hidden="true"></div><p><strong>Black</strong><span>You design with it at scale, review others and teach it.</span></p></li>
+      </ul>
+      <p class="note prose">Months later, <code>/dojo:belt compare</code> shows where you started, where you are and the evidence in between.</p>
+    </section>
+
+    <section aria-labelledby="path-title">
+      <h2 id="path-title">From an idea to a project you can defend</h2>
+      <p class="intro prose">The main path through the Dojo. Each step updates the idea's stage, so you always know where it stands.</p>
+      <ol class="path">
+        <li><h3>Set up</h3><p><code>/dojo:hub profile</code> and <code>/dojo:belt intake</code></p></li>
+        <li><h3>Shape the idea</h3><p><code>/dojo:spark idea</code> gives you a validated brief</p></li>
+        <li><h3>Plan the build</h3><p><code>/dojo:sensei plan</code> finds what you need to learn</p></li>
+        <li><h3>Get a mentor</h3><p><code>/dojo:sensei spinoff</code> creates one for the project</p></li>
+        <li><h3>Build and tell it</h3><p>Sessions with TDD, then <code>teach</code> and <code>interview</code></p></li>
+      </ol>
+    </section>
+
+    <section id="install" aria-labelledby="install-title">
+      <h2 id="install-title">Install</h2>
+      <p class="intro prose">Examples default to English and Ruby on Rails. Your profile adapts the language, the stack and the career advice to you.</p>
+      <div class="install">
+        <div>
+          <h3>Claude Code</h3>
+          <pre><code>claude plugin marketplace add haessr/dojo-skills
+claude plugin install dojo@dojo-skills</code></pre>
+          <p>Then start with <code>/dojo:hub profile</code>. To install from a clone instead, run <code>./scripts/install-claude-code.sh</code>.</p>
+        </div>
+        <div>
+          <h3>claude.ai</h3>
+          <pre><code>git clone https://github.com/haessr/dojo-skills.git
+cd dojo-skills && ./scripts/build-zips.sh</code></pre>
+          <p>Upload the zips from <code>dist/</code> in Customize &gt; Skills, then start with <code>/dojo-hub profile</code>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>The Dojo is open source under the MIT license.</span>
+    <span><a href="https://github.com/haessr/dojo-skills">Source on GitHub</a> &nbsp; <a href="https://github.com/haessr/dojo-skills/blob/main/docs/GUIDE.md">Full guide</a></span>
+  </footer>
+</div>
+</body>
+</html>

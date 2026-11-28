@@ -9,6 +9,10 @@ Thanks for helping improve the Dojo.
 - **Topic adaptations:** how a skill should behave for a domain it doesn't cover well yet.
 - **Better questions:** sharper Socratic questions, rubrics or exercises.
 
+## The website
+
+The site is a single self-contained page, `docs/index.html`, published by GitHub Pages from the `docs/` folder of `main`. Keep it in sync when commands or skills change.
+
 ## Rules for changes to skills
 
 1. Keep the core rule: **the user does the work.** No change should make a skill write the user's code, tests or text by default.

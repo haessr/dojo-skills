@@ -6,6 +6,8 @@ AI can write the code for you. That's exactly why fundamentals matter more than 
 
 It works for technical topics (software, system design, DevOps, AI engineering) and non-technical ones (languages, marketing, trading, a new business domain like logistics or healthcare).
 
+**Website:** [haessr.github.io/dojo-skills](https://haessr.github.io/dojo-skills/)
+
 **Contents:** [Skills](#the-skills) · [Install](#install) · [Quick start](#quick-start) · [How a project flows](#how-a-project-flows) · [Commands](#commands) · [Examples](#examples) · [What to expect](#what-to-expect) · [A typical week](#a-typical-week) · [Defaults and the profile](#defaults-and-the-profile) · [Full guide](docs/GUIDE.md)
 
 ---

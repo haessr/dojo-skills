@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.4 (2026-11-28)
+
+- Website: a one-page site in `docs/index.html`, published with GitHub Pages at https://haessr.github.io/dojo-skills/.
+
 ## 2.1.3 (2026-11-28)
 
 - Docs: project mentors (`/dojo-<project>`) get their own command table in the README, and both README and GUIDE explain where to see a project's progress (`status` in the mentor, `sensei list`, `hub status`).
