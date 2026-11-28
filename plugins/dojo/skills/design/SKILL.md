@@ -90,7 +90,7 @@ Create a doc with the Docs tools, registered in the Dojo index and linked from t
 4. **Options:** at least 2 real options, each with pros, cons and cost.
 5. **Chosen design:** components, data model, API or interfaces, key flows. You can render a diagram of what the user describes; the content is theirs.
 6. **Failure modes:** what happens when each dependency is slow, down or returns garbage; retries, timeouts, idempotency.
-7. **Security and privacy:** authorization, tenant isolation, secrets, sensitive data, prompt injection for AI features.
+7. **Security and privacy:** start from the project's **Security** section (its project types and stack docs) and the **Security rules: <stack>** doc of each stack. If the project has no Security section yet, the user works out its types now (web app, API, mobile app, LLM features, AI agents…; never assume a web app). For each type, the user lists the categories this feature touches and how the design handles them (e.g. authorization and tenant isolation, secrets, sensitive data, rate limits, prompt injection and tool permissions for AI features), and the test that will prove each one. Skim the **Security findings log** for past rules that apply. New project-specific rules the design adds go to the project's Security section.
 8. **Rollout:** migrations, backfills, feature flags, how to roll back.
 9. **Observability:** what to log, measure and alert on to know it works.
 10. **Open questions** and the **decision** with a trade-off sentence: "We chose X over Y because Z. We accept W. We'll revisit when V."

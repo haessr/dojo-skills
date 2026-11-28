@@ -114,10 +114,13 @@ Use **binary search**: halve the input, the code path (comment out half), or the
 ### 7. Prevent
 What would have caught this earlier? A regression test (always), and maybe a guard: a validation, a DB constraint, a timeout, better logging or an alert. Apply the simplicity ladder: the smallest guard that works.
 
+**If the root cause is a security flaw** (another tenant's data leaks, a check can be bypassed, a secret is exposed, untrusted input runs as code or markup, a prompt injection works), say so: it's a **security finding**. The regression test is the exploit test (e.g. a request signed in as another organization's user expecting a 404). Check the project's **Security** section and the **Security rules: <stack>** doc for the row it falls under; if there's no row, suggest `/dojo:sensei security` to add it from verified sources.
+
 ### 8. Close
 - The user explains the bug **in English** as in a standup: "The issue was..., caused by..., we fixed it by..., and to prevent it we...".
 - Add an entry to the **Bug journal** (a section of the related project doc, or of the Learning log): date, symptom, root cause, how it was found, the clue that was missed at first, time spent.
 - If the same kind of bug shows up again in the journal, name the pattern and suggest `/dojo:sensei learn <concept>` (e.g. transactions, time zones, N+1, idempotency).
+- **Security findings:** the user also writes an entry in the **Security findings log** (one doc for all projects in the Dojo index; create it if missing, type `security-findings`): date, project, stack, project type, category, what failed and where, how it could be exploited, the test that proved it, the fix, and the **Rule I'll follow**. Prompt with questions; never write it. The Bug journal entry links to it, and the rule goes to the related plan's review queue.
 
 ## Tiered hints for debugging (one at a time, only when asked or stuck)
 1. **Where to look:** which layer (data, model, controller, view, job, external service, infra).

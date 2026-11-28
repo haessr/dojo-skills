@@ -148,7 +148,10 @@ Every command is listed in [Commands](#commands), with sample sessions in [Examp
                                               (or built from the official docs + OWASP, every link opened)
                                               one per stack, shared by every project on it
          │
-         └─► check · security · the one-line alerts scan the rows for the project's types
+         ├─► check · security · the one-line alerts scan the rows for the project's types
+         └─► also used by: debug (a security bug → findings log entry) · design (Security section)
+                           hub (index, retro) · belt (findings as evidence) · refresh (rules as re-tests)
+  only for software: a non-technical topic (French, marketing…) gets no security check
 ```
 
 Ideas and learning requests move through **stages** kept in the Dojo index, and they update on their own as you go, so you can always see what you asked for and what happened to it.
@@ -166,7 +169,7 @@ Every command below runs as `/dojo:<skill> <command>` in Claude Code (on claude.
 | `profile` | Create or edit your profile: languages, language coaching, stack, experience, goal, market, hours, time zone. `profile edit <field>` changes one field | 2 min |
 | `today` (default) | Asks your time and energy, then recommends **one** thing plus one alternative, with the exact command | 2 min |
 | `status` | Three tables: your ideas pipeline, your learning and projects (stage, progress, last session, next step), and other docs; stalled items flagged | 2 min |
-| `retro` | Weekly retro: evidence, 3 questions, interleaved review across plans, language check, a stalled check (resume, pause or drop), keep/change/stop, top 3 for next week. Monthly: Skill map comparison | 20 to 30 min |
+| `retro` | Weekly retro: evidence, 3 questions, interleaved review across plans, language check, seniority signals (incl. a Rule I'll follow from the Security findings log), a stalled check (resume, pause or drop), keep/change/stop, top 3 for next week. Monthly: Skill map comparison | 20 to 30 min |
 | `route <need>` | Which dojo and command fit a need described in plain words | 1 min |
 | `index` | Show and fix the Dojo index | 5 min |
 | `catchup` | After a break: short status, 5 key review items, one small restart task per plan | 10 min |
@@ -187,7 +190,7 @@ Every command below runs as `/dojo:<skill> <command>` in Claude Code (on claude.
 |---|---|
 | `intake` | The entry exam: interview, area map, self-assessment, adaptive verification, calibration, target belts, Skill map and **Baseline** |
 | `map` | Current belts vs targets, rusty flags, changes since the last snapshot |
-| `update` | Promotions from the Evidence log, one belt at a time, each confirmed with a short check |
+| `update` | Promotions from the Evidence log (and proven findings in the Security findings log), one belt at a time, each confirmed with a short check |
 | `evidence <text>` | Log evidence by hand |
 | `grading` | Belt exam every 2 to 3 months, with a new snapshot |
 | `compare` | Baseline (or any two snapshots) vs now: table, chart, narrative, lines to reuse in interviews |
@@ -270,7 +273,7 @@ A project mentor has no `list` of its own because it mentors a single project: `
 | `quick <topic>` | 10-minute check: 5 items and the retention map |
 | `again <topic>` | Re-test only what's due, with new questions |
 | `drill <subtopic>` | Refresh one weak area directly |
-| `due` | Everything due across plans, interleaved |
+| `due` | Everything due across plans and the Security findings log's rules, interleaved |
 | `map <topic>` / `history` | Only the topic map, or past retention maps |
 
 ### `debug`: debugging coach
@@ -426,6 +429,8 @@ The skills carry no security checklist of their own. Each project's check comes 
 - **Your stack** decides *how each risk looks, is proved and is fixed*. That's a **Security rules: <stack>** doc in your Dojo index, shared by every project on that stack, seeded from [`security-rules/stacks/`](security-rules/stacks/) (today: [Rails](security-rules/stacks/rails.md)) or built from the official security docs, with every link opened. It holds only the stack's rules.
 
 Each project doc gets a **Security** section: its types and stack docs (e.g. *web app + API + LLM features · Security rules: Rails*) and the project's own rules. And every finding you prove and fix gets an entry, written by you, in your **Security findings log**, one doc for all your projects: what failed, how it could be exploited, the test, the fix, and the **Rule I'll follow**. A rule that repeats is promoted to the stack doc or the project's Security section. An exploitable finding blocks the review.
+
+The rest of the Dojo uses the same docs: `debug` treats a bug whose root cause is a security flaw as a finding (the exploit test is the regression test, and you write the log entry), `design` starts a design doc's security section from the project's Security section and stack docs, the hub lists the security docs in the Dojo index and asks for a **Rule I'll follow** in the retro, `belt` counts proven findings as evidence for security subskills, and `refresh` re-tests your rules. All of this applies only when the work produces software: learning French or marketing gets no security check.
 
 ### Refactors at the right moment
 ```

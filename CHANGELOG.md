@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.5.0 (2026-11-28)
+
+- **Security across the Dojo**: the other skills now use the security docs.
+  - `debug`: a bug whose root cause is a security flaw is a security finding: the exploit test is the regression test, it checks the stack doc's row (or suggests `sensei security` to add it), and the user writes the Security findings log entry, linked from the Bug journal.
+  - `design`: the design doc's security section starts from the project's Security section and stack docs, works out the project types if missing (never assuming a web app), lists categories with the test that proves each, checks the findings log, and adds new project rules to the Security section.
+  - `hub`: the Dojo index lists the Security rules docs and the Security findings log; `status` flags stack docs not re-verified in 6 months; the retro asks for one Rule I'll follow from memory.
+  - `belt`: proven, fixed and written-up findings are evidence for security subskills; a repeating category is a gap. The intake's security area is now by project type.
+  - `refresh`: security refreshes use the project's types, the stack doc and the user's findings as recall items; `due` includes the log's rules.
+- `sensei`: the security check now says explicitly that it applies only to work that produces or reviews software; non-technical topics get no security check, Security section or security docs. `spinoff` step 1b is skipped for projects with no software.
+- Docs: README and GUIDE (security diagram, "across the Dojo" and "only for software", command tables, shared docs table, FAQ).
+
 ## 2.4.1 (2026-11-28)
 
 - Descriptions (README, plugin README, `plugin.json`, marketplace, website) no longer state a fixed number of skills, so they stay true when skills are added or removed.

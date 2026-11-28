@@ -35,6 +35,17 @@ Two more places hold what's yours, not the stack's:
 2. **Categories:** from each type's file here. A type with no file yet (a CLI tool, a library or gem, a desktop app, a data pipeline, IoT…) is built from the most relevant OWASP project or the platform's official security guidance, with every source opened first.
 3. **Stack rows:** from your Security rules: <stack> doc. It's created from the seed in `stacks/` when there is one, or built from the stack's official security docs. A category from one of your project's types with no row yet gets one, from verified sources, before anything is reported.
 
+Only work that produces or reviews software gets a security check; a non-technical topic (a language, marketing) gets none of this.
+
+## Who else uses these docs
+
+- `debug`: a bug whose root cause is a security flaw becomes a finding; you write its entry in the Security findings log.
+- `design`: a design doc's security section starts from the project's Security section and stack docs.
+- `hub`: lists the security docs in the Dojo index, flags stack docs not re-checked in 6 months, and asks for a Rule I'll follow in the retro.
+- `belt`: counts proven findings as evidence for security subskills.
+- `refresh`: re-tests your rules and uses your findings as recall items.
+- `interview`: mines the findings log for stories.
+
 ## Seeds today
 
 | Project types | Stacks |
