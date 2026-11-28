@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.1 (2026-11-28)
+
+- `sensei spinoff`: new step 1b. Before writing a project mentor, it checks the plan's **Security** line (writing it if missing) and makes sure a **Security rules: <stack>** doc exists for each stack, creating any that's missing from the seed or official sources, and says which it found and which it created.
+- Generated mentors copy the security docs rule in full (types, stack doc, create it if missing, fill missing rows, keep the Security line current), so they never depend on `sensei` being loaded.
+- Docs: README and GUIDE (project mentors and section 6).
+
 ## 2.3.0 (2026-11-28)
 
 - Security by **project type** as well as stack: the project's types decide what to check, the stack decides how. New `security-rules/types/`: web app (OWASP Top 10:2025), API (OWASP API Security Top 10 2023), mobile app (OWASP Mobile Top 10 2024 and MASVS), LLM features (OWASP Top 10 for LLM Applications 2026) and AI agents (OWASP Top 10 for Agentic Applications for 2026). Other types are built from the matching OWASP project or platform guidance; `sensei` never assumes a web app.

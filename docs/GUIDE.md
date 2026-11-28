@@ -259,6 +259,8 @@ Self-ratings stay **[claimed]** until verified. **Rusty** marks a verified skill
 
 They know the project's milestone map, acceptance criteria, resource library and rules by heart. Sources of truth: the plan doc and the repo, with tests run before any opinion on progress.
 
+**Security docs at spin-off time:** before writing the mentor, `spinoff` checks the plan's **Security** line (types · stack docs) and writes it if it's missing, then makes sure a **Security rules: <stack>** doc exists for each stack, creating any missing one from the seed in [`security-rules/stacks/`](../security-rules/stacks/) or from official sources. It tells you in one line which it found and which it created. The mentor carries the full rule too, so if a doc goes missing later, or the project adds a stack or a type (say, a mobile client), it creates the doc and updates the Security line itself.
+
 | Command | What it does |
 |---|---|
 | `next` | Next session |
@@ -477,7 +479,7 @@ Refactors follow the TDD rhythm, in three moments:
 - **Attacker's mindset:** before fixing, it asks how you would abuse the code, and lets you find the attack first.
 - **Project types decide what to check:** a project can be a web app, an API, a mobile app, use LLM features or AI agents, or several at once. Each type has a seed in [`security-rules/types/`](../security-rules/types/) with its risk categories, from the standard that fits: OWASP Top 10 (web), OWASP API Security Top 10, OWASP Mobile Top 10 and MASVS (mobile), OWASP Top 10 for LLM Applications, OWASP Top 10 for Agentic Applications. Types without a seed (a CLI tool, a library or gem, a desktop app, a data pipeline, IoT…) are built from the matching OWASP project or the platform's official guidance. It never assumes a project is a web app.
 - **The stack decides how:** for each stack you use, `sensei` keeps a **Security rules: <stack>** doc in your Dojo index, created at the first security check on that stack and shared by every project on it: versions, the types it covers, one row per category (safe idiom, smell, how to prove it with a test, built-in fix, verified link), the stack's scanners, project-specific rules, and a **Lessons** section you write after each real finding.
-- **The project ties them together:** its doc gets a **Security** line, e.g. *web app + API + LLM features · Security rules: Rails*, updated when it adds a type (say, a mobile client).
+- **The project ties them together:** its doc gets a **Security** line, e.g. *web app + API + LLM features · Security rules: Rails*, updated when it adds a type (say, a mobile client). `spinoff` checks both before writing a project mentor, and creates any missing stack doc.
 - **Seeds:** when this repo has a stack seed in [`security-rules/stacks/`](../security-rules/stacks/) (today: [Rails](../security-rules/stacks/rails.md)), `sensei` copies it after opening its links again. Otherwise it builds the doc from the stack's official security docs and the OWASP Cheat Sheet Series, with every source opened first. A category of one of your types with no row yet gets one before anything is reported. Sources are re-checked when a standard or the stack's major version changes, or every 6 months. A project on several stacks (e.g. a Rails API and a React Native app) gets one doc per stack. See [`security-rules/README.md`](../security-rules/README.md).
 
 ---
