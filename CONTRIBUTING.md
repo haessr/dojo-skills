@@ -19,5 +19,6 @@ Thanks for helping improve the Dojo.
    claude plugin validate ./plugins/dojo
    claude plugin validate .
    ./scripts/build-zips.sh
+   HOME=$(mktemp -d) ./scripts/install-claude-code.sh
    ```
 5. Add a line to `CHANGELOG.md`.

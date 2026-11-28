@@ -62,7 +62,8 @@ Every dojo skill follows the same rules:
 ## 2. Install and set up
 
 **Install** (see the [README](../README.md#install) for details):
-- **Claude Code:** `claude plugin marketplace add haessr/dojo-skills`, then `claude plugin install dojo@dojo-skills`. Commands carry the plugin prefix: `/dojo:dojo-sensei` is the same skill this guide calls `/dojo-sensei`.
+- **Claude Code, no prefix:** clone the repo and run `./scripts/install-claude-code.sh`. The skills are installed as personal skills and you run them exactly as this guide writes them: `/dojo`, `/dojo-sensei`...
+- **Claude Code, as a plugin:** `claude plugin marketplace add haessr/dojo-skills`, then `claude plugin install dojo@dojo-skills`. Commands carry the plugin prefix: `/dojo:dojo-sensei` is the same skill this guide calls `/dojo-sensei`. Use one option or the other, not both.
 - **claude.ai:** upload the skill zips from the latest release in **Customize > Skills**.
 
 **Set up:**

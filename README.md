@@ -39,23 +39,30 @@ Plus an example of a project mentor in [`examples/dojo-deskly`](examples/dojo-de
 
 ## Install
 
-### Claude Code (plugin marketplace)
+### Claude Code
+
+Two options. Pick one, not both (with both, every skill shows up twice).
+
+**Option A: personal skills, no prefix (recommended for daily use).** You run them as `/dojo`, `/dojo-sensei`, `/dojo-debug`...
+
+```bash
+git clone https://github.com/haessr/dojo-skills.git
+cd dojo-skills
+./scripts/install-claude-code.sh
+```
+
+The script symlinks each skill into `~/.claude/skills/`, so `git pull` updates them. Options: `--copy` (copy instead of symlink), `--project` (install into `./.claude/skills` of the current repo, to share with a team), `--force` (replace existing skills with the same name), `--uninstall`. Start a new Claude Code session after installing.
+
+**Option B: plugin marketplace, with prefix.** Updates come through `/plugin`, and the commands carry the plugin name: `/dojo:dojo`, `/dojo:dojo-sensei`, `/dojo:dojo-debug`...
 
 ```bash
 claude plugin marketplace add haessr/dojo-skills
 claude plugin install dojo@dojo-skills
 ```
 
-Or inside a session:
+The skills' own text refers to each other without the prefix (`/dojo-sensei`); with the plugin, read it as `/dojo:dojo-sensei`.
 
-```
-/plugin marketplace add haessr/dojo-skills
-/plugin install dojo@dojo-skills
-```
-
-In Claude Code, plugin skills carry the plugin name as a prefix, so you run them as `/dojo:dojo`, `/dojo:dojo-sensei`, `/dojo:dojo-debug`, and so on. The skills' own text refers to them without the prefix (`/dojo-sensei`); both mean the same skill.
-
-To try it without installing, clone the repo and run `claude --plugin-dir ./plugins/dojo`.
+To try it without installing anything: `claude --plugin-dir ./plugins/dojo`.
 
 ### claude.ai (web, desktop and mobile apps)
 

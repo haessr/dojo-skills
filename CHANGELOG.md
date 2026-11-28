@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1 (2026-11-28)
+
+- `scripts/install-claude-code.sh`: installs the skills as personal (or project) skills in Claude Code, so they run without the plugin prefix (`/dojo`, `/dojo-sensei`...). Symlinks by default, so `git pull` updates them.
+
 ## 1.3.0 (2026-11-28)
 
 - Per-project stack: the stack in the request or in a plan, brief or project doc (its **Stack** line) wins over the Profile for that work only.
