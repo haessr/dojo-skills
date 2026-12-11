@@ -8,7 +8,7 @@
     {
       "name": "dojo",
       "source": "./plugins/dojo",
-      "description": "Learning skills: hub, skill map with belts, idea to MVP, mentor, refresher, debugging, fundamentals, code reading, design, teaching and interviews."
+      "description": "Learning skills: hub, skill map with belts, idea to MVP, mentor, refresher, debugging, fundamentals, code reading, design, teaching, interviews and career roadmaps."
     }
   ]
 }

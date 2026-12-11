@@ -27,6 +27,7 @@ It works for technical topics (software, system design, DevOps, AI engineering) 
 | `design` | **Design docs, ADRs and system design practice.** Requirements with numbers, options, failure modes, trade-offs. |
 | `teach` | **Learn by teaching.** You write the post, README or talk; it outlines with questions, plays a confused reader and coaches your writing. |
 | `interview` | **Interview coach.** Story bank from your real work, behavioral, technical, live-coding and system design mocks, CV review, negotiation practice. |
+| `roadmap` | **Career roadmap builder.** A dated, market-researched plan with real-problem projects, one page per week with a Dojo session plan, published in Notion or Docs and kept alive with `shift`, `extend` and `update`. |
 
 Plus an example of a project mentor in [`examples/dojo-deskly`](examples/dojo-deskly/SKILL.md): what `/dojo:sensei spinoff` generates for a long project.
 
@@ -344,6 +345,21 @@ A project mentor has no `list` of its own because it mentors a single project: `
 | `negotiate` | Verified salary ranges and a role-play. Not legal or tax advice |
 | `mock` / `debrief <notes>` / `questions` | Full loop, after a real interview, your questions for them |
 
+### `roadmap`: career roadmaps
+
+You draft nothing of the learning: the roadmap says what **you** build each week, and the other dojos coach it. Every market claim is dated and labeled third-party, and every link is opened before it is used.
+
+| Command | What it does |
+|---|---|
+| `new <goal>` | The full flow in stages: intake, market research, gaps and priorities, real-problem projects, calendar, weekly pages, rules and job search, publish, verify. Checkpoint after each stage |
+| `research` / `projects` / `weeks` | Run only one stage |
+| `publish` | Create or update the workspace (Notion by default, or a Doc) |
+| `verify` | Checklist on an existing roadmap: dates, links, sources, criteria, session plans |
+| `shift <new start date>` | Move every date, in the roadmap and in the published workspace |
+| `extend <topic>` | Add a block (for example DevOps), showing the calendar cost first |
+| `update` | Read the published workspace, report progress, propose one adjustment at a time |
+| `planb` | Compress the roadmap for fewer hours per week |
+
 ---
 
 ## Examples
@@ -458,6 +474,17 @@ The rest of the Dojo uses the same docs: `debug` treats a bug whose root cause i
 /dojo:interview behavioral
 ```
 **Expect:** a weekly prep plan, STAR stories mined from your real decisions and bug journal, one question at a time, a 4-axis rubric and a retry on every weak answer.
+
+### Planning a career roadmap
+```
+/dojo:roadmap new data engineering
+```
+Answer the intake in one message, for example:
+- Goal: 8-week plan to get data engineering foundations and 2 portfolio projects (this is a test).
+- Starting point: 5 years of Rails, basic SQL, never built a pipeline, Python is new.
+- Time: 10 to 15 hours per week, starting Dec 28. Output: a private Notion draft.
+
+**Expect:** a market table with dated, labeled sources, a priority matrix (Tier 1, 2, 3), projects that start from real problems companies documented (each with measurable criteria, a failure drill and a "what I could not reproduce" section), a calendar computed by script, one page per week with a Dojo session plan, and a verification report. Then register the roadmap in the Dojo index, run `/dojo:hub profile`, `/dojo:belt intake` and `/dojo:hub today`. Later: `/dojo:roadmap shift 2027-01-11`, `/dojo:roadmap extend DevOps`, `/dojo:roadmap update`.
 
 ### Where do my ideas and plans stand?
 ```

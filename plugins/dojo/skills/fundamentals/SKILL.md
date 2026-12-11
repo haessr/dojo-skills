@@ -66,6 +66,7 @@ Hand off when the work needs another dojo: say in one line which one and the exa
 - `/dojo:design`: design doc, ADR or system design practice before a big build.
 - `/dojo:teach`: turn what was learned into a post, README or talk.
 - `/dojo:interview`: interview practice, CV and LinkedIn for the user's target role and market.
+- `/dojo:roadmap`: turn a career goal into a dated, market-researched roadmap with real-problem projects and weekly Dojo session plans.
 - Project mentors (`/dojo-deskly` and spin-offs `/dojo-<project>`) follow the same rules.
 
 ## Rules of the build

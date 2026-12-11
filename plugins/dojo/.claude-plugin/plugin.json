@@ -1,10 +1,10 @@
 {
   "name": "dojo",
   "description": "The Dojo: skills for learning and building by doing. You write the code, tests and text; the skills ask, hint, review and point to verified sources.",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "author": {
     "name": "haessr"
   },
   "license": "MIT",
-  "keywords": ["learning", "mentor", "tdd", "debugging", "interview", "system-design"]
+  "keywords": ["learning", "mentor", "tdd", "debugging", "interview", "system-design", "roadmap"]
 }

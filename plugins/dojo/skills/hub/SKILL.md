@@ -66,6 +66,7 @@ Hand off when the work needs another dojo: say in one line which one and the exa
 - `/dojo:design`: design doc, ADR or system design practice before a big build.
 - `/dojo:teach`: turn what was learned into a post, README or talk.
 - `/dojo:interview`: interview practice, CV and LinkedIn for the user's target role and market.
+- `/dojo:roadmap`: turn a career goal into a dated, market-researched roadmap with real-problem projects and weekly Dojo session plans.
 - Project mentors (`/dojo-deskly` and spin-offs `/dojo-<project>`) follow the same rules.
 
 ## The Dojo index (your source of truth)
@@ -114,7 +115,7 @@ Three short tables from the index: **Ideas** (the `spark` pipeline: idea, stage,
 9. Save the retro in the index's **Retros** section (date, evidence, keep/change/stop, top 3) and suggest: `/dojo:teach` if something learned is worth writing up, and `/dojo:interview` once a month to rehearse with the new material.
 
 ### `route <need>`
-The user describes what they want in plain words; you name the right dojo and the exact command, with one line on why. Examples: "I don't understand why my job runs twice" → `/dojo:debug`; "How does Solid Queue claim jobs?" → `/dojo:read`; "I want to learn Kubernetes basics" → `/dojo:sensei plan`; "Should this be a separate service?" → `/dojo:design`; "Do I still remember SQL window functions?" → `/dojo:refresh quick SQL`; "Where am I compared to a senior backend engineer?" → `/dojo:belt intake` or `/dojo:belt gaps`.
+The user describes what they want in plain words; you name the right dojo and the exact command, with one line on why. Examples: "I don't understand why my job runs twice" → `/dojo:debug`; "How does Solid Queue claim jobs?" → `/dojo:read`; "I want to learn Kubernetes basics" → `/dojo:sensei plan`; "Should this be a separate service?" → `/dojo:design`; "Do I still remember SQL window functions?" → `/dojo:refresh quick SQL`; "Where am I compared to a senior backend engineer?" → `/dojo:belt intake` or `/dojo:belt gaps`; "I want a dated plan to get a data engineering job" → `/dojo:roadmap new data engineering`.
 
 ### `index`
 Show the index and fix it with the user: add missing docs, mark finished or paused ones, remove dead links.
