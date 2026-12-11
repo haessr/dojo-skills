@@ -25,6 +25,7 @@ A personal ecosystem of skills for learning and building projects **by doing, wi
    - 5.8 `design`: design docs and system design
    - 5.9 `teach`: learn by teaching
    - 5.10 `interview`: interviews and job search
+   - 5.11 `roadmap`: career roadmaps
 6. Shared concepts for technical work
 7. Use cases, step by step
 8. What to expect (and what not to)
@@ -103,6 +104,7 @@ Every dojo skill follows the same rules:
 | `design` | Design coach | You're about to build something big, or practicing system design |
 | `teach` | Learn-by-teaching coach | You want to write a post, README or talk about what you learned |
 | `interview` | Interview coach | You're preparing for interviews, a CV or a negotiation |
+| `roadmap` | Roadmap architect | You want a dated, researched plan for a career goal, or to shift, extend or review one |
 
 `spark` is the only skill that **contributes ideas** freely (brainstorming). Every other skill suggests, asks and hints, but you decide and you do.
 
@@ -424,6 +426,39 @@ If most of the map is Forgotten, it tells you honestly and suggests `/dojo:sense
 | `mock` | Full interview loop and written debrief |
 | `debrief <notes>` | After a real interview |
 | `questions` | Your questions for the interviewer |
+
+### 5.11 `roadmap`: career roadmaps
+
+**Use it when:** you have a goal with a deadline (a role, a market, a date) and want one plan that covers research, gaps, projects, weeks and the job search, then keeps working as you go.
+
+**Rules it never bends:** dated and labeled market data; every link opened or flagged; projects that start from real problems documented by target companies (inspired by, never a clone); measurable criteria and a failure drill for each project; dates computed by script; you build, it never writes your code, tests or posts; the published workspace is the source of truth.
+
+**Stages (`new <goal>`):** 0 intake, 1 market research, 2 gaps and priorities, 3 real-problem projects, 4 calendar, 5 weekly pages with a Dojo session plan, 6 rules, job search and checklist, 7 publish, 8 verify. It stops for your yes after each stage. You can say "continue through all stages" and it will run 3 to 8 without stopping, still labeling anything unverified.
+
+| Command | What it does |
+|---|---|
+| `new <goal>` | The full flow in stages: intake, market research, gaps and priorities, real-problem projects, calendar, weekly pages, rules and job search, publish, verify. Checkpoint after each stage |
+| `research` / `projects` / `weeks` | Run only one stage |
+| `publish` | Create or update the workspace (Notion by default, or a Doc) |
+| `verify` | Checklist on an existing roadmap: dates, links, sources, criteria, session plans |
+| `shift <new start date>` | Move every date, in the roadmap and in the published workspace |
+| `extend <topic>` | Add a block (for example DevOps), showing the calendar cost first |
+| `update` | Read the published workspace, report progress, propose one adjustment at a time |
+| `planb` | Compress the roadmap for fewer hours per week |
+
+**Step by step, with a short test plan:**
+
+1. `/dojo:roadmap new data engineering`
+2. Intake (one message): goal and deadline, starting point, hours per week and start date, where to publish. For a test, say so: "test only, 8 weeks, 2 projects, separate private draft". It restates your goal in 3 lines and waits for a yes.
+3. Market research: a table of signals with source, date and what to conclude, plus a note on how to read the data. Conflicting data is shown side by side, and missing regional data is marked as missing with where to verify it.
+4. Priorities: Tier 1 (without this, do not apply), Tier 2, Tier 3, and what goes down.
+5. Projects: for each, the real problem with the numbers the source discloses (and what it does not), what you build, success criteria, failure drill, what you cannot reproduce, and which dojos help.
+6. Calendar and Plan B, then weekly pages, then rules, job search and checklist.
+7. Publish: a private draft by default (marked TEST for a test), a Weekly Plan database with one row per week, child pages for projects, rules, job search, checklist and sources, and a Start Here page.
+8. Verify: it reports what it checked (dates, links, criteria, session plans, structure) and what it could not.
+9. Then: `/dojo:hub profile`, `/dojo:belt intake`, register the roadmap in the Dojo index (the hub reads the index, not Notion), and `/dojo:hub today`.
+
+**How it connects:** each weekly page lists real dojo commands (`/dojo:sensei`, `/dojo:design`, `/dojo:refresh`, `/dojo:teach`, `/dojo:interview` and so on). Milestone weeks add a `refresh` and a `teach` step. After a retro, `/dojo:roadmap update` reads your Notion statuses and proposes one change at a time.
 
 ---
 
