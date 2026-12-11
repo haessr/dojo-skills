@@ -794,5 +794,8 @@ No. The security check runs only when the work produces or reviews software, so 
 **Why won't it just give me the answer?**
 Because the goal is that **you** can do it, in an interview and on the job. Use `hint` to go one level at a time; the full solution is available after you've tried.
 
+**Which model should I use?**
+The skills aren't tied to a model. As a practical default, a balanced mid-tier model (for example Sonnet) covers `hub`, `sensei`, `refresh`, `read`, `debug` and `teach`. Use the strongest model you have (for example Opus) for `design`, `interview` mocks and reviews of milestone repos or security findings, where judgment matters most. A small, fast model (for example Haiku) is fine for short `refresh quick` checks, but not for debugging or design. These are suggestions from use, not benchmarks. If the model hands you the solution before you tried, or recommends links it never opened, switch to a stronger one.
+
 **Can I change a skill?**
 Yes. Ask Claude to update it, and you'll get a review card to save the change.

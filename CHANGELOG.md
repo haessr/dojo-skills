@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Docs: README section and GUIDE FAQ entry on which model to use with the Dojo (default mid-tier; strongest for `design`, `interview` and milestone reviews; small model only for quick refreshes).
+
 ## 2.5.0 (2026-11-28)
 
 - **Security across the Dojo**: the other skills now use the security docs.
