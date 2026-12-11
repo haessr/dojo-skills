@@ -542,6 +542,15 @@ Out of the box, the examples use **English as the learning language** and **Ruby
 - **Goals and market:** interview prep, CV review and negotiation follow your target role and market, local, remote or abroad.
 - **Non-technical topics** ignore the stack entirely.
 
+## Which model to use
+
+The skills don't depend on a specific model, and none of them is tied to one. These are practical suggestions from using the Dojo, not tested benchmarks; model names change, so use the closest equivalent in your plan.
+
+- **Default: a balanced, mid-tier model** (for example Sonnet). It is enough for `hub`, `sensei`, `refresh`, `read`, `debug` and `teach`.
+- **Step up to the strongest model you have** (for example Opus) for work that rests on judgment: `design` (ADRs and system design), `interview` mocks, and reviews of milestone repos or security findings. A weaker model is more likely to give generic feedback or to hand over the answer too early.
+- **A small, fast model** (for example Haiku) is fine for short recall checks such as `refresh quick`. Avoid it for debugging or design, where it is easier to skip the rule of not solving it for you.
+- **A quick test:** if in a session the model gives you the solution before you tried, or recommends links it never opened, switch to a stronger model. Those two rules (you do the work, verified links only) are the first to break on a weak model.
+
 ## Requirements
 
 - Claude with skills enabled (claude.ai with code execution, or Claude Code).
