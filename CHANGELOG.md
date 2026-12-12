@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.6.0 (2026-12-11)
+
 - **New skill `roadmap`** (plugin version 2.6.0): turns a career goal into a dated, market-researched roadmap with real-problem projects, weekly pages with a Dojo session plan, publication in Notion or Docs, and maintenance commands (`verify`, `shift`, `extend`, `update`, `planb`). Registered in every skill's Dojo ecosystem list and in the hub's `route` examples. Docs: README section and example, GUIDE 5.11, website, plugin and marketplace descriptions.
 - Docs: README section and GUIDE FAQ entry on which model to use with the Dojo (default mid-tier; strongest for `design`, `interview` and milestone reviews; small model only for quick refreshes).
 
